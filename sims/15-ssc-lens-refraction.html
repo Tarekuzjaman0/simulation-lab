@@ -4,12 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>লেন্স ও প্রতিসরণ — SSC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:#fff;color:#2B333B;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-.wrap{position:relative;overflow:hidden;max-width:560px;margin:0 auto;padding:8px 14px 12px;min-height:100dvh;display:flex;flex-direction:column}
+body{background:#F7F8F7;color:#17211D;font-family:"Hind Siliguri",system-ui,-apple-system,"Noto Sans Bengali",sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.wrap{position:relative;overflow:hidden;max-width:620px;margin:0 auto;padding:14px 16px 20px;display:flex;flex-direction:column}
 .hud{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#6B767F}
 .hud b{color:#2B333B}.score{display:flex;align-items:center;gap:6px;font-weight:700;color:#B45309}
 .segments{display:flex;gap:6px;margin:7px 0 2px}.seg{flex:1;height:4px;border-radius:2px;background:#E7ECEF}
@@ -36,7 +38,7 @@ section{border-top:1px solid #EBEBEB;padding:8px 0 2px;margin-top:6px}
 .nowtarget .lab{font-size:12.5px;color:#9AA5AD}
 .nowtarget .num{font-size:clamp(16px,4.8vw,20px);font-weight:800;margin-top:1px}
 .nowtarget .goal .num{color:#0E7C6B}
-.guide{font-size:13.5px;line-height:1.5;color:#2B333B;border-left:3px solid #F59E0B;padding:5px 0 5px 10px;margin:7px 0 0}
+.guide{font-size:14px;line-height:1.6;color:#2B333B;background:#EFF6F3;border:1px solid #D8E8E1;border-radius:12px;padding:10px 12px;margin:12px 0 0}
 .guide b{color:#0E7C6B}
 .badge{font-size:12.5px;font-weight:700;color:#B45309;margin-left:8px}
 .sliderrow{display:flex;align-items:center;gap:10px}
@@ -50,7 +52,7 @@ section{border-top:1px solid #EBEBEB;padding:8px 0 2px;margin-top:6px}
 .meter-labels{display:flex;justify-content:space-between;font-size:12px;color:#9AA5AD}
 .feedback{font-size:13.5px;font-weight:600;color:#B45309;margin-top:6px;min-height:19px}
 .control{margin:8px 0 0}.control-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
-.control-name{font-size:15px}.control-name .sym{color:#0E7C6B;font-weight:700}
+.control-name{font-size:15px}.control-name .sym{color:#0E7C6B;font-weight:700;margin-left:5px}
 .lock{display:none;font-size:12px;color:#9AA5AD;margin-left:6px}.control.locked .lock{display:inline}
 .control-value{font-size:16px;font-weight:700;color:#0E7C6B}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;touch-action:pan-y;cursor:pointer}
@@ -440,7 +442,8 @@ function init3D(){
   if(kind==='wave'){core.rotation.z=t*.5;core.scale.set(1,0.75+nb*.7,1);}
   if(kind==='bars'){core.scale.y=.55+nb*1.5;core.position.y=-1.2+core.scale.y*.8;}
   orbiters.forEach(function(o,i){
-   o.m.visible=i<3+Math.round(na*6);
+   var maxOrb=(kind==='atom'||kind==='orbit'||kind==='molecule')?3+Math.round(na*6):Math.round(na*3);
+   o.m.visible=i<maxOrb;
    var a=t*o.base*(.55+nb*1.5)+o.ph;
    var x=Math.cos(a)*o.r,y=Math.sin(a)*o.r;
    var y2=y*Math.cos(o.rx),z2=y*Math.sin(o.rx);
