@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:linear-gradient(180deg,#0B3B4F 0%,#0E5A4E 42%,#12715E 100%);color:#17211D;min-height:100dvh;font-family:"Hind Siliguri",system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
@@ -196,8 +195,8 @@ footer b{color:#6B7280}
     <p>প্রতিটি টপিকে বাস্তব জীবনের পরিস্থিতি — স্লাইডার বদলে নিজে দেখো সূত্রটা কীভাবে কাজ করে। নিচে স্ক্রল করলেই বোর্ড পরীক্ষার গুরুত্বপূর্ণ নোট।</p>
     <div class="stats">
       <div><b id="statTopics">—</b><span>সিমুলেশন টপিক</span></div>
-      <div><b id="stat3d">—</b><span>3D সিমুলেশন</span></div>
-      <div><b id="statSubjects">—</b><span>সাবজেক্ট</span></div>
+      <div><b id="stat3d">—</b><span>সাবজেক্ট</span></div>
+      <div><b id="statSubjects">SSC·HSC</b><span>লেভেল</span></div>
     </div>
   </header>
   <div class="secttl">সাবজেক্ট বেছে নাও</div>
@@ -277,8 +276,8 @@ function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d];});}
 
 var total=0;DATA.forEach(function(s){total+=s.topics.length;});
 document.getElementById('statTopics').textContent=bn(total);
-document.getElementById('stat3d').textContent=bn(total);
-document.getElementById('statSubjects').textContent=bn(DATA.length);
+document.getElementById('stat3d').textContent=bn(DATA.length);
+
 
 var subjectList=document.getElementById('subjectList');
 DATA.forEach(function(s,si){
