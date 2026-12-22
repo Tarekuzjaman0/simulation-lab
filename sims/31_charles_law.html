@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>চার্লসের সূত্র (আদর্শ গ্যাস)</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html, body {
+  width: 100%;
+  background: #FFFFFF;
+  color: #1A1D20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "SolaimanLipi", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+.sec {
+  padding: 16px;
+  border-bottom: 1px solid #EBEBEB;
+}
+.sec:last-child {
+  border-bottom: none;
+}
+.canvas-box {
+  width: 100%;
+  background: #FFFFFF;
+  position: relative;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ctrl-row {
+  margin-bottom: 14px;
+}
+.ctrl-row:last-child {
+  margin-bottom: 0;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.ctrl-label {
+  color: #374151;
+  font-weight: 500;
+}
+.ctrl-val {
+  color: #0F766E;
+  font-weight: 700;
+  font-size: 15px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #1A1D20;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.flat-btn {
+  flex: 1;
+  min-width: 78px;
+  padding: 9px 10px;
+  background: #F7F7F8;
+  color: #1A1D20;
+  border: 1px solid #E2E4E8;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.flat-btn.active {
+  background: #1A1D20;
+  color: #FFFFFF;
+  border-color: #1A1D20;
+}
+.sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+.formula-main {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1A1D20;
+  margin-bottom: 8px;
+}
+.calc-step {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.calc-res {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F766E;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E5E7EB;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.kv-item {
+  display: flex;
+  flex-direction: column;
+}
+.kv-k {
+  font-size: 12px;
+  color: #6B7280;
+}
+.kv-v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1D20;
+}
+.steps-list {
+  list-style: none;
+  counter-reset: st;
+}
+.steps-list li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 24px;
+  font-size: 13.5px;
+  color: #4B5563;
+  margin-bottom: 7px;
+}
+.steps-list li:last-child {
+  margin-bottom: 0;
+}
+.steps-list li::before {
+  content: counter(st, bengali) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #1A1D20;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sec canvas-box"><canvas id="cv"></canvas></div>
+<div class="sec">
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">পরম তাপমাত্রা (T)</span><span class="ctrl-val" id="vT">৩০০ কেলভিন (২৭ °সে)</span></div>
+    <input type="range" id="slT" min="150" max="600" step="10" value="300">
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">সূত্র ও ধাপে ধাপে হিসাব (স্থির চাপে V₀ = ২.০ লিটার @ ৩০০ K)</div>
+  <div class="formula-main">V₁ / T₁ = V₂ / T₂ &nbsp;⇒&nbsp; V ∝ T</div>
+  <div class="kv-grid">
+    <div class="kv-item"><span class="kv-k">তাপমাত্রা (T)</span><span class="kv-v" id="outT">৩০০ K</span></div>
+    <div class="kv-item"><span class="kv-k">গ্যাসের আয়তন (V)</span><span class="kv-v" id="outV">২.০০ লিটার</span></div>
+  </div>
+  <div class="calc-step" id="step1"></div>
+  <div class="calc-res" id="res1"></div>
+</div>
+<div class="sec">
+  <div class="sec-title">কীভাবে পরীক্ষা করবে</div>
+  <ol class="steps-list">
+    <li>তাপমাত্রা (T) ৩০০ K থেকে দ্বিগুণ করে ৬০০ K করলে গ্যাসের আয়তন (V) ঠিক দ্বিগুণ (৪ লিটার) হয়।</li>
+    <li>তাপমাত্রা কমালে গ্যাস অণুগুলোর গতিবেগ কমে এবং পিস্টন নিচে নেমে আসে।</li>
+    <li>ডানপাশের V-T লেখচিত্রটি একটি মূলবিন্দুগামী সরলরেখা (পরম শূন্য −২৭৩ °সে)।</li>
+  </ol>
+</div>
+
+</div>
+<script>
+
+const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(val, dec) {
+  let s = (typeof dec === 'number') ? Number(val).toFixed(dec) : String(val);
+  return s.replace(/[0-9]/g, d => BN_DIGITS[d]);
+}
+function setupCanvas(canvas, aspectH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = canvas.parentElement.clientWidth || 360;
+  const h = aspectH;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+
+const cv = document.getElementById('cv');
+const slT = document.getElementById('slT');
+const pts = Array.from({length: 18}, () => ({
+  rx: Math.random(), ry: Math.random(),
+  vx: (Math.random() - 0.5) * 1.4, vy: (Math.random() - 0.5) * 1.4
+}));
+
+function updateText() {
+  const T = parseFloat(slT.value);
+  const C = T - 273;
+  const V = 2.0 * (T / 300);
+  document.getElementById('vT').textContent = `${bn(T)} কেলভিন (${bn(C)} °সে)`;
+  document.getElementById('outT').textContent = bn(T) + ' K';
+  document.getElementById('outV').textContent = bn(V, 2) + ' লিটার';
+  document.getElementById('step1').textContent = `V / T = ${bn(V,2)} / ${bn(T)} = ০.০০৬৭ (ধ্রুবক)`;
+  document.getElementById('res1').textContent = `গ্যাসের আয়তন, V = ${bn(V, 2)} লিটার`;
+}
+
+function render() {
+  const { ctx, w, h } = setupCanvas(cv, 205);
+  const T = parseFloat(slT.value);
+  const V = 2.0 * (T / 300);
+  ctx.clearRect(0, 0, w, h);
+
+  // Cylinder
+  const cx = 24, cw = w * 0.34, cy = 22, ch = 156;
+  const gasH = (V / 4.2) * (ch - 14);
+  const pistY = cy + ch - gasH;
+
+  ctx.fillStyle = '#F0FDFA';
+  ctx.fillRect(cx, pistY, cw, gasH);
+
+  const spd = 0.6 + (T / 300) * 1.0;
+  ctx.fillStyle = '#0F766E';
+  pts.forEach(p => {
+    p.rx += p.vx * 0.015 * spd; p.ry += p.vy * 0.015 * spd;
+    if (p.rx < 0.06 || p.rx > 0.94) p.vx *= -1;
+    if (p.ry < 0.06 || p.ry > 0.94) p.vy *= -1;
+    p.rx = Math.max(0.06, Math.min(0.94, p.rx));
+    p.ry = Math.max(0.06, Math.min(0.94, p.ry));
+    ctx.beginPath(); ctx.arc(cx + p.rx * cw, pistY + p.ry * gasH, 3, 0, Math.PI * 2); ctx.fill();
+  });
+
+  ctx.strokeStyle = '#374151'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + ch); ctx.lineTo(cx + cw, cy + ch); ctx.lineTo(cx + cw, cy); ctx.stroke();
+  ctx.fillStyle = '#374151'; ctx.fillRect(cx + 1, pistY - 8, cw - 2, 8);
+
+  // V-T Graph
+  const gx = w * 0.50, gw = w * 0.44, gy = 26, gh = 150;
+  ctx.strokeStyle = '#374151'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+
+  ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.moveTo(gx, gy + gh); ctx.lineTo(gx + gw * (600 / 650), gy + gh - (4.0 / 4.5) * gh); ctx.stroke();
+
+  const px = gx + (T / 650) * gw, py = gy + gh - (V / 4.5) * gh;
+  ctx.fillStyle = '#1A1D20'; ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#4B5563'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('তাপমাত্রা T (K)', gx + gw / 2, gy + gh + 16);
+  ctx.fillText('V', gx - 10, gy + 10);
+
+  requestAnimationFrame(render);
+}
+slT.addEventListener('input', updateText);
+updateText();
+requestAnimationFrame(render);
+
+</script>
+</body>
+</html>

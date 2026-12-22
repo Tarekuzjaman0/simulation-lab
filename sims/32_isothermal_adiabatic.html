@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>সমোষ্ণ ও রুদ্ধতাপীয় প্রক্রিয়া</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html, body {
+  width: 100%;
+  background: #FFFFFF;
+  color: #1A1D20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "SolaimanLipi", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+.sec {
+  padding: 16px;
+  border-bottom: 1px solid #EBEBEB;
+}
+.sec:last-child {
+  border-bottom: none;
+}
+.canvas-box {
+  width: 100%;
+  background: #FFFFFF;
+  position: relative;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ctrl-row {
+  margin-bottom: 14px;
+}
+.ctrl-row:last-child {
+  margin-bottom: 0;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.ctrl-label {
+  color: #374151;
+  font-weight: 500;
+}
+.ctrl-val {
+  color: #0F766E;
+  font-weight: 700;
+  font-size: 15px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #1A1D20;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.flat-btn {
+  flex: 1;
+  min-width: 78px;
+  padding: 9px 10px;
+  background: #F7F7F8;
+  color: #1A1D20;
+  border: 1px solid #E2E4E8;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.flat-btn.active {
+  background: #1A1D20;
+  color: #FFFFFF;
+  border-color: #1A1D20;
+}
+.sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+.formula-main {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1A1D20;
+  margin-bottom: 8px;
+}
+.calc-step {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.calc-res {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F766E;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E5E7EB;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.kv-item {
+  display: flex;
+  flex-direction: column;
+}
+.kv-k {
+  font-size: 12px;
+  color: #6B7280;
+}
+.kv-v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1D20;
+}
+.steps-list {
+  list-style: none;
+  counter-reset: st;
+}
+.steps-list li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 24px;
+  font-size: 13.5px;
+  color: #4B5563;
+  margin-bottom: 7px;
+}
+.steps-list li:last-child {
+  margin-bottom: 0;
+}
+.steps-list li::before {
+  content: counter(st, bengali) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #1A1D20;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sec canvas-box"><canvas id="cv"></canvas></div>
+<div class="sec">
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">শেষ আয়তন (V₂)</span><span class="ctrl-val" id="vV2">৪.০ লিটার</span></div>
+    <input type="range" id="slV2" min="1.0" max="6.0" step="0.2" value="4.0">
+  </div>
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">গ্যাসের প্রকৃতি (γ)</span><span class="ctrl-val" id="vGam">১.৪০ (দ্বি-পরমাণুক)</span></div>
+    <input type="range" id="slGam" min="1.33" max="1.67" step="0.01" value="1.40">
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">সূত্র ও তুলনা (আদি অবস্থা: P₁ = ৬ atm, V₁ = ১.০ L)</div>
+  <div class="formula-main">সমোষ্ণ: PV = k &nbsp;|&nbsp; রুদ্ধতাপীয়: PV^γ = k</div>
+  <div class="kv-grid">
+    <div class="kv-item"><span class="kv-k">সমোষ্ণ চাপ (P_iso)</span><span class="kv-v" id="outPi">১.৫০ atm</span></div>
+    <div class="kv-item"><span class="kv-k">রুদ্ধতাপীয় চাপ (P_adi)</span><span class="kv-v" id="outPa">০.৮৬ atm</span></div>
+  </div>
+  <div class="calc-res" id="res1">রুদ্ধতাপীয় লেখচিত্রটি সমোষ্ণ লেখচিত্রের চেয়ে γ গুণ বেশি খাড়া!</div>
+</div>
+<div class="sec">
+  <div class="sec-title">কীভাবে পরীক্ষা করবে</div>
+  <ol class="steps-list">
+    <li>শেষ আয়তন (V₂) বাড়ালে সবুজ (সমোষ্ণ) ও কালো (রুদ্ধতাপীয়) রেখার চাপের পার্থক্য দেখো।</li>
+    <li>রুদ্ধতাপীয় প্রসারণে গ্যাস দ্রুত ঠান্ডা হয় বলে চাপ সমোষ্ণ প্রক্রিয়ার চেয়ে দ্রুত কমে।</li>
+    <li>γ-এর মান ১.৬৭ (এক-পরমাণুক) করলে রুদ্ধতাপীয় রেখা আরও বেশি খাড়া হয়।</li>
+  </ol>
+</div>
+
+</div>
+<script>
+
+const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(val, dec) {
+  let s = (typeof dec === 'number') ? Number(val).toFixed(dec) : String(val);
+  return s.replace(/[0-9]/g, d => BN_DIGITS[d]);
+}
+function setupCanvas(canvas, aspectH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = canvas.parentElement.clientWidth || 360;
+  const h = aspectH;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+
+const cv = document.getElementById('cv');
+const slV2 = document.getElementById('slV2'), slGam = document.getElementById('slGam');
+
+function draw() {
+  const { ctx, w, h } = setupCanvas(cv, 215);
+  const V2 = parseFloat(slV2.value), gam = parseFloat(slGam.value);
+  const P1 = 6.0, V1 = 1.0;
+  const Piso = P1 * (V1 / V2);
+  const Padi = P1 * Math.pow(V1 / V2, gam);
+
+  let gLbl = '';
+  if (gam <= 1.35) gLbl = ' (বহু-পরমাণুক)';
+  else if (gam <= 1.45) gLbl = ' (দ্বি-পরমাণুক)';
+  else if (gam >= 1.64) gLbl = ' (এক-পরমাণুক)';
+
+  document.getElementById('vV2').textContent = bn(V2, 1) + ' লিটার';
+  document.getElementById('vGam').textContent = bn(gam, 2) + gLbl;
+  document.getElementById('outPi').textContent = bn(Piso, 2) + ' atm';
+  document.getElementById('outPa').textContent = bn(Padi, 2) + ' atm';
+
+  ctx.clearRect(0, 0, w, h);
+  const padL = 38, padR = 16, padT = 20, padB = 32;
+  const gw = w - padL - padR, gh = h - padT - padB;
+
+  ctx.strokeStyle = '#374151'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + gh); ctx.lineTo(w - padR, padT + gh); ctx.stroke();
+
+  // Isothermal curve (Teal)
+  ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  for (let vi = 1.0; vi <= 6.0; vi += 0.1) {
+    const pi = P1 * (V1 / vi);
+    const x = padL + (vi / 6.3) * gw, y = padT + gh - (pi / 6.5) * gh;
+    if (vi === 1.0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Adiabatic curve (Dark)
+  ctx.strokeStyle = '#1A1D20'; ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  for (let vi = 1.0; vi <= 6.0; vi += 0.1) {
+    const pa = P1 * Math.pow(V1 / vi, gam);
+    const x = padL + (vi / 6.3) * gw, y = padT + gh - (pa / 6.5) * gh;
+    if (vi === 1.0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Markers at V2
+  const mx = padL + (V2 / 6.3) * gw;
+  ctx.fillStyle = '#0F766E'; ctx.beginPath(); ctx.arc(mx, padT + gh - (Piso / 6.5) * gh, 4.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#1A1D20'; ctx.beginPath(); ctx.arc(mx, padT + gh - (Padi / 6.5) * gh, 4.5, 0, Math.PI * 2); ctx.fill();
+
+  // Legend
+  ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'right';
+  ctx.fillStyle = '#0F766E'; ctx.fillText('— সমোষ্ণ (Isothermal)', w - padR - 4, padT + 12);
+  ctx.fillStyle = '#1A1D20'; ctx.fillText('— রুদ্ধতাপীয় (Adiabatic)', w - padR - 4, padT + 28);
+
+  ctx.fillStyle = '#4B5563'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('আয়তন (V)', padL + gw / 2, h - 8);
+  ctx.fillText('P', padL - 14, padT + 10);
+}
+[slV2, slGam].forEach(el => el.addEventListener('input', draw));
+window.addEventListener('resize', draw);
+draw();
+
+</script>
+</body>
+</html>

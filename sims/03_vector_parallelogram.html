@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ভেক্টর লব্ধি (সামান্তরিক সূত্র)</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html, body {
+  width: 100%;
+  background: #FFFFFF;
+  color: #1A1D20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "SolaimanLipi", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+.sec {
+  padding: 16px;
+  border-bottom: 1px solid #EBEBEB;
+}
+.sec:last-child {
+  border-bottom: none;
+}
+.canvas-box {
+  width: 100%;
+  background: #FFFFFF;
+  position: relative;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ctrl-row {
+  margin-bottom: 14px;
+}
+.ctrl-row:last-child {
+  margin-bottom: 0;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.ctrl-label {
+  color: #374151;
+  font-weight: 500;
+}
+.ctrl-val {
+  color: #0F766E;
+  font-weight: 700;
+  font-size: 15px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #1A1D20;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.flat-btn {
+  flex: 1;
+  min-width: 90px;
+  padding: 9px 12px;
+  background: #F7F7F8;
+  color: #1A1D20;
+  border: 1px solid #E2E4E8;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.flat-btn.active {
+  background: #1A1D20;
+  color: #FFFFFF;
+  border-color: #1A1D20;
+}
+.sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+.formula-main {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1A1D20;
+  margin-bottom: 8px;
+}
+.calc-step {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.calc-res {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F766E;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E5E7EB;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.kv-item {
+  display: flex;
+  flex-direction: column;
+}
+.kv-k {
+  font-size: 12px;
+  color: #6B7280;
+}
+.kv-v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1D20;
+}
+.steps-list {
+  list-style: none;
+  counter-reset: st;
+}
+.steps-list li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 24px;
+  font-size: 13.5px;
+  color: #4B5563;
+  margin-bottom: 7px;
+}
+.steps-list li:last-child {
+  margin-bottom: 0;
+}
+.steps-list li::before {
+  content: counter(st, bengali) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #1A1D20;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sec canvas-box"><canvas id="cv"></canvas></div>
+<div class="sec">
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">প্রথম ভেক্টর (P)</span><span class="ctrl-val" id="vP">৬ একক</span></div>
+    <input type="range" id="slP" min="2" max="10" step="0.5" value="6">
+  </div>
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">দ্বিতীয় ভেক্টর (Q)</span><span class="ctrl-val" id="vQ">৫ একক</span></div>
+    <input type="range" id="slQ" min="2" max="10" step="0.5" value="5">
+  </div>
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">মধ্যবর্তী কোণ (α)</span><span class="ctrl-val" id="vA">৬০°</span></div>
+    <input type="range" id="slA" min="0" max="180" step="1" value="60">
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">সূত্র ও ধাপে ধাপে হিসাব</div>
+  <div class="formula-main">R = √(P² + Q² + 2PQ cos α)</div>
+  <div class="kv-grid">
+    <div class="kv-item"><span class="kv-k">লব্ধির মান (R)</span><span class="kv-v" id="outR">৯.৫৪ একক</span></div>
+    <div class="kv-item"><span class="kv-k">লব্ধির কোণ (θ)</span><span class="kv-v" id="outT">২৭.০°</span></div>
+  </div>
+  <div class="calc-step" id="step1"></div>
+  <div class="calc-res" id="res1"></div>
+</div>
+<div class="sec">
+  <div class="sec-title">কীভাবে পরীক্ষা করবে</div>
+  <ol class="steps-list">
+    <li>P ও Q ভেক্টরের মান এবং তাদের মধ্যবর্তী কোণ (α) পরিবর্তন করো।</li>
+    <li>কোণ α = ০° হলে লব্ধি সর্বোচ্চ (P + Q) এবং ১৮০° হলে সর্বনিম্ন (|P − Q|) হয় তা লক্ষ্য করো।</li>
+    <li>সবুজ তীরচিহ্নটি লব্ধি ভেক্টর R এবং এর দিক θ নির্দেশ করে।</li>
+  </ol>
+</div>
+
+</div>
+<script>
+
+const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(val, dec) {
+  let s = (typeof dec === 'number') ? Number(val).toFixed(dec) : String(val);
+  return s.replace(/[0-9]/g, d => BN_DIGITS[d]);
+}
+function setupCanvas(canvas, aspectH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = canvas.parentElement.clientWidth || 360;
+  const h = aspectH;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+
+const cv = document.getElementById('cv');
+const slP = document.getElementById('slP');
+const slQ = document.getElementById('slQ');
+const slA = document.getElementById('slA');
+
+function drawArrow(ctx, x1, y1, x2, y2, color, lw) {
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  const hl = 9;
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+  ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+  ctx.closePath(); ctx.fill();
+}
+
+function draw() {
+  const { ctx, w, h } = setupCanvas(cv, 240);
+  const P = parseFloat(slP.value);
+  const Q = parseFloat(slQ.value);
+  const A = parseFloat(slA.value);
+  const rad = A * Math.PI / 180;
+
+  const R = Math.sqrt(P*P + Q*Q + 2*P*Q*Math.cos(rad));
+  const theta = Math.atan2(Q * Math.sin(rad), P + Q * Math.cos(rad)) * 180 / Math.PI;
+
+  document.getElementById('vP').textContent = bn(P, 1) + ' একক';
+  document.getElementById('vQ').textContent = bn(Q, 1) + ' একক';
+  document.getElementById('vA').textContent = bn(A) + '°';
+  document.getElementById('outR').textContent = bn(R, 2) + ' একক';
+  document.getElementById('outT').textContent = bn(theta, 1) + '°';
+  document.getElementById('step1').textContent = `R = √(${bn(P,1)}² + ${bn(Q,1)}² + ২×${bn(P,1)}×${bn(Q,1)}×cos ${bn(A)}°)`;
+  document.getElementById('res1').textContent = `লব্ধি, R = ${bn(R, 2)} একক (P-এর সাথে ${bn(theta, 1)}° কোণে)`;
+
+  ctx.clearRect(0, 0, w, h);
+  const ox = A > 105 ? w * 0.46 : w * 0.22;
+  const oy = h - 38;
+  const sc = Math.min((w * 0.42) / 10, (h - 65) / 14);
+
+  const px = ox + P * sc, py = oy;
+  const qx = ox + Q * sc * Math.cos(rad), qy = oy - Q * sc * Math.sin(rad);
+  const rx = px + (qx - ox), ry = py + (qy - oy);
+
+  // Dashed parallelogram
+  ctx.save();
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = '#9CA3AF';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(px, py); ctx.lineTo(rx, ry); ctx.lineTo(qx, qy);
+  ctx.stroke();
+  ctx.restore();
+
+  // Angle arc
+  ctx.beginPath();
+  ctx.arc(ox, oy, 26, -rad, 0);
+  ctx.strokeStyle = '#6B7280';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  drawArrow(ctx, ox, oy, px, py, '#1A1D20', 2.2);
+  drawArrow(ctx, ox, oy, qx, qy, '#4B5563', 2.2);
+  drawArrow(ctx, ox, oy, rx, ry, '#0F766E', 2.8);
+
+  ctx.font = 'bold 12px sans-serif';
+  ctx.fillStyle = '#1A1D20'; ctx.fillText('P', (ox + px)/2, oy + 16);
+  ctx.fillStyle = '#4B5563'; ctx.fillText('Q', (ox + qx)/2 - 14, (oy + qy)/2 - 6);
+  ctx.fillStyle = '#0F766E'; ctx.fillText('R', (ox + rx)/2 + 6, (oy + ry)/2 - 8);
+}
+[slP, slQ, slA].forEach(el => el.addEventListener('input', draw));
+window.addEventListener('resize', draw);
+draw();
+
+</script>
+</body>
+</html>

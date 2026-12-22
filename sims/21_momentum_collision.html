@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ভরবেগের সংরক্ষণ ও সংঘর্ষ</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html, body {
+  width: 100%;
+  background: #FFFFFF;
+  color: #1A1D20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "SolaimanLipi", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+.sec {
+  padding: 16px;
+  border-bottom: 1px solid #EBEBEB;
+}
+.sec:last-child {
+  border-bottom: none;
+}
+.canvas-box {
+  width: 100%;
+  background: #FFFFFF;
+  position: relative;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ctrl-row {
+  margin-bottom: 14px;
+}
+.ctrl-row:last-child {
+  margin-bottom: 0;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.ctrl-label {
+  color: #374151;
+  font-weight: 500;
+}
+.ctrl-val {
+  color: #0F766E;
+  font-weight: 700;
+  font-size: 15px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #1A1D20;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.flat-btn {
+  flex: 1;
+  min-width: 78px;
+  padding: 9px 10px;
+  background: #F7F7F8;
+  color: #1A1D20;
+  border: 1px solid #E2E4E8;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.flat-btn.active {
+  background: #1A1D20;
+  color: #FFFFFF;
+  border-color: #1A1D20;
+}
+.sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+.formula-main {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1A1D20;
+  margin-bottom: 8px;
+}
+.calc-step {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.calc-res {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F766E;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E5E7EB;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.kv-item {
+  display: flex;
+  flex-direction: column;
+}
+.kv-k {
+  font-size: 12px;
+  color: #6B7280;
+}
+.kv-v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1D20;
+}
+.steps-list {
+  list-style: none;
+  counter-reset: st;
+}
+.steps-list li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 24px;
+  font-size: 13.5px;
+  color: #4B5563;
+  margin-bottom: 7px;
+}
+.steps-list li:last-child {
+  margin-bottom: 0;
+}
+.steps-list li::before {
+  content: counter(st, bengali) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #1A1D20;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sec canvas-box"><canvas id="cv"></canvas></div>
+<div class="sec">
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">১ম বস্তুর ভর (m₁)</span><span class="ctrl-val" id="vM1">৪ কেজি</span></div>
+    <input type="range" id="slM1" min="1" max="10" step="1" value="4">
+  </div>
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">১ম বস্তুর আদিবেগ (u₁)</span><span class="ctrl-val" id="vU1">৬ মি/সে</span></div>
+    <input type="range" id="slU1" min="1" max="10" step="1" value="6">
+  </div>
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">২য় বস্তুর ভর (m₂)</span><span class="ctrl-val" id="vM2">২ কেজি</span></div>
+    <input type="range" id="slM2" min="1" max="10" step="1" value="2">
+  </div>
+  <div class="btn-row">
+    <button class="flat-btn active" id="btnRun">সংঘর্ষ ঘটাও</button>
+    <button class="flat-btn" id="btnRes">রিসেট</button>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">সূত্র ও ধাপে ধাপে হিসাব (স্থিতিস্থাপক সংঘর্ষ, u₂ = ০)</div>
+  <div class="formula-main">m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</div>
+  <div class="kv-grid">
+    <div class="kv-item"><span class="kv-k">সংঘর্ষের পর v₁</span><span class="kv-v" id="outV1">২.০০ মি/সে</span></div>
+    <div class="kv-item"><span class="kv-k">সংঘর্ষের পর v₂</span><span class="kv-v" id="outV2">৮.০০ মি/সে</span></div>
+    <div class="kv-item"><span class="kv-k">আদি মোট ভরবেগ</span><span class="kv-v" id="outPi">২৪.০ kg·m/s</span></div>
+    <div class="kv-item"><span class="kv-k">শেষ মোট ভরবেগ</span><span class="kv-v" id="outPf">২৪.০ kg·m/s</span></div>
+  </div>
+  <div class="calc-res" id="res1">মোট ভরবেগ সর্বদা সংরক্ষিত থাকে</div>
+</div>
+<div class="sec">
+  <div class="sec-title">কীভাবে পরীক্ষা করবে</div>
+  <ol class="steps-list">
+    <li>m₁ ও m₂ সমান (যেমন ৪ ও ৪ কেজি) করে সংঘর্ষ ঘটাও—প্রথম বস্তু থেমে গিয়ে পুরো বেগ দ্বিতীয় বস্তুকে দিয়ে দেবে।</li>
+    <li>ভারী বস্তু হালকা বস্তুকে ধাক্কা দিলে হালকা বস্তুটি অনেক বেশি বেগে ছুটে যায়।</li>
+    <li>সংঘর্ষের আগে ও পরে মোট ভরবেগ (P) সর্বদা সমান থাকে তা যাচাই করো।</li>
+  </ol>
+</div>
+
+</div>
+<script>
+
+const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(val, dec) {
+  let s = (typeof dec === 'number') ? Number(val).toFixed(dec) : String(val);
+  return s.replace(/[0-9]/g, d => BN_DIGITS[d]);
+}
+function setupCanvas(canvas, aspectH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = canvas.parentElement.clientWidth || 360;
+  const h = aspectH;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+
+const cv = document.getElementById('cv');
+const slM1 = document.getElementById('slM1');
+const slU1 = document.getElementById('slU1');
+const slM2 = document.getElementById('slM2');
+let x1 = 48, x2 = 190, collided = false, running = false, lastTs = 0;
+
+function calc() {
+  const m1 = parseFloat(slM1.value), u1 = parseFloat(slU1.value), m2 = parseFloat(slM2.value);
+  const v1 = ((m1 - m2) / (m1 + m2)) * u1;
+  const v2 = ((2 * m1) / (m1 + m2)) * u1;
+  const P = m1 * u1;
+  return { m1, u1, m2, v1, v2, P };
+}
+
+function updateText() {
+  const { m1, u1, m2, v1, v2, P } = calc();
+  document.getElementById('vM1').textContent = bn(m1) + ' কেজি';
+  document.getElementById('vU1').textContent = bn(u1) + ' মি/সে';
+  document.getElementById('vM2').textContent = bn(m2) + ' কেজি';
+  document.getElementById('outV1').textContent = bn(v1, 2) + ' মি/সে';
+  document.getElementById('outV2').textContent = bn(v2, 2) + ' মি/সে';
+  document.getElementById('outPi').textContent = bn(P, 1) + ' kg·m/s';
+  document.getElementById('outPf').textContent = bn(m1 * v1 + m2 * v2, 1) + ' kg·m/s';
+}
+
+function resetPos() {
+  running = false; collided = false; x1 = 48; x2 = 185; lastTs = 0;
+}
+
+function render(ts) {
+  const { ctx, w, h } = setupCanvas(cv, 165);
+  const { m1, u1, m2, v1, v2 } = calc();
+  const r1 = 15 + m1 * 1.4, r2 = 15 + m2 * 1.4;
+
+  if (running) {
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.04);
+    lastTs = ts;
+    const sc = 18;
+    if (!collided) {
+      x1 += u1 * sc * dt;
+      if (x1 + r1 >= x2 - r2) {
+        x1 = x2 - r2 - r1;
+        collided = true;
+      }
+    } else {
+      x1 += v1 * sc * dt;
+      x2 += v2 * sc * dt;
+      if (x2 - r2 > w + 20 || x1 + r1 < -20) running = false;
+    }
+  }
+
+  ctx.clearRect(0, 0, w, h);
+  const gy = 122;
+  ctx.strokeStyle = '#374151'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(12, gy); ctx.lineTo(w - 12, gy); ctx.stroke();
+
+  // Ball 1
+  ctx.fillStyle = '#1A1D20';
+  ctx.beginPath(); ctx.arc(x1, gy - r1, r1, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(bn(m1), x1, gy - r1 + 4);
+
+  // Ball 2
+  ctx.fillStyle = '#0F766E';
+  ctx.beginPath(); ctx.arc(x2, gy - r2, r2, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText(bn(m2), x2, gy - r2 + 4);
+
+  ctx.fillStyle = '#4B5563'; ctx.font = '11px sans-serif';
+  ctx.fillText(collided ? `v₁=${bn(v1,1)}` : `u₁=${bn(u1)}`, x1, gy + 18);
+  ctx.fillText(collided ? `v₂=${bn(v2,1)}` : `u₂=০`, x2, gy + 18);
+
+  requestAnimationFrame(render);
+}
+document.getElementById('btnRun').onclick = () => { resetPos(); running = true; };
+document.getElementById('btnRes').onclick = resetPos;
+[slM1, slU1, slM2].forEach(el => el.addEventListener('input', () => { resetPos(); updateText(); }));
+updateText();
+requestAnimationFrame(render);
+
+</script>
+</body>
+</html>

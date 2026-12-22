@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>অবতল দর্পণে বিম্ব গঠন</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html, body {
+  width: 100%;
+  background: #FFFFFF;
+  color: #1A1D20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "SolaimanLipi", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+.sec {
+  padding: 16px;
+  border-bottom: 1px solid #EBEBEB;
+}
+.sec:last-child {
+  border-bottom: none;
+}
+.canvas-box {
+  width: 100%;
+  background: #FFFFFF;
+  position: relative;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ctrl-row {
+  margin-bottom: 14px;
+}
+.ctrl-row:last-child {
+  margin-bottom: 0;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.ctrl-label {
+  color: #374151;
+  font-weight: 500;
+}
+.ctrl-val {
+  color: #0F766E;
+  font-weight: 700;
+  font-size: 15px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #1A1D20;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.flat-btn {
+  flex: 1;
+  min-width: 78px;
+  padding: 9px 10px;
+  background: #F7F7F8;
+  color: #1A1D20;
+  border: 1px solid #E2E4E8;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.flat-btn.active {
+  background: #1A1D20;
+  color: #FFFFFF;
+  border-color: #1A1D20;
+}
+.sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+.formula-main {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1A1D20;
+  margin-bottom: 8px;
+}
+.calc-step {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.calc-res {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F766E;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E5E7EB;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.kv-item {
+  display: flex;
+  flex-direction: column;
+}
+.kv-k {
+  font-size: 12px;
+  color: #6B7280;
+}
+.kv-v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1D20;
+}
+.steps-list {
+  list-style: none;
+  counter-reset: st;
+}
+.steps-list li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 24px;
+  font-size: 13.5px;
+  color: #4B5563;
+  margin-bottom: 7px;
+}
+.steps-list li:last-child {
+  margin-bottom: 0;
+}
+.steps-list li::before {
+  content: counter(st, bengali) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #1A1D20;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sec canvas-box"><canvas id="cv"></canvas></div>
+<div class="sec">
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">বস্তুর দূরত্ব (u)</span><span class="ctrl-val" id="vU">৩০ সেমি</span></div>
+    <input type="range" id="slU" min="6" max="50" step="1" value="30">
+  </div>
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">ফোকাস দূরত্ব (f)</span><span class="ctrl-val" id="vF">১৫ সেমি</span></div>
+    <input type="range" id="slF" min="10" max="22" step="1" value="15">
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">সূত্র ও ধাপে ধাপে হিসাব</div>
+  <div class="formula-main">1/u + 1/v = 1/f &nbsp;|&nbsp; বিবর্ধন, m = −v / u</div>
+  <div class="kv-grid">
+    <div class="kv-item"><span class="kv-k">বিম্বের দূরত্ব (v)</span><span class="kv-v" id="outV">৩০.০ সেমি</span></div>
+    <div class="kv-item"><span class="kv-k">বিবর্ধন (|m|)</span><span class="kv-v" id="outM">১.০০ গুণ</span></div>
+  </div>
+  <div class="calc-res" id="res1">বিম্বের প্রকৃতি: বাস্তব, উল্টো ও সমান আকারের</div>
+</div>
+<div class="sec">
+  <div class="sec-title">কীভাবে পরীক্ষা করবে</div>
+  <ol class="steps-list">
+    <li>বস্তুকে বক্রতার কেন্দ্রে (u = 2f) রাখলে ঠিক সেখানেই সমান আকারের উল্টো বিম্ব গঠিত হয়।</li>
+    <li>বস্তুকে ফোকাসের ভেতরে (u < f) আনলে দর্পণের পেছনে অবাস্তব, সোজা ও বিবর্ধিত বিম্ব গঠিত হয়।</li>
+    <li>বস্তু ফোকাসে (u = f) থাকলে প্রতিফলিত রশ্মি সমান্তরাল হয়ে অসীমে চলে যায়।</li>
+  </ol>
+</div>
+
+</div>
+<script>
+
+const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(val, dec) {
+  let s = (typeof dec === 'number') ? Number(val).toFixed(dec) : String(val);
+  return s.replace(/[0-9]/g, d => BN_DIGITS[d]);
+}
+function setupCanvas(canvas, aspectH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = canvas.parentElement.clientWidth || 360;
+  const h = aspectH;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+
+const cv = document.getElementById('cv');
+const slU = document.getElementById('slU'), slF = document.getElementById('slF');
+
+function draw() {
+  const { ctx, w, h } = setupCanvas(cv, 215);
+  const u = parseFloat(slU.value), f = parseFloat(slF.value);
+  document.getElementById('vU').textContent = bn(u) + ' সেমি';
+  document.getElementById('vF').textContent = bn(f) + ' সেমি';
+
+  let v = null, m = null;
+  if (Math.abs(u - f) < 0.01) {
+    document.getElementById('outV').textContent = 'অসীম (∞)';
+    document.getElementById('outM').textContent = 'অসীম';
+    document.getElementById('res1').textContent = 'বিম্বের প্রকৃতি: অসীমে গঠিত';
+  } else {
+    v = (u * f) / (u - f);
+    m = -v / u;
+    document.getElementById('outV').textContent = bn(v, 1) + ' সেমি';
+    document.getElementById('outM').textContent = bn(Math.abs(m), 2) + ' গুণ';
+    document.getElementById('res1').textContent = v > 0 ? 'বিম্বের প্রকৃতি: বাস্তব ও উল্টো (দর্পণের সামনে)' : 'বিম্বের প্রকৃতি: অবাস্তব ও সোজা (দর্পণের পেছনে)';
+  }
+
+  ctx.clearRect(0, 0, w, h);
+  const mx = w * 0.66, cy = h / 2;
+  const sc = (mx - 18) / 52;
+
+  // Principal axis
+  ctx.strokeStyle = '#9CA3AF'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(8, cy); ctx.lineTo(w - 8, cy); ctx.stroke();
+
+  // Concave mirror arc
+  ctx.strokeStyle = '#1A1D20'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(mx - 88, cy, 88, -0.78, 0.78); ctx.stroke();
+
+  // F & C points
+  [[f, 'F'], [2 * f, 'C']].forEach(([d, lbl]) => {
+    const x = mx - d * sc;
+    ctx.fillStyle = '#374151'; ctx.beginPath(); ctx.arc(x, cy, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '10.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(lbl, x, cy + 15);
+  });
+
+  // Object
+  const ox = mx - u * sc, oh = 36;
+  ctx.strokeStyle = '#1A1D20'; ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(ox, cy); ctx.lineTo(ox, cy - oh); ctx.stroke();
+
+  if (v !== null) {
+    const ix = mx - v * sc; // if v<0, behind mirror (right of mx)
+    const ih = oh * m;
+    const iy = cy - ih;
+
+    // Rays
+    ctx.strokeStyle = '#6B7280'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(ox, cy - oh); ctx.lineTo(mx, cy - oh); ctx.stroke();
+    if (v > 0 && ix > 8) {
+      ctx.beginPath(); ctx.moveTo(mx, cy - oh); ctx.lineTo(ix, iy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, cy - oh); ctx.lineTo(mx, cy); ctx.lineTo(ix, iy); ctx.stroke();
+    } else if (v < 0 && ix < w - 8) {
+      ctx.beginPath(); ctx.moveTo(mx, cy - oh); ctx.lineTo(mx - f * sc, cy); ctx.stroke();
+      ctx.save(); ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(mx, cy - oh); ctx.lineTo(ix, iy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(mx, cy); ctx.lineTo(ix, iy); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Image arrow
+    if (ix > 8 && ix < w - 8 && Math.abs(ih) < 105) {
+      ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(ix, cy); ctx.lineTo(ix, iy); ctx.stroke();
+    }
+  }
+}
+[slU, slF].forEach(el => el.addEventListener('input', draw));
+window.addEventListener('resize', draw);
+draw();
+
+</script>
+</body>
+</html>

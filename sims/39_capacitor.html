@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>সমান্তরাল পাত ধারক</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html, body {
+  width: 100%;
+  background: #FFFFFF;
+  color: #1A1D20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "SolaimanLipi", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+.sec {
+  padding: 16px;
+  border-bottom: 1px solid #EBEBEB;
+}
+.sec:last-child {
+  border-bottom: none;
+}
+.canvas-box {
+  width: 100%;
+  background: #FFFFFF;
+  position: relative;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ctrl-row {
+  margin-bottom: 14px;
+}
+.ctrl-row:last-child {
+  margin-bottom: 0;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.ctrl-label {
+  color: #374151;
+  font-weight: 500;
+}
+.ctrl-val {
+  color: #0F766E;
+  font-weight: 700;
+  font-size: 15px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #1A1D20;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.flat-btn {
+  flex: 1;
+  min-width: 78px;
+  padding: 9px 10px;
+  background: #F7F7F8;
+  color: #1A1D20;
+  border: 1px solid #E2E4E8;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.flat-btn.active {
+  background: #1A1D20;
+  color: #FFFFFF;
+  border-color: #1A1D20;
+}
+.sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+.formula-main {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1A1D20;
+  margin-bottom: 8px;
+}
+.calc-step {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.calc-res {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F766E;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E5E7EB;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.kv-item {
+  display: flex;
+  flex-direction: column;
+}
+.kv-k {
+  font-size: 12px;
+  color: #6B7280;
+}
+.kv-v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1D20;
+}
+.steps-list {
+  list-style: none;
+  counter-reset: st;
+}
+.steps-list li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 24px;
+  font-size: 13.5px;
+  color: #4B5563;
+  margin-bottom: 7px;
+}
+.steps-list li:last-child {
+  margin-bottom: 0;
+}
+.steps-list li::before {
+  content: counter(st, bengali) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #1A1D20;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sec canvas-box"><canvas id="cv"></canvas></div>
+<div class="sec">
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">পাতের ক্ষেত্রফল (A)</span><span class="ctrl-val" id="vA">২০০ সেমি²</span></div>
+    <input type="range" id="slA" min="50" max="500" step="25" value="200">
+  </div>
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">পাতদ্বয়ের দূরত্ব (d)</span><span class="ctrl-val" id="vD">২.০ মিমি</span></div>
+    <input type="range" id="slD" min="0.5" max="5.0" step="0.5" value="2.0">
+  </div>
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">ডাইইলেকট্রিক ধ্রুবক (K)</span><span class="ctrl-val" id="vK">১.০ (বায়ু)</span></div>
+    <input type="range" id="slK" min="1" max="6" step="0.5" value="1">
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">সূত্র ও ধাপে ধাপে হিসাব (বিভব V = ১২ ভোল্ট, ε₀ = ৮.৮৫×১০⁻¹²)</div>
+  <div class="formula-main">C = (K ε₀ A) / d &nbsp;|&nbsp; সঞ্চিত শক্তি, U = ½ C V²</div>
+  <div class="kv-grid">
+    <div class="kv-item"><span class="kv-k">ধারকত্ব (C)</span><span class="kv-v" id="outC">৮৮.৫ pF</span></div>
+    <div class="kv-item"><span class="kv-k">সঞ্চিত চার্জ (Q = CV)</span><span class="kv-v" id="outQ">১.০৬ nC</span></div>
+  </div>
+  <div class="calc-res" id="res1"></div>
+</div>
+<div class="sec">
+  <div class="sec-title">কীভাবে পরীক্ষা করবে</div>
+  <ol class="steps-list">
+    <li>পাতের ক্ষেত্রফল (A) বাড়ালে বা দূরত্ব (d) কমালে ধারকত্ব (C) কীভাবে বাড়ে তা দেখো।</li>
+    <li>দুই পাতের মাঝে ডাইইলেকট্রিক মাধ্যম (K > ১) ঢোকালে ধারকত্ব K গুণ বেড়ে যায়।</li>
+    <li>ধারকত্ব বাড়লে একই ভোল্টেজে বেশি চার্জ (Q) ও শক্তি (U) সঞ্চিত হয়।</li>
+  </ol>
+</div>
+
+</div>
+<script>
+
+const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(val, dec) {
+  let s = (typeof dec === 'number') ? Number(val).toFixed(dec) : String(val);
+  return s.replace(/[0-9]/g, d => BN_DIGITS[d]);
+}
+function setupCanvas(canvas, aspectH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = canvas.parentElement.clientWidth || 360;
+  const h = aspectH;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+
+const cv = document.getElementById('cv');
+const slA = document.getElementById('slA'), slD = document.getElementById('slD'), slK = document.getElementById('slK');
+
+function draw() {
+  const { ctx, w, h } = setupCanvas(cv, 195);
+  const Acm2 = parseFloat(slA.value), dMm = parseFloat(slD.value), K = parseFloat(slK.value);
+  const eps0 = 8.854e-12, V = 12;
+  const C = K * eps0 * (Acm2 * 1e-4) / (dMm * 1e-3); // Farads
+  const C_pF = C * 1e12;
+  const Q_nC = C * V * 1e9;
+  const U_nJ = 0.5 * C * V * V * 1e9;
+
+  document.getElementById('vA').textContent = bn(Acm2) + ' সেমি²';
+  document.getElementById('vD').textContent = bn(dMm, 1) + ' মিমি';
+  document.getElementById('vK').textContent = bn(K, 1) + (K === 1 ? ' (বায়ু)' : ' (ডাইইলেকট্রিক)');
+  document.getElementById('outC').textContent = bn(C_pF, 1) + ' pF';
+  document.getElementById('outQ').textContent = bn(Q_nC, 2) + ' nC';
+  document.getElementById('res1').textContent = `সঞ্চিত শক্তি, U = ${bn(U_nJ, 2)} ন্যানোজুল`;
+
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2, cy = 96;
+  const plateW = 90 + (Acm2 / 500) * 120;
+  const gap = 16 + dMm * 12;
+
+  // Dielectric fill if K > 1
+  if (K > 1) {
+    ctx.fillStyle = `rgba(15, 118, 110, ${0.12 + (K - 1) * 0.08})`;
+    ctx.fillRect(cx - plateW / 2, cy - gap / 2, plateW, gap);
+  }
+
+  // Electric field lines
+  ctx.strokeStyle = '#9CA3AF'; ctx.lineWidth = 1;
+  const nLines = Math.max(3, Math.round(plateW / 24));
+  for (let i = 0; i < nLines; i++) {
+    const lx = cx - plateW / 2 + 12 + (i / (nLines - 1)) * (plateW - 24);
+    ctx.beginPath(); ctx.moveTo(lx, cy - gap / 2); ctx.lineTo(lx, cy + gap / 2); ctx.stroke();
+  }
+
+  // Top (+) & Bottom (-) Plates
+  ctx.fillStyle = '#1A1D20';
+  ctx.fillRect(cx - plateW / 2, cy - gap / 2 - 8, plateW, 8);
+  ctx.fillStyle = '#0F766E';
+  ctx.fillRect(cx - plateW / 2, cy + gap / 2, plateW, 8);
+
+  // Wires
+  ctx.strokeStyle = '#374151'; ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - gap / 2 - 8); ctx.lineTo(cx, 12);
+  ctx.moveTo(cx, cy + gap / 2 + 8); ctx.lineTo(cx, h - 12);
+  ctx.stroke();
+
+  // Charge signs
+  ctx.fillStyle = '#B91C1C'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('+ + + + +', cx, cy - gap / 2 - 13);
+  ctx.fillStyle = '#0F766E';
+  ctx.fillText('− − − − −', cx, cy + gap / 2 + 22);
+}
+[slA, slD, slK].forEach(el => el.addEventListener('input', draw));
+window.addEventListener('resize', draw);
+draw();
+
+</script>
+</body>
+</html>

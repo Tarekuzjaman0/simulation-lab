@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>প্রাসের গতি</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html, body {
+  width: 100%;
+  background: #FFFFFF;
+  color: #1A1D20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "SolaimanLipi", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+.sec {
+  padding: 16px;
+  border-bottom: 1px solid #EBEBEB;
+}
+.sec:last-child {
+  border-bottom: none;
+}
+.canvas-box {
+  width: 100%;
+  background: #FFFFFF;
+  position: relative;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ctrl-row {
+  margin-bottom: 14px;
+}
+.ctrl-row:last-child {
+  margin-bottom: 0;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.ctrl-label {
+  color: #374151;
+  font-weight: 500;
+}
+.ctrl-val {
+  color: #0F766E;
+  font-weight: 700;
+  font-size: 15px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #1A1D20;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.flat-btn {
+  flex: 1;
+  min-width: 90px;
+  padding: 9px 12px;
+  background: #F7F7F8;
+  color: #1A1D20;
+  border: 1px solid #E2E4E8;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.flat-btn.active {
+  background: #1A1D20;
+  color: #FFFFFF;
+  border-color: #1A1D20;
+}
+.sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+.formula-main {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1A1D20;
+  margin-bottom: 8px;
+}
+.calc-step {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.calc-res {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F766E;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E5E7EB;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.kv-item {
+  display: flex;
+  flex-direction: column;
+}
+.kv-k {
+  font-size: 12px;
+  color: #6B7280;
+}
+.kv-v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1D20;
+}
+.steps-list {
+  list-style: none;
+  counter-reset: st;
+}
+.steps-list li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 24px;
+  font-size: 13.5px;
+  color: #4B5563;
+  margin-bottom: 7px;
+}
+.steps-list li:last-child {
+  margin-bottom: 0;
+}
+.steps-list li::before {
+  content: counter(st, bengali) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #1A1D20;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sec canvas-box"><canvas id="cv"></canvas></div>
+<div class="sec">
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">নিক্ষেপণ বেগ (v₀)</span><span class="ctrl-val" id="vV">২৫ মি/সে</span></div>
+    <input type="range" id="slV" min="10" max="40" step="1" value="25">
+  </div>
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">নিক্ষেপণ কোণ (θ)</span><span class="ctrl-val" id="vA">৪৫°</span></div>
+    <input type="range" id="slA" min="15" max="80" step="1" value="45">
+  </div>
+  <div class="btn-row">
+    <button class="flat-btn active" id="btnLaunch">নিক্ষেপ করুন</button>
+    <button class="flat-btn" id="btnReset">রিসেট</button>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">সূত্র ও ধাপে ধাপে হিসাব (g = ৯.৮ মি/সে²)</div>
+  <div class="formula-main">R = (v₀² sin 2θ)/g &nbsp;|&nbsp; H = (v₀² sin²θ)/(2g)</div>
+  <div class="kv-grid">
+    <div class="kv-item"><span class="kv-k">সর্বোচ্চ উচ্চতা (H)</span><span class="kv-v" id="outH">১৫.৯৪ মি</span></div>
+    <div class="kv-item"><span class="kv-k">আনুভূমিক পাল্লা (R)</span><span class="kv-v" id="outR">৬৩.৭৮ মি</span></div>
+    <div class="kv-item"><span class="kv-k">বিচরণকাল (T)</span><span class="kv-v" id="outT">৩.৬১ সে</span></div>
+    <div class="kv-item"><span class="kv-k">বর্তমান সময় (t)</span><span class="kv-v" id="outNow">০.০০ সে</span></div>
+  </div>
+  <div class="calc-res" id="res1"></div>
+</div>
+<div class="sec">
+  <div class="sec-title">কীভাবে পরীক্ষা করবে</div>
+  <ol class="steps-list">
+    <li>নিক্ষেপণ বেগ (v₀) এবং কোণ (θ) ঠিক করে "নিক্ষেপ করুন" বাটনে চাপ দাও।</li>
+    <li>কোণ ৪৫° রাখলে আনুভূমিক পাল্লা (R) সর্বোচ্চ হয় কি না তা যাচাই করো।</li>
+    <li>৩০° এবং ৬০° কোণে একই বেগে নিক্ষেপ করলে পাল্লা সমান হয় তা লক্ষ্য করো।</li>
+  </ol>
+</div>
+
+</div>
+<script>
+
+const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(val, dec) {
+  let s = (typeof dec === 'number') ? Number(val).toFixed(dec) : String(val);
+  return s.replace(/[0-9]/g, d => BN_DIGITS[d]);
+}
+function setupCanvas(canvas, aspectH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = canvas.parentElement.clientWidth || 360;
+  const h = aspectH;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+
+const cv = document.getElementById('cv');
+const slV = document.getElementById('slV');
+const slA = document.getElementById('slA');
+const g = 9.8;
+let animId = null, curT = 0, running = false;
+
+function getMetrics() {
+  const v0 = parseFloat(slV.value);
+  const deg = parseFloat(slA.value);
+  const rad = deg * Math.PI / 180;
+  const T = (2 * v0 * Math.sin(rad)) / g;
+  const H = (v0 * v0 * Math.sin(rad) * Math.sin(rad)) / (2 * g);
+  const R = (v0 * v0 * Math.sin(2 * rad)) / g;
+  return { v0, deg, rad, T, H, R };
+}
+
+function draw() {
+  const { ctx, w, h } = setupCanvas(cv, 220);
+  const { v0, deg, rad, T, H, R } = getMetrics();
+
+  document.getElementById('vV').textContent = bn(v0) + ' মি/সে';
+  document.getElementById('vA').textContent = bn(deg) + '°';
+  document.getElementById('outH').textContent = bn(H, 2) + ' মি';
+  document.getElementById('outR').textContent = bn(R, 2) + ' মি';
+  document.getElementById('outT').textContent = bn(T, 2) + ' সে';
+  document.getElementById('outNow').textContent = bn(curT, 2) + ' সে';
+  document.getElementById('res1').textContent = `পাল্লা R = ${bn(R,2)} মি, সর্বোচ্চ উচ্চতা H = ${bn(H,2)} মি`;
+
+  ctx.clearRect(0, 0, w, h);
+  const ox = 28, oy = h - 28;
+  const maxX = 170, maxY = 85;
+  const scX = (w - 46) / maxX, scY = (h - 46) / maxY;
+
+  // Ground
+  ctx.strokeStyle = '#374151'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(14, oy); ctx.lineTo(w - 14, oy); ctx.stroke();
+
+  // Trajectory path
+  ctx.save();
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = '#9CA3AF'; ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  for (let i = 0; i <= 60; i++) {
+    const ti = (i / 60) * T;
+    const x = ox + v0 * Math.cos(rad) * ti * scX;
+    const y = oy - (v0 * Math.sin(rad) * ti - 0.5 * g * ti * ti) * scY;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // Traveled path
+  ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  const steps = 40;
+  for (let i = 0; i <= steps; i++) {
+    const ti = (i / steps) * curT;
+    const x = ox + v0 * Math.cos(rad) * ti * scX;
+    const y = oy - (v0 * Math.sin(rad) * ti - 0.5 * g * ti * ti) * scY;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Ball
+  const bx = ox + v0 * Math.cos(rad) * curT * scX;
+  const by = oy - Math.max(0, v0 * Math.sin(rad) * curT - 0.5 * g * curT * curT) * scY;
+  ctx.fillStyle = '#1A1D20';
+  ctx.beginPath(); ctx.arc(bx, by, 6, 0, Math.PI * 2); ctx.fill();
+
+  // Peak marker
+  const px = ox + (R / 2) * scX, py = oy - H * scY;
+  ctx.fillStyle = '#6B7280'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(`H = ${bn(H,1)} মি`, px, Math.max(14, py - 8));
+  ctx.fillText(`R = ${bn(R,1)} মি`, ox + R * scX, oy + 16);
+}
+
+let lastTs = 0;
+function loop(ts) {
+  if (!running) return;
+  if (!lastTs) lastTs = ts;
+  const dt = Math.min((ts - lastTs) / 1000, 0.05);
+  lastTs = ts;
+  const { T } = getMetrics();
+  curT += dt * 1.2;
+  if (curT >= T) { curT = T; running = false; }
+  draw();
+  if (running) animId = requestAnimationFrame(loop);
+}
+
+document.getElementById('btnLaunch').onclick = () => {
+  curT = 0; running = true; lastTs = 0;
+  cancelAnimationFrame(animId);
+  animId = requestAnimationFrame(loop);
+};
+document.getElementById('btnReset').onclick = () => {
+  running = false; curT = 0; cancelAnimationFrame(animId); draw();
+};
+[slV, slA].forEach(el => el.addEventListener('input', () => { running = false; curT = 0; draw(); }));
+window.addEventListener('resize', draw);
+draw();
+
+</script>
+</body>
+</html>

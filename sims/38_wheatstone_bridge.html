@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>হুইটস্টোন ব্রিজ</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html, body {
+  width: 100%;
+  background: #FFFFFF;
+  color: #1A1D20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "SolaimanLipi", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+.sec {
+  padding: 16px;
+  border-bottom: 1px solid #EBEBEB;
+}
+.sec:last-child {
+  border-bottom: none;
+}
+.canvas-box {
+  width: 100%;
+  background: #FFFFFF;
+  position: relative;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ctrl-row {
+  margin-bottom: 14px;
+}
+.ctrl-row:last-child {
+  margin-bottom: 0;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.ctrl-label {
+  color: #374151;
+  font-weight: 500;
+}
+.ctrl-val {
+  color: #0F766E;
+  font-weight: 700;
+  font-size: 15px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #1A1D20;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.flat-btn {
+  flex: 1;
+  min-width: 78px;
+  padding: 9px 10px;
+  background: #F7F7F8;
+  color: #1A1D20;
+  border: 1px solid #E2E4E8;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.flat-btn.active {
+  background: #1A1D20;
+  color: #FFFFFF;
+  border-color: #1A1D20;
+}
+.sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+.formula-main {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1A1D20;
+  margin-bottom: 8px;
+}
+.calc-step {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.calc-res {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F766E;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E5E7EB;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.kv-item {
+  display: flex;
+  flex-direction: column;
+}
+.kv-k {
+  font-size: 12px;
+  color: #6B7280;
+}
+.kv-v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1D20;
+}
+.steps-list {
+  list-style: none;
+  counter-reset: st;
+}
+.steps-list li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 24px;
+  font-size: 13.5px;
+  color: #4B5563;
+  margin-bottom: 7px;
+}
+.steps-list li:last-child {
+  margin-bottom: 0;
+}
+.steps-list li::before {
+  content: counter(st, bengali) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #1A1D20;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sec canvas-box"><canvas id="cv"></canvas></div>
+<div class="sec">
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">রোধ P (১ম বাহু)</span><span class="ctrl-val" id="vP">১০ Ω</span></div>
+    <input type="range" id="slP" min="2" max="20" step="1" value="10">
+  </div>
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">রোধ Q (২য় বাহু)</span><span class="ctrl-val" id="vQ">২০ Ω</span></div>
+    <input type="range" id="slQ" min="2" max="40" step="2" value="20">
+  </div>
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">রোধ R (৩য় বাহু)</span><span class="ctrl-val" id="vR">৫ Ω</span></div>
+    <input type="range" id="slR" min="2" max="20" step="1" value="5">
+  </div>
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">পরিবর্তনশীল রোধ S (৪র্থ বাহু)</span><span class="ctrl-val" id="vS">১০ Ω</span></div>
+    <input type="range" id="slS" min="2" max="40" step="1" value="10">
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">সূত্র ও ভারসাম্যের শর্ত</div>
+  <div class="formula-main">P / Q = R / S &nbsp;⇒&nbsp; S_ভারসাম্য = (Q × R) / P</div>
+  <div class="kv-grid">
+    <div class="kv-item"><span class="kv-k">অনুপাত P / Q</span><span class="kv-v" id="outPQ">০.৫০</span></div>
+    <div class="kv-item"><span class="kv-k">অনুপাত R / S</span><span class="kv-v" id="outRS">০.৫০</span></div>
+  </div>
+  <div class="calc-res" id="res1">ব্রিজটি ভারসাম্যে আছে! (গ্যালভানোমিটার পাঠ I_g = ০)</div>
+</div>
+<div class="sec">
+  <div class="sec-title">কীভাবে পরীক্ষা করবে</div>
+  <ol class="steps-list">
+    <li>P, Q, R যেকোনো মানে রেখে S স্লাইডার সরিয়ে গ্যালভানোমিটারের কাঁটা ০-তে আনো।</li>
+    <li>যখন P/Q = R/S হয়, তখন মাঝের গ্যালভানোমিটার দিয়ে কোনো বিদ্যুৎ প্রবাহিত হয় না।</li>
+    <li>এই নীতিতে যেকোনো একটি অজানা রোধের মান নিখুঁতভাবে নির্ণয় করা যায়।</li>
+  </ol>
+</div>
+
+</div>
+<script>
+
+const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(val, dec) {
+  let s = (typeof dec === 'number') ? Number(val).toFixed(dec) : String(val);
+  return s.replace(/[0-9]/g, d => BN_DIGITS[d]);
+}
+function setupCanvas(canvas, aspectH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = canvas.parentElement.clientWidth || 360;
+  const h = aspectH;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+
+const cv = document.getElementById('cv');
+const slP = document.getElementById('slP'), slQ = document.getElementById('slQ');
+const slR = document.getElementById('slR'), slS = document.getElementById('slS');
+
+function draw() {
+  const { ctx, w, h } = setupCanvas(cv, 210);
+  const P = parseFloat(slP.value), Q = parseFloat(slQ.value);
+  const R = parseFloat(slR.value), S = parseFloat(slS.value);
+  const pq = P / Q, rs = R / S;
+  const sBal = (Q * R) / P;
+  const diff = (R / (R + S)) - (P / (P + Q)); // proportional to V_B - V_D
+  const balanced = Math.abs(diff) < 0.006;
+
+  document.getElementById('vP').textContent = bn(P) + ' Ω';
+  document.getElementById('vQ').textContent = bn(Q) + ' Ω';
+  document.getElementById('vR').textContent = bn(R) + ' Ω';
+  document.getElementById('vS').textContent = bn(S) + ' Ω';
+  document.getElementById('outPQ').textContent = bn(pq, 2);
+  document.getElementById('outRS').textContent = bn(rs, 2);
+  document.getElementById('res1').textContent = balanced
+    ? 'ব্রিজটি ভারসাম্যে আছে! (গ্যালভানোমিটার প্রবাহ I_g = ০)'
+    : `অসাম্যাবস্থা! ভারসাম্যের জন্য প্রয়োজন S = ${bn(sBal, 1)} Ω`;
+
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2, cy = 105, rx = 95, ry = 76;
+  const A = [cx, cy - ry], B = [cx + rx, cy], C = [cx, cy + ry], D = [cx - rx, cy];
+
+  // Diamond arms
+  ctx.strokeStyle = '#374151'; ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.lineTo(C[0], C[1]); ctx.lineTo(D[0], D[1]); ctx.closePath();
+  ctx.stroke();
+
+  // Middle Galvanometer bridge D-B
+  ctx.strokeStyle = balanced ? '#0F766E' : '#B91C1C'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(D[0], D[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+
+  // Galvanometer circle
+  ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = balanced ? '#0F766E' : '#1A1D20'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  // Needle
+  const nAng = Math.max(-0.9, Math.min(0.9, diff * 4.5));
+  ctx.strokeStyle = balanced ? '#0F766E' : '#B91C1C'; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.moveTo(cx, cy + 8); ctx.lineTo(cx + 15 * Math.sin(nAng), cy + 8 - 18 * Math.cos(nAng)); ctx.stroke();
+
+  ctx.fillStyle = '#1A1D20'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(`P=${bn(P)}Ω`, cx - rx/2 - 22, cy - ry/2);
+  ctx.fillText(`Q=${bn(Q)}Ω`, cx + rx/2 + 22, cy - ry/2);
+  ctx.fillText(`R=${bn(R)}Ω`, cx - rx/2 - 22, cy + ry/2 + 12);
+  ctx.fillText(`S=${bn(S)}Ω`, cx + rx/2 + 22, cy + ry/2 + 12);
+  ctx.fillStyle = '#6B7280'; ctx.font = '10.5px sans-serif';
+  ctx.fillText('G', cx, cy + 18);
+}
+[slP, slQ, slR, slS].forEach(el => el.addEventListener('input', draw));
+window.addEventListener('resize', draw);
+draw();
+
+</script>
+</body>
+</html>

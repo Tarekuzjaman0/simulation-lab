@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>পূর্ণ অভ্যন্তরীণ প্রতিফলন ও সংকট কোণ</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html, body {
+  width: 100%;
+  background: #FFFFFF;
+  color: #1A1D20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "SolaimanLipi", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+.sec {
+  padding: 16px;
+  border-bottom: 1px solid #EBEBEB;
+}
+.sec:last-child {
+  border-bottom: none;
+}
+.canvas-box {
+  width: 100%;
+  background: #FFFFFF;
+  position: relative;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ctrl-row {
+  margin-bottom: 14px;
+}
+.ctrl-row:last-child {
+  margin-bottom: 0;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.ctrl-label {
+  color: #374151;
+  font-weight: 500;
+}
+.ctrl-val {
+  color: #0F766E;
+  font-weight: 700;
+  font-size: 15px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #1A1D20;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.flat-btn {
+  flex: 1;
+  min-width: 78px;
+  padding: 9px 10px;
+  background: #F7F7F8;
+  color: #1A1D20;
+  border: 1px solid #E2E4E8;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.flat-btn.active {
+  background: #1A1D20;
+  color: #FFFFFF;
+  border-color: #1A1D20;
+}
+.sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+.formula-main {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1A1D20;
+  margin-bottom: 8px;
+}
+.calc-step {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.calc-res {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F766E;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E5E7EB;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.kv-item {
+  display: flex;
+  flex-direction: column;
+}
+.kv-k {
+  font-size: 12px;
+  color: #6B7280;
+}
+.kv-v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1D20;
+}
+.steps-list {
+  list-style: none;
+  counter-reset: st;
+}
+.steps-list li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 24px;
+  font-size: 13.5px;
+  color: #4B5563;
+  margin-bottom: 7px;
+}
+.steps-list li:last-child {
+  margin-bottom: 0;
+}
+.steps-list li::before {
+  content: counter(st, bengali) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #1A1D20;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sec canvas-box"><canvas id="cv"></canvas></div>
+<div class="sec">
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">আপতন কোণ (i) [ঘন মাধ্যমে]</span><span class="ctrl-val" id="vI">৪৫°</span></div>
+    <input type="range" id="slI" min="5" max="80" step="1" value="45">
+  </div>
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">ঘন মাধ্যমের প্রতিসরাঙ্ক (n₁)</span><span class="ctrl-val" id="vN1">১.৫০ (কাচ)</span></div>
+    <input type="range" id="slN1" min="1.2" max="2.4" step="0.05" value="1.5">
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">সূত্র ও ধাপে ধাপে হিসাব (হালকা মাধ্যম বায়ু, n₂ = ১.০০)</div>
+  <div class="formula-main">সংকট কোণ, θ_c = sin⁻¹(n₂ / n₁)</div>
+  <div class="kv-grid">
+    <div class="kv-item"><span class="kv-k">সংকট কোণ (θ_c)</span><span class="kv-v" id="outTc">৪১.৮°</span></div>
+    <div class="kv-item"><span class="kv-k">ঘটনা</span><span class="kv-v" id="outEv">পূর্ণ অভ্যন্তরীণ প্রতিফলন</span></div>
+  </div>
+  <div class="calc-res" id="res1"></div>
+</div>
+<div class="sec">
+  <div class="sec-title">কীভাবে পরীক্ষা করবে</div>
+  <ol class="steps-list">
+    <li>আপতন কোণ (i) সংকট কোণের (θ_c) চেয়ে কম রাখলে আলো বায়ু মাধ্যমে প্রতিসরিত হয়ে বেরিয়ে যায়।</li>
+    <li>i > θ_c হলে আলো আর বাইরে যেতে পারে না—সম্পূর্ণভাবে ঘন মাধ্যমে ফিরে আসে (পূর্ণ অভ্যন্তরীণ প্রতিফলন)।</li>
+    <li>হীরার প্রতিসরাঙ্ক (২.৪) বেশি হওয়ায় সংকট কোণ খুব কম (~২৪.৬°) হয়, তাই হীরা এত উজ্জ্বল দেখায়।</li>
+  </ol>
+</div>
+
+</div>
+<script>
+
+const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(val, dec) {
+  let s = (typeof dec === 'number') ? Number(val).toFixed(dec) : String(val);
+  return s.replace(/[0-9]/g, d => BN_DIGITS[d]);
+}
+function setupCanvas(canvas, aspectH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = canvas.parentElement.clientWidth || 360;
+  const h = aspectH;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+
+const cv = document.getElementById('cv');
+const slI = document.getElementById('slI'), slN1 = document.getElementById('slN1');
+
+function draw() {
+  const { ctx, w, h } = setupCanvas(cv, 220);
+  const iDeg = parseFloat(slI.value), n1 = parseFloat(slN1.value), n2 = 1.0;
+  const tcRad = Math.asin(n2 / n1);
+  const tcDeg = tcRad * 180 / Math.PI;
+  const iRad = iDeg * Math.PI / 180;
+  const tir = iDeg > tcDeg;
+
+  let med = '';
+  if (Math.abs(n1 - 1.33) < 0.04) med = ' (পানি)';
+  else if (Math.abs(n1 - 1.5) < 0.04) med = ' (কাচ)';
+  else if (n1 >= 2.35) med = ' (হীরা)';
+
+  document.getElementById('vI').textContent = bn(iDeg) + '°';
+  document.getElementById('vN1').textContent = bn(n1, 2) + med;
+  document.getElementById('outTc').textContent = bn(tcDeg, 1) + '°';
+  document.getElementById('outEv').textContent = tir ? 'পূর্ণ অভ্যন্তরীণ প্রতিফলন' : 'সাধারণ প্রতিসরণ';
+  document.getElementById('res1').textContent = tir
+    ? `যেহেতু i (${bn(iDeg)}°) > θ_c (${bn(tcDeg,1)}°), রশ্মি একই মাধ্যমে ফিরে এসেছে`
+    : `প্রতিসরণ কোণ r = ${bn(Math.asin(Math.min(1, n1 * Math.sin(iRad))) * 180 / Math.PI, 1)}°`;
+
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2, cy = h / 2;
+
+  // Dense medium bottom
+  ctx.fillStyle = `rgba(15, 118, 110, ${0.08 + (n1 - 1) * 0.12})`;
+  ctx.fillRect(0, cy, w, h - cy);
+  ctx.strokeStyle = '#374151'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+
+  // Normal
+  ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#9CA3AF'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(cx, 10); ctx.lineTo(cx, h - 10); ctx.stroke();
+  ctx.restore();
+
+  const len = 92;
+  // Incident ray from bottom-left to center
+  const ix = cx - len * Math.sin(iRad), iy = cy + len * Math.cos(iRad);
+  ctx.strokeStyle = '#1A1D20'; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(ix, iy); ctx.lineTo(cx, cy); ctx.stroke();
+
+  if (tir) {
+    // Reflected ray back into dense medium (bottom-right)
+    const rx = cx + len * Math.sin(iRad), ry = cy + len * Math.cos(iRad);
+    ctx.strokeStyle = '#B91C1C'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(rx, ry); ctx.stroke();
+  } else {
+    const rRad = Math.asin(Math.min(1, n1 * Math.sin(iRad)));
+    const rx = cx + len * Math.sin(rRad), ry = cy - len * Math.cos(rRad);
+    ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(rx, ry); ctx.stroke();
+  }
+
+  ctx.fillStyle = '#4B5563'; ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('হালকা মাধ্যম: বায়ু (n₂ = ১.০০)', 10, 20);
+  ctx.fillText(`ঘন মাধ্যম (n₁ = ${bn(n1,2)})`, 10, h - 12);
+}
+[slI, slN1].forEach(el => el.addEventListener('input', draw));
+window.addEventListener('resize', draw);
+draw();
+
+</script>
+</body>
+</html>

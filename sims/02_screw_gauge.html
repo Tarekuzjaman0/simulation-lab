@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>স্ক্রু গজ</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html, body {
+  width: 100%;
+  background: #FFFFFF;
+  color: #1A1D20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "SolaimanLipi", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+.sec {
+  padding: 16px;
+  border-bottom: 1px solid #EBEBEB;
+}
+.sec:last-child {
+  border-bottom: none;
+}
+.canvas-box {
+  width: 100%;
+  background: #FFFFFF;
+  position: relative;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ctrl-row {
+  margin-bottom: 14px;
+}
+.ctrl-row:last-child {
+  margin-bottom: 0;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.ctrl-label {
+  color: #374151;
+  font-weight: 500;
+}
+.ctrl-val {
+  color: #0F766E;
+  font-weight: 700;
+  font-size: 15px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #1A1D20;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.flat-btn {
+  flex: 1;
+  min-width: 90px;
+  padding: 9px 12px;
+  background: #F7F7F8;
+  color: #1A1D20;
+  border: 1px solid #E2E4E8;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.flat-btn.active {
+  background: #1A1D20;
+  color: #FFFFFF;
+  border-color: #1A1D20;
+}
+.sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+.formula-main {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1A1D20;
+  margin-bottom: 8px;
+}
+.calc-step {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.calc-res {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F766E;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E5E7EB;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.kv-item {
+  display: flex;
+  flex-direction: column;
+}
+.kv-k {
+  font-size: 12px;
+  color: #6B7280;
+}
+.kv-v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1D20;
+}
+.steps-list {
+  list-style: none;
+  counter-reset: st;
+}
+.steps-list li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 24px;
+  font-size: 13.5px;
+  color: #4B5563;
+  margin-bottom: 7px;
+}
+.steps-list li:last-child {
+  margin-bottom: 0;
+}
+.steps-list li::before {
+  content: counter(st, bengali) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #1A1D20;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sec canvas-box"><canvas id="cv"></canvas></div>
+<div class="sec">
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">তারের ব্যাস / পুরুত্ব</span><span class="ctrl-val" id="valD">৩.২৮ মিমি</span></div>
+    <input type="range" id="slD" min="0" max="1000" value="328">
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">সূত্র ও ধাপে ধাপে হিসাব</div>
+  <div class="formula-main">ব্যাস, d = L + (C × LC)</div>
+  <div class="kv-grid">
+    <div class="kv-item"><span class="kv-k">রৈখিক স্কেল পাঠ (L)</span><span class="kv-v" id="outL">৩.০ মিমি</span></div>
+    <div class="kv-item"><span class="kv-k">বৃত্তাকার স্কেল ভাগসংখ্যা (C)</span><span class="kv-v" id="outC">২৮</span></div>
+    <div class="kv-item"><span class="kv-k">লঘিষ্ঠ গণন (LC)</span><span class="kv-v">০.০১ মিমি</span></div>
+    <div class="kv-item"><span class="kv-k">বৃত্তাকার পাঠ (C × LC)</span><span class="kv-v" id="outCL">০.২৮ মিমি</span></div>
+  </div>
+  <div class="calc-step" id="stepLine">d = ৩.০ + (২৮ × ০.০১)</div>
+  <div class="calc-res" id="resLine">চূড়ান্ত ব্যাস, d = ৩.২৮ মিমি</div>
+</div>
+<div class="sec">
+  <div class="sec-title">কীভাবে পরীক্ষা করবে</div>
+  <ol class="steps-list">
+    <li>স্লাইডার ঘুরিয়ে বৃত্তাকার স্কেল (থিম্বল) সামনে বা পেছনে সরাও।</li>
+    <li>রৈখিক স্কেলের সর্বশেষ দৃশ্যমান দাগটি হলো রৈখিক স্কেল পাঠ (L)।</li>
+    <li>মাঝের অনুভূমিক রেখার সাথে বৃত্তাকার স্কেলের যে দাগটি মিলেছে সেটি হলো C (এখানে ১ মিমি পিচ ও ১০০ ভাগ)।</li>
+  </ol>
+</div>
+
+</div>
+<script>
+
+const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(val, dec) {
+  let s = (typeof dec === 'number') ? Number(val).toFixed(dec) : String(val);
+  return s.replace(/[0-9]/g, d => BN_DIGITS[d]);
+}
+function setupCanvas(canvas, aspectH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = canvas.parentElement.clientWidth || 360;
+  const h = aspectH;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+
+const cv = document.getElementById('cv');
+const slD = document.getElementById('slD');
+function draw() {
+  const { ctx, w, h } = setupCanvas(cv, 210);
+  const val = parseInt(slD.value, 10); // 0..1000 (0.00 to 10.00 mm)
+  const mm = val / 100;
+  const L = Math.floor(mm);
+  const C = val % 100;
+  const LC = 0.01;
+
+  document.getElementById('valD').textContent = bn(mm, 2) + ' মিমি';
+  document.getElementById('outL').textContent = bn(L, 1) + ' মিমি';
+  document.getElementById('outC').textContent = bn(C);
+  document.getElementById('outCL').textContent = bn(C * LC, 2) + ' মিমি';
+  document.getElementById('stepLine').textContent = `d = ${bn(L, 1)} + (${bn(C)} × ০.০১) = ${bn(L, 1)} + ${bn(C * LC, 2)}`;
+  document.getElementById('resLine').textContent = `চূড়ান্ত ব্যাস, d = ${bn(mm, 2)} মিমি`;
+
+  ctx.clearRect(0, 0, w, h);
+  const cy = 105;
+
+  // Anvil & Spindle (left side)
+  ctx.fillStyle = '#E5E7EB';
+  ctx.strokeStyle = '#374151';
+  ctx.lineWidth = 1.4;
+  // U-frame hint
+  ctx.beginPath();
+  ctx.moveTo(18, cy - 14); ctx.lineTo(36, cy - 14); ctx.lineTo(36, cy + 14); ctx.lineTo(18, cy + 14);
+  ctx.fill(); ctx.stroke();
+
+  // Wire / object
+  const pxGap = mm * 4.5;
+  if (pxGap > 0.5) {
+    ctx.fillStyle = '#CCFBF1';
+    ctx.strokeStyle = '#0F766E';
+    ctx.fillRect(36, cy - 18, pxGap, 36);
+    ctx.strokeRect(36, cy - 18, pxGap, 36);
+  }
+
+  // Spindle
+  const spX = 36 + pxGap;
+  ctx.fillStyle = '#F3F4F6';
+  ctx.strokeStyle = '#374151';
+  ctx.fillRect(spX, cy - 10, 110 - pxGap, 20);
+  ctx.strokeRect(spX, cy - 10, 110 - pxGap, 20);
+
+  // Sleeve (Linear scale)
+  const slvX = 146;
+  const slvW = 135;
+  ctx.fillStyle = '#F9FAFB';
+  ctx.fillRect(slvX, cy - 26, slvW, 52);
+  ctx.strokeRect(slvX, cy - 26, slvW, 52);
+
+  // Reference datum line
+  ctx.beginPath();
+  ctx.moveTo(slvX, cy); ctx.lineTo(slvX + slvW, cy);
+  ctx.strokeStyle = '#0F766E';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  // Linear scale ticks (1 mm = 11 px)
+  const pxMm = 11;
+  const thX = slvX + 12 + mm * pxMm;
+  ctx.strokeStyle = '#1A1D20';
+  ctx.fillStyle = '#1A1D20';
+  ctx.font = '11px sans-serif';
+  ctx.textAlign = 'center';
+  for (let m = 0; m <= 10; m++) {
+    const x = slvX + 12 + m * pxMm;
+    if (x > thX) break;
+    const isFive = m % 5 === 0;
+    ctx.beginPath();
+    ctx.moveTo(x, cy);
+    ctx.lineTo(x, cy - (isFive ? 16 : 10));
+    ctx.lineWidth = isFive ? 1.5 : 1;
+    ctx.stroke();
+    if (isFive) ctx.fillText(bn(m), x, cy - 19);
+  }
+
+  // Thimble (Circular scale)
+  const thW = Math.max(70, w - thX - 14);
+  ctx.fillStyle = '#F3F4F6';
+  ctx.strokeStyle = '#374151';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(thX, cy - 28);
+  ctx.lineTo(thX + 18, cy - 38);
+  ctx.lineTo(thX + thW, cy - 38);
+  ctx.lineTo(thX + thW, cy + 38);
+  ctx.lineTo(thX + 18, cy + 38);
+  ctx.lineTo(thX, cy + 28);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  // Circular scale ticks around C
+  for (let d = -12; d <= 12; d++) {
+    const mark = (C + d + 100) % 100;
+    const y = cy - d * 2.8;
+    if (y < cy - 34 || y > cy + 34) continue;
+    const isFive = mark % 5 === 0;
+    const isCenter = (d === 0);
+    ctx.beginPath();
+    ctx.moveTo(thX + 18, y);
+    ctx.lineTo(thX + 18 + (isFive ? 16 : 9), y);
+    ctx.strokeStyle = isCenter ? '#0F766E' : '#1A1D20';
+    ctx.lineWidth = isCenter ? 2.2 : (isFive ? 1.3 : 0.9);
+    ctx.stroke();
+    if (isFive) {
+      ctx.fillStyle = isCenter ? '#0F766E' : '#374151';
+      ctx.textAlign = 'left';
+      ctx.font = isCenter ? 'bold 11.5px sans-serif' : '10.5px sans-serif';
+      ctx.fillText(bn(mark), thX + 38, y + 3.5);
+    }
+  }
+}
+slD.addEventListener('input', draw);
+window.addEventListener('resize', draw);
+draw();
+
+</script>
+</body>
+</html>

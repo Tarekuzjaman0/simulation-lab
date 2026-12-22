@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ডায়োড ও একমুখীকরণ (রেক্টিফায়ার)</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html, body {
+  width: 100%;
+  background: #FFFFFF;
+  color: #1A1D20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "SolaimanLipi", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+.sec {
+  padding: 16px;
+  border-bottom: 1px solid #EBEBEB;
+}
+.sec:last-child {
+  border-bottom: none;
+}
+.canvas-box {
+  width: 100%;
+  background: #FFFFFF;
+  position: relative;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ctrl-row {
+  margin-bottom: 14px;
+}
+.ctrl-row:last-child {
+  margin-bottom: 0;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.ctrl-label {
+  color: #374151;
+  font-weight: 500;
+}
+.ctrl-val {
+  color: #0F766E;
+  font-weight: 700;
+  font-size: 15px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #1A1D20;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.flat-btn {
+  flex: 1;
+  min-width: 78px;
+  padding: 9px 10px;
+  background: #F7F7F8;
+  color: #1A1D20;
+  border: 1px solid #E2E4E8;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.flat-btn.active {
+  background: #1A1D20;
+  color: #FFFFFF;
+  border-color: #1A1D20;
+}
+.sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+.formula-main {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1A1D20;
+  margin-bottom: 8px;
+}
+.calc-step {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.calc-res {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F766E;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E5E7EB;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.kv-item {
+  display: flex;
+  flex-direction: column;
+}
+.kv-k {
+  font-size: 12px;
+  color: #6B7280;
+}
+.kv-v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1D20;
+}
+.steps-list {
+  list-style: none;
+  counter-reset: st;
+}
+.steps-list li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 24px;
+  font-size: 13.5px;
+  color: #4B5563;
+  margin-bottom: 7px;
+}
+.steps-list li:last-child {
+  margin-bottom: 0;
+}
+.steps-list li::before {
+  content: counter(st, bengali) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #1A1D20;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sec canvas-box"><canvas id="cv"></canvas></div>
+<div class="sec">
+  <div class="btn-row" style="margin-top:0;">
+    <button class="flat-btn active" data-m="ac">মূল AC সিগন্যাল</button>
+    <button class="flat-btn" data-m="half">অর্ধ-তরঙ্গ (Half-Wave)</button>
+    <button class="flat-btn" data-m="full">পূর্ণ-তরঙ্গ (Full-Wave)</button>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">কার্যপ্রণালি ও ব্যাখ্যা</div>
+  <div class="formula-main" id="fMain">পরিবর্তী প্রবাহ (AC) — দিক পর্যায়ক্রমে বদলায়</div>
+  <div class="calc-step" id="step1">ধনাত্মক ও ঋণাত্মক উভয় অর্ধ-চক্র বিদ্যমান।</div>
+  <div class="calc-res" id="res1">ব্যবহার: বাসাবাড়ির মূল বিদ্যুৎ সরবরাহ (৫০ হার্জ)</div>
+</div>
+<div class="sec">
+  <div class="sec-title">কীভাবে পরীক্ষা করবে</div>
+  <ol class="steps-list">
+    <li>"অর্ধ-তরঙ্গ" বাটনে চাপ দিলে ডায়োড শুধু ধনাত্মক অর্ধ-চক্র যেতে দেয় এবং ঋণাত্মক অংশ আটকে দেয়।</li>
+    <li>"পূর্ণ-তরঙ্গ" বাটনে চাপ দিলে ৪টি ডায়োডের ব্রিজ ঋণাত্মক অংশকেও ধনাত্মক দিকে ঘুরিয়ে দেয়।</li>
+    <li>মোবাইল চার্জার ও অ্যাডাপ্টারে AC থেকে DC বানাতে এই রেক্টিফায়ার ব্যবহৃত হয়।</li>
+  </ol>
+</div>
+
+</div>
+<script>
+
+const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(val, dec) {
+  let s = (typeof dec === 'number') ? Number(val).toFixed(dec) : String(val);
+  return s.replace(/[0-9]/g, d => BN_DIGITS[d]);
+}
+function setupCanvas(canvas, aspectH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = canvas.parentElement.clientWidth || 360;
+  const h = aspectH;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+
+const cv = document.getElementById('cv');
+let mode = 'ac', ph = 0, lastTs = 0;
+
+function updateInfo() {
+  if (mode === 'ac') {
+    document.getElementById('fMain').textContent = 'পরিবর্তী প্রবাহ (AC) — দিক পর্যায়ক্রমে বদলায়';
+    document.getElementById('step1').textContent = 'ধনাত্মক (+) ও ঋণাত্মক (−) উভয় অর্ধ-চক্র প্রবাহিত হয়।';
+    document.getElementById('res1').textContent = 'গড় DC মান = ০ ভোল্ট';
+  } else if (mode === 'half') {
+    document.getElementById('fMain').textContent = 'অর্ধ-তরঙ্গ একমুখীকরণ (১টি p-n ডায়োড)';
+    document.getElementById('step1').textContent = 'সম্মুখী ঝোঁকে প্রবাহ চলে, বিমুখী ঝোঁকে প্রবাহ বন্ধ থাকে।';
+    document.getElementById('res1').textContent = 'শুধু ধনাত্মক অর্ধ-তরঙ্গ আউটপুটে পাওয়া যায়';
+  } else {
+    document.getElementById('fMain').textContent = 'পূর্ণ-তরঙ্গ একমুখীকরণ (৪টি ডায়োড ব্রিজ)';
+    document.getElementById('step1').textContent = 'উভয় অর্ধ-চক্রেই লোডের ভেতর দিয়ে একই দিকে প্রবাহ চলে।';
+    document.getElementById('res1').textContent = 'নিরবচ্ছিন্ন একমুখী (Pulsating DC) আউটপুট পাওয়া যায়';
+  }
+}
+
+function render(ts) {
+  const { ctx, w, h } = setupCanvas(cv, 195);
+  if (!lastTs) lastTs = ts;
+  const dt = Math.min((ts - lastTs) / 1000, 0.04);
+  lastTs = ts;
+  ph += dt * 3.5;
+
+  ctx.clearRect(0, 0, w, h);
+  const cy = h / 2, amp = 56;
+
+  // Center 0V axis
+  ctx.strokeStyle = '#D1D5DB'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(14, cy); ctx.lineTo(w - 14, cy); ctx.stroke();
+
+  // Ghost original AC wave
+  ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  for (let x = 14; x <= w - 14; x += 2) {
+    const u = (x - 14) / (w - 28);
+    const y = cy - amp * Math.sin(u * 4 * Math.PI - ph);
+    if (x === 14) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke(); ctx.restore();
+
+  // Active output wave
+  ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  for (let x = 14; x <= w - 14; x += 2) {
+    const u = (x - 14) / (w - 28);
+    let s = Math.sin(u * 4 * Math.PI - ph);
+    if (mode === 'half') s = Math.max(0, s);
+    else if (mode === 'full') s = Math.abs(s);
+    const y = cy - amp * s;
+    if (x === 14) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = '#4B5563'; ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('+V', 14, 22);
+  ctx.fillText('০V', 14, cy - 5);
+  ctx.fillText('−V', 14, h - 14);
+  requestAnimationFrame(render);
+}
+document.querySelectorAll('.flat-btn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.flat-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    mode = b.dataset.m;
+    updateInfo();
+  };
+});
+updateInfo();
+requestAnimationFrame(render);
+
+</script>
+</body>
+</html>

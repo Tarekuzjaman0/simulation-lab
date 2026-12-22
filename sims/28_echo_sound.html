@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>প্রতিধ্বনি ও শব্দের বেগ</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html, body {
+  width: 100%;
+  background: #FFFFFF;
+  color: #1A1D20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "SolaimanLipi", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+.sec {
+  padding: 16px;
+  border-bottom: 1px solid #EBEBEB;
+}
+.sec:last-child {
+  border-bottom: none;
+}
+.canvas-box {
+  width: 100%;
+  background: #FFFFFF;
+  position: relative;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ctrl-row {
+  margin-bottom: 14px;
+}
+.ctrl-row:last-child {
+  margin-bottom: 0;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.ctrl-label {
+  color: #374151;
+  font-weight: 500;
+}
+.ctrl-val {
+  color: #0F766E;
+  font-weight: 700;
+  font-size: 15px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #1A1D20;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.flat-btn {
+  flex: 1;
+  min-width: 78px;
+  padding: 9px 10px;
+  background: #F7F7F8;
+  color: #1A1D20;
+  border: 1px solid #E2E4E8;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.flat-btn.active {
+  background: #1A1D20;
+  color: #FFFFFF;
+  border-color: #1A1D20;
+}
+.sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+.formula-main {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1A1D20;
+  margin-bottom: 8px;
+}
+.calc-step {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.calc-res {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F766E;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E5E7EB;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.kv-item {
+  display: flex;
+  flex-direction: column;
+}
+.kv-k {
+  font-size: 12px;
+  color: #6B7280;
+}
+.kv-v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1D20;
+}
+.steps-list {
+  list-style: none;
+  counter-reset: st;
+}
+.steps-list li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 24px;
+  font-size: 13.5px;
+  color: #4B5563;
+  margin-bottom: 7px;
+}
+.steps-list li:last-child {
+  margin-bottom: 0;
+}
+.steps-list li::before {
+  content: counter(st, bengali) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #1A1D20;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sec canvas-box"><canvas id="cv"></canvas></div>
+<div class="sec">
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">বায়ুর তাপমাত্রা (T)</span><span class="ctrl-val" id="vT">২৫ °সে</span></div>
+    <input type="range" id="slT" min="0" max="45" step="1" value="25">
+  </div>
+  <div class="ctrl-row">
+    <div class="ctrl-head"><span class="ctrl-label">প্রতিফলক দেয়ালের দূরত্ব (d)</span><span class="ctrl-val" id="vD">২০ মিটার</span></div>
+    <input type="range" id="slD" min="5" max="50" step="1" value="20">
+  </div>
+  <div class="btn-row">
+    <button class="flat-btn active" id="btnPulse">শব্দ পাঠাও</button>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">সূত্র ও ধাপে ধাপে হিসাব (শব্দানুভূতির স্থায়িত্বকাল ০.১ সে)</div>
+  <div class="formula-main">v = 330 + 0.6T &nbsp;|&nbsp; d_min = (v × 0.1) / 2</div>
+  <div class="kv-grid">
+    <div class="kv-item"><span class="kv-k">শব্দের বেগ (v)</span><span class="kv-v" id="outV">৩৪৫.০ মি/সে</span></div>
+    <div class="kv-item"><span class="kv-k">প্রতিধ্বনির সময় (t = 2d/v)</span><span class="kv-v" id="outTime">০.১১৬ সে</span></div>
+  </div>
+  <div class="calc-step" id="step1"></div>
+  <div class="calc-res" id="res1"></div>
+</div>
+<div class="sec">
+  <div class="sec-title">কীভাবে পরীক্ষা করবে</div>
+  <ol class="steps-list">
+    <li>তাপমাত্রা (T) বাড়ালে বায়ুতে শব্দের বেগ (v) কীভাবে বাড়ে তা লক্ষ্য করো।</li>
+    <li>প্রতিধ্বনি শোনার জন্য শব্দের ফিরে আসার সময় কমপক্ষে ০.১ সেকেন্ড হতে হয়।</li>
+    <li>দূরত্ব d কমিয়ে ১৭ মিটারের নিচে আনলে প্রতিধ্বনি শোনা যায় না—তা পরীক্ষা করো।</li>
+  </ol>
+</div>
+
+</div>
+<script>
+
+const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(val, dec) {
+  let s = (typeof dec === 'number') ? Number(val).toFixed(dec) : String(val);
+  return s.replace(/[0-9]/g, d => BN_DIGITS[d]);
+}
+function setupCanvas(canvas, aspectH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = canvas.parentElement.clientWidth || 360;
+  const h = aspectH;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+
+const cv = document.getElementById('cv');
+const slT = document.getElementById('slT'), slD = document.getElementById('slD');
+let waveProg = -1, lastTs = 0;
+
+function getMetrics() {
+  const T = parseFloat(slT.value), d = parseFloat(slD.value);
+  const v = 330 + 0.6 * T;
+  const t = (2 * d) / v;
+  const dMin = (v * 0.1) / 2;
+  return { T, d, v, t, dMin, audible: t >= 0.1 };
+}
+
+function updateText() {
+  const { T, d, v, t, dMin, audible } = getMetrics();
+  document.getElementById('vT').textContent = bn(T) + ' °সে';
+  document.getElementById('vD').textContent = bn(d) + ' মিটার';
+  document.getElementById('outV').textContent = bn(v, 1) + ' মি/সে';
+  document.getElementById('outTime').textContent = bn(t, 3) + ' সে';
+  document.getElementById('step1').textContent = `ন্যূনতম প্রয়োজনীয় দূরত্ব = (${bn(v,1)} × ০.১) / ২ = ${bn(dMin, 2)} মিটার`;
+  document.getElementById('res1').textContent = audible ? 'ফলাফল: স্পষ্ট প্রতিধ্বনি শোনা যাবে' : 'ফলাফল: দূরত্ব কম হওয়ায় প্রতিধ্বনি শোনা যাবে না';
+}
+
+function render(ts) {
+  const { ctx, w, h } = setupCanvas(cv, 170);
+  const { d, audible } = getMetrics();
+  if (!lastTs) lastTs = ts;
+  const dt = Math.min((ts - lastTs) / 1000, 0.04);
+  lastTs = ts;
+  if (waveProg >= 0) {
+    waveProg += dt * 0.9;
+    if (waveProg > 2) waveProg = -1;
+  }
+
+  ctx.clearRect(0, 0, w, h);
+  const sx = 34;
+  const wallX = sx + 55 + (d / 50) * (w - 115);
+  const cy = 85;
+
+  // Source (Person)
+  ctx.fillStyle = '#1A1D20';
+  ctx.beginPath(); ctx.arc(sx, cy, 10, 0, Math.PI * 2); ctx.fill();
+  ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('উৎস', sx, cy + 26);
+
+  // Wall
+  ctx.fillStyle = '#E5E7EB'; ctx.strokeStyle = '#374151'; ctx.lineWidth = 2;
+  ctx.fillRect(wallX, 26, 14, 118); ctx.strokeRect(wallX, 26, 14, 118);
+  ctx.fillStyle = '#374151'; ctx.fillText('দেয়াল', wallX + 7, 158);
+
+  // Distance line
+  ctx.strokeStyle = '#D1D5DB'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(sx, 138); ctx.lineTo(wallX, 138); ctx.stroke();
+  ctx.fillStyle = '#4B5563'; ctx.fillText(`d = ${bn(d)} মি`, (sx + wallX) / 2, 154);
+
+  // Sound pulse arc
+  if (waveProg >= 0) {
+    const going = waveProg <= 1;
+    const p = going ? waveProg : (2 - waveProg);
+    const wx = sx + (wallX - sx) * p;
+    ctx.strokeStyle = going ? '#1A1D20' : (audible ? '#0F766E' : '#B91C1C');
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    if (going) ctx.arc(wx - 16, cy, 16, -0.7, 0.7);
+    else ctx.arc(wx + 16, cy, 16, Math.PI - 0.7, Math.PI + 0.7);
+    ctx.stroke();
+  }
+  requestAnimationFrame(render);
+}
+document.getElementById('btnPulse').onclick = () => { waveProg = 0; };
+[slT, slD].forEach(el => el.addEventListener('input', updateText));
+updateText();
+requestAnimationFrame(render);
+
+</script>
+</body>
+</html>

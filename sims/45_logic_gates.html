@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>লজিক গেট সিমুলেটর</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html, body {
+  width: 100%;
+  background: #FFFFFF;
+  color: #1A1D20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "SolaimanLipi", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+.sec {
+  padding: 16px;
+  border-bottom: 1px solid #EBEBEB;
+}
+.sec:last-child {
+  border-bottom: none;
+}
+.canvas-box {
+  width: 100%;
+  background: #FFFFFF;
+  position: relative;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ctrl-row {
+  margin-bottom: 14px;
+}
+.ctrl-row:last-child {
+  margin-bottom: 0;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.ctrl-label {
+  color: #374151;
+  font-weight: 500;
+}
+.ctrl-val {
+  color: #0F766E;
+  font-weight: 700;
+  font-size: 15px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #1A1D20;
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1A1D20;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.flat-btn {
+  flex: 1;
+  min-width: 78px;
+  padding: 9px 10px;
+  background: #F7F7F8;
+  color: #1A1D20;
+  border: 1px solid #E2E4E8;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.flat-btn.active {
+  background: #1A1D20;
+  color: #FFFFFF;
+  border-color: #1A1D20;
+}
+.sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+.formula-main {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1A1D20;
+  margin-bottom: 8px;
+}
+.calc-step {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.calc-res {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F766E;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E5E7EB;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.kv-item {
+  display: flex;
+  flex-direction: column;
+}
+.kv-k {
+  font-size: 12px;
+  color: #6B7280;
+}
+.kv-v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1D20;
+}
+.steps-list {
+  list-style: none;
+  counter-reset: st;
+}
+.steps-list li {
+  counter-increment: st;
+  position: relative;
+  padding-left: 24px;
+  font-size: 13.5px;
+  color: #4B5563;
+  margin-bottom: 7px;
+}
+.steps-list li:last-child {
+  margin-bottom: 0;
+}
+.steps-list li::before {
+  content: counter(st, bengali) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #1A1D20;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sec canvas-box"><canvas id="cv"></canvas></div>
+<div class="sec">
+  <div class="sec-title">গেট নির্বাচন করো</div>
+  <div class="btn-row" style="margin-top:0; margin-bottom:14px;">
+    <button class="flat-btn active" data-g="AND">AND</button>
+    <button class="flat-btn" data-g="OR">OR</button>
+    <button class="flat-btn" data-g="NOT">NOT</button>
+    <button class="flat-btn" data-g="NAND">NAND</button>
+    <button class="flat-btn" data-g="NOR">NOR</button>
+    <button class="flat-btn" data-g="XOR">XOR</button>
+  </div>
+  <div class="sec-title">ইনপুট পরিবর্তন করো (০ = বন্ধ, ১ = চালু)</div>
+  <div class="btn-row" style="margin-top:0;">
+    <button class="flat-btn active" id="btnA">ইনপুট A = ১</button>
+    <button class="flat-btn" id="btnB">ইনপুট B = ০</button>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">বুলিয়ান সমীকরণ ও আউটপুট</div>
+  <div class="formula-main" id="fMain">Y = A · B</div>
+  <div class="calc-step" id="step1"></div>
+  <div class="calc-res" id="res1">আউটপুট Y = ০ (বন্ধ)</div>
+</div>
+<div class="sec">
+  <div class="sec-title">কীভাবে পরীক্ষা করবে</div>
+  <ol class="steps-list">
+    <li>উপরের বাটন থেকে যেকোনো লজিক গেট (AND, OR, NOT, NAND, NOR, XOR) বেছে নাও।</li>
+    <li>ইনপুট A ও B বাটনে ট্যাপ করে ০ এবং ১ পরিবর্তন করো এবং আউটপুট বাতি জ্বলে কি না দেখো।</li>
+    <li>NAND ও NOR হলো সার্বজনীন গেট—এদের আউটপুট যথাক্রমে AND ও OR-এর ঠিক উল্টো।</li>
+  </ol>
+</div>
+
+</div>
+<script>
+
+const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(val, dec) {
+  let s = (typeof dec === 'number') ? Number(val).toFixed(dec) : String(val);
+  return s.replace(/[0-9]/g, d => BN_DIGITS[d]);
+}
+function setupCanvas(canvas, aspectH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = canvas.parentElement.clientWidth || 360;
+  const h = aspectH;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+
+const cv = document.getElementById('cv');
+let gate = 'AND', A = 1, B = 0;
+
+function evalGate() {
+  if (gate === 'AND') return [A & B, 'Y = A · B', 'উভয় ইনপুট ১ হলে আউটপুট ১ হয়'];
+  if (gate === 'OR') return [A | B, 'Y = A + B', 'যেকোনো একটি ইনপুট ১ হলে আউটপুট ১ হয়'];
+  if (gate === 'NOT') return [A ? 0 : 1, 'Y = Ā', 'ইনপুটের ঠিক বিপরীত আউটপুট দেয়'];
+  if (gate === 'NAND') return [(A & B) ? 0 : 1, 'Y = (A · B)̅', 'AND গেটের বিপরীত (উভয় ১ হলে ০)'];
+  if (gate === 'NOR') return [(A | B) ? 0 : 1, 'Y = (A + B)̅', 'OR গেটের বিপরীত (উভয় ০ হলে ১)'];
+  return [A ^ B, 'Y = A ⊕ B', 'ইনপুট দুটি ভিন্ন হলে আউটপুট ১ হয়'];
+}
+
+function draw() {
+  const { ctx, w, h } = setupCanvas(cv, 175);
+  const [Y, eq, desc] = evalGate();
+  const isNot = gate === 'NOT';
+
+  document.getElementById('btnA').textContent = `ইনপুট A = ${bn(A)}`;
+  document.getElementById('btnA').classList.toggle('active', A === 1);
+  const btnB = document.getElementById('btnB');
+  btnB.style.display = isNot ? 'none' : 'block';
+  btnB.textContent = `ইনপুট B = ${bn(B)}`;
+  btnB.classList.toggle('active', B === 1);
+
+  document.getElementById('fMain').textContent = eq;
+  document.getElementById('step1').textContent = desc;
+  document.getElementById('res1').textContent = `আউটপুট Y = ${bn(Y)} (${Y ? 'চালু / HIGH' : 'বন্ধ / LOW'})`;
+
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2, cy = h / 2;
+
+  // Input wires
+  ctx.lineWidth = 2.6;
+  if (isNot) {
+    ctx.strokeStyle = A ? '#0F766E' : '#9CA3AF';
+    ctx.beginPath(); ctx.moveTo(46, cy); ctx.lineTo(cx - 32, cy); ctx.stroke();
+    ctx.fillStyle = '#1A1D20'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText(`A=${bn(A)}`, 38, cy + 4);
+  } else {
+    ctx.strokeStyle = A ? '#0F766E' : '#9CA3AF';
+    ctx.beginPath(); ctx.moveTo(46, cy - 22); ctx.lineTo(cx - 32, cy - 22); ctx.stroke();
+    ctx.strokeStyle = B ? '#0F766E' : '#9CA3AF';
+    ctx.beginPath(); ctx.moveTo(46, cy + 22); ctx.lineTo(cx - 32, cy + 22); ctx.stroke();
+    ctx.fillStyle = '#1A1D20'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText(`A=${bn(A)}`, 38, cy - 18);
+    ctx.fillText(`B=${bn(B)}`, 38, cy + 26);
+  }
+
+  // Output wire
+  ctx.strokeStyle = Y ? '#0F766E' : '#9CA3AF';
+  ctx.beginPath(); ctx.moveTo(cx + 34, cy); ctx.lineTo(w - 64, cy); ctx.stroke();
+
+  // Gate block
+  ctx.fillStyle = '#F9FAFB'; ctx.strokeStyle = '#1A1D20'; ctx.lineWidth = 2;
+  ctx.fillRect(cx - 32, cy - 34, 64, 68); ctx.strokeRect(cx - 32, cy - 34, 64, 68);
+  ctx.fillStyle = '#1A1D20'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(gate, cx, cy + 5);
+
+  // Inversion bubble for NOT / NAND / NOR
+  if (gate === 'NOT' || gate === 'NAND' || gate === 'NOR') {
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#1A1D20'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx + 37, cy, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+
+  // Output LED circle
+  ctx.fillStyle = Y ? '#0F766E' : '#E5E7EB';
+  ctx.strokeStyle = Y ? '#0F766E' : '#6B7280';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(w - 44, cy, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = Y ? '#FFFFFF' : '#374151'; ctx.font = 'bold 14px sans-serif';
+  ctx.fillText(bn(Y), w - 44, cy + 5);
+}
+
+document.querySelectorAll('[data-g]').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('[data-g]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    gate = b.dataset.g;
+    draw();
+  };
+});
+document.getElementById('btnA').onclick = () => { A = A ? 0 : 1; draw(); };
+document.getElementById('btnB').onclick = () => { B = B ? 0 : 1; draw(); };
+window.addEventListener('resize', draw);
+draw();
+
+</script>
+</body>
+</html>
