@@ -2,479 +2,964 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>সিমুলেশন ল্যাব — SSC ও HSC বিজ্ঞান সিমুলেশন</title>
-<meta name="description" content="SSC ও HSC শিক্ষার্থীদের জন্য ইন্টার‌্যাক্টিভ বিজ্ঞান সিমুলেশন: পদার্থ, রসায়ন, জীববিজ্ঞান, গণিত, ICT ও কৃষি শিক্ষা।">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সিমুলেশন ল্যাব — SSC ও HSC ইন্টার‌্যাক্টিভ বিজ্ঞান সিমুলেশন</title>
+<meta name="description" content="বাঙালি SSC ও HSC শিক্ষার্থীদের জন্য ১২৫টি ইন্টার‌্যাক্টিভ বিজ্ঞান সিমুলেশন: পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, গণিত, ICT ও কৃষি শিক্ষা। সহজ বাংলা ব্যাখ্যা, লাইভ গ্রাফ, চ্যালেঞ্জ ও কুইজসহ।">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23fff'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.6' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.6' fill='none' stroke='%23fff' stroke-width='1.8' transform='rotate(60 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.6' fill='none' stroke='%23fff' stroke-width='1.8' transform='rotate(120 16 16)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:linear-gradient(180deg,#0B3B4F 0%,#0E5A4E 42%,#12715E 100%);color:#17211D;min-height:100dvh;font-family:"Hind Siliguri",system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-.wrap{max-width:1060px;margin:0 auto;padding:0 20px 40px;min-height:100dvh}
-/* splash */
-#splash{position:fixed;inset:0;background:#0A2E28;z-index:50;
- display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .6s,visibility .6s}
-#splash.hide{opacity:0;visibility:hidden}
-.orbit{position:relative;width:190px;height:190px;margin-bottom:8px}
-.orbit .core{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px;border-radius:50%;
- background:radial-gradient(circle at 34% 30%,#fff,#F6B73C 55%,#D97706);display:flex;align-items:center;justify-content:center;
- font-size:36px;box-shadow:0 14px 34px rgba(0,0,0,.28);animation:pulse 1.6s ease-in-out infinite}
-.ring{position:absolute;inset:0;border:2px dashed rgba(255,255,255,.45);border-radius:50%;animation:spin 7s linear infinite}
-.ring.r2{inset:26px;animation-duration:4.6s;animation-direction:reverse}
-.ring i{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-style:normal;box-shadow:0 4px 10px rgba(0,0,0,.25)}
-.ring i:nth-child(1){left:50%;top:-10px;margin-left:-10px}
-.ring i:nth-child(2){left:-6px;bottom:26px}
-.ring i:nth-child(3){right:-6px;bottom:26px}
-.ring.r2 i{width:16px;height:16px;font-size:10px}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-#splash h1{font-size:36px;font-weight:700;letter-spacing:.01em;animation:rise .7s ease both;position:relative}
-#splash p{opacity:.85;margin-top:6px;font-size:16px;animation:rise .7s .12s ease both;position:relative}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.loadbar{width:190px;height:4px;border-radius:2px;background:rgba(255,255,255,.22);margin-top:26px;overflow:hidden;position:relative}
-.loadbar i{display:block;height:100%;width:0;background:#E8B34B;border-radius:2px;animation:load 1.5s ease forwards}
-@keyframes load{to{width:100%}}
-#hero3d{position:absolute;inset:0;width:100%;height:100%}
-.stars-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.stars-bg i{position:absolute;color:rgba(255,255,255,.75);animation:twinkle 1.8s ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-/* header + lists */
-.topbar{display:flex;align-items:center;gap:12px;padding:18px 0;color:#fff}
-.logo{width:42px;height:42px;border-radius:11px;background:#0B5D4E;color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.brand{font-size:19px;font-weight:700;line-height:1.15}
-.brand small{display:block;font-size:12px;font-weight:500;color:#BFE3D8}
-.topbar .sp{flex:1}
-.pill{font-size:12.5px;font-weight:700;color:#5B3A00;border:none;background:#FFC94D;
- padding:7px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 0 #D99A16}
-header{padding:34px 0 8px;max-width:720px}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;color:#FFC94D;text-transform:uppercase}
-header h1{font-size:clamp(30px,6vw,46px);font-weight:700;line-height:1.25;margin-top:8px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18)}
-header p{color:#D9F0E7;margin-top:10px;font-size:16.5px;line-height:1.65}
-.stats{display:flex;gap:0;margin:24px 0 6px;border:none;border-radius:18px;background:#fff;overflow:hidden;max-width:720px;box-shadow:0 8px 0 rgba(0,0,0,.18)}
-.stats div{flex:1;padding:14px 16px}
-.stats div+div{border-left:1px solid #E3E8E5}
-.stats b{display:block;font-size:24px;font-weight:700;color:#0B5D4E;line-height:1.1}
-.stats span{font-size:13px;color:#6B767F}
-.secttl{font-size:21px;font-weight:700;margin:32px 0 16px;color:#fff}
-#subjectList{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:720px){#subjectList{grid-template-columns:1fr 1fr}}
-.subject{display:flex;align-items:flex-start;gap:16px;width:100%;text-align:left;background:#fff;
- border:none;padding:20px;cursor:pointer;font-family:inherit;border-radius:22px;
- box-shadow:0 7px 0 rgba(0,0,0,.20);transition:transform .15s,box-shadow .15s}
-.subject:hover{transform:translateY(-3px);box-shadow:0 10px 0 rgba(0,0,0,.20)}
-.subject:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.20)}
-.subject:active{background:#FAFCFB}
-.subject .ic{flex:0 0 auto;width:60px;height:60px;border-radius:18px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center}
-.subject .ic svg{width:27px;height:27px}
-.subject .nm{font-size:18.5px;font-weight:700;color:#17211D}
-.subject .ds{font-size:14px;color:#66736C;margin-top:3px;line-height:1.55}
-.subject .ct{margin-left:auto;flex:0 0 auto;text-align:right;padding-top:2px}
-.subject .ct b{display:block;font-size:20px;font-weight:700}
-.subject .ct span{font-size:12px;color:#8A968F}
-.bar{display:flex;align-items:center;gap:12px;padding:16px 0 12px;position:sticky;top:0;background:rgba(11,59,79,.96);z-index:5;color:#fff;border-radius:0 0 16px 16px}
-.back{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1.5px solid #EBEBEB;background:#fff;
- font-size:19px;cursor:pointer;color:#2B333B;font-family:inherit}
-.bar h2{font-size:20px;font-weight:900}
-.bar .sub{font-size:12.5px;color:#BFE3D8}
-.search{width:100%;padding:13px 16px;border:1px solid #D8E0DB;border-radius:12px;font-size:15.5px;background:#fff;
- font-family:inherit;outline:none;margin:4px 0 8px;color:#2B333B}
-.search:focus{border-color:#0E7C6B}
-.topic{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;
- border:none;padding:14px 16px;margin-bottom:12px;cursor:pointer;font-family:inherit;border-radius:20px;
- box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s,box-shadow .15s}
-.topic:hover{transform:translateY(-2px);box-shadow:0 8px 0 rgba(0,0,0,.18)}
-.topic:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
-.topic:active{background:#F7FAF9}
-.topic .no{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
- font-weight:800;font-size:14px;color:#fff}
-.topic .tt{font-size:16px;font-weight:700;color:#2B333B;line-height:1.4}
-.topic .mt{font-size:12.5px;color:#66736C;margin-top:1px}
-.groupttl{font-size:16px;font-weight:700;color:#FFC94D;margin:24px 0 12px}
-.topic .go{margin-left:auto;color:#C4CDD3;font-size:20px}
-.topic .desc{font-size:13.5px;color:#55625C;line-height:1.5;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prev{flex:0 0 auto;width:88px;height:66px;border-radius:16px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06)}
-.prev canvas{width:100%;height:100%;display:block}
-@keyframes pfloat{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
-.empty{color:#9AA5AD;text-align:center;padding:34px 0;font-size:15px}
-.hidden{display:none!important}
-/* simulation view */
-#simView{position:fixed;inset:0;background:#fff;z-index:40;display:flex;flex-direction:column}
-#simView.hidden{display:none!important}
-.simbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #EBEBEB;background:#fff}
-.simbar h2{font-size:16.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#simFrame{flex:1;width:100%;border:none}
-footer{color:#BFE3D8;font-size:13px;text-align:center;padding:34px 0 6px;line-height:1.7;
- border-top:1px solid rgba(255,255,255,.22);margin-top:36px}
-footer b{color:#fff}
+:root {
+  --bg: #F3F6F5;
+  --surface: #FFFFFF;
+  --soft: #F8FAFC;
+  --border: #E2E8E6;
+  --border-strong: #CBD5D2;
+  --text: #16201D;
+  --text-soft: #43524E;
+  --muted: #647470;
+  --accent: #0F766E;
+  --accent-dark: #0B5D56;
+  --accent-soft: #E6F4F1;
+  --green: #15803D;
+  --green-bg: #F0FDF4;
+  --radius: 16px;
+  --shadow: 0 1px 3px rgba(15,32,28,0.05), 0 6px 18px rgba(15,32,28,0.04);
+  --font: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.hidden { display: none !important; }
 
-/* Clean white shell like user's physics index */
-body{background:#FFFFFF!important;color:#1A1D20;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Bengali",Roboto,sans-serif}
-#splash{display:none!important}
-.page{max-width:560px;margin:0 auto;padding:0 0 24px}
-.topbar{color:#1A1D20;padding:16px;border-bottom:1px solid #EBEBEB}
-.topbar .brand{color:#1A1D20}
-.topbar .brand small{color:#6B7280}
-.pill{background:#F7F7F8!important;color:#374151!important;border:1px solid #E5E7EB;box-shadow:none!important}
-.hero{padding:20px 16px 8px;color:#1A1D20;text-align:left}
-.hero h1{color:#1A1D20;font-size:24px}
-.hero p{color:#6B7280}
-.stats{background:#fff!important;border:none;border-bottom:1px solid #EBEBEB;border-radius:0!important;box-shadow:none!important;margin:8px 0 0;padding:12px 16px}
-.stats b{color:#0F766E}
-.stats span{color:#6B7280}
-.sectionttl{color:#6B7280!important;padding:16px 16px 4px;font-size:13px!important}
-.subjects,.topics{display:block;padding:0}
-.subject,.topic{display:flex;width:100%;text-align:left;background:#fff!important;border:none!important;border-bottom:1px solid #EBEBEB!important;border-radius:0!important;box-shadow:none!important;padding:14px 16px;margin:0;cursor:pointer;font-family:inherit}
-.subject:active,.topic:active{background:#F7F7F8!important;transform:none!important}
-.subject .tt,.topic .tt{color:#1A1D20;font-weight:600}
-.subject .mt,.topic .mt,.subject .desc,.topic .desc{color:#6B7280}
-.subject .cnt{color:#0F766E;font-weight:700}
-.icon{box-shadow:none!important;border-radius:8px!important}
-.prev{border-radius:8px!important}
-.groupttl{color:#6B7280!important;padding:14px 16px 4px;font-size:13px;font-weight:700}
-.topicbar{background:#fff!important;color:#1A1D20!important;border-bottom:1px solid #EBEBEB;box-shadow:none!important}
-.search{background:#F7F7F8!important;border:1px solid #E5E7EB!important;border-radius:6px!important;color:#1A1D20}
-footer,.foot{color:#9AA5AD!important}
-.simbar{background:#fff!important;color:#1A1D20!important;border-bottom:1px solid #EBEBEB;box-shadow:none!important}
-/* FINAL clean white shell (physics index design) */
-.wrap{max-width:560px;margin:0 auto;padding:0 0 24px;background:#fff}
-.topbar{padding:14px 16px}
-header{padding:20px 16px 8px;max-width:none}
-.eyebrow{color:#0F766E;font-size:12.5px}
-header h1{color:#1A1D20;font-size:24px;line-height:1.35;text-shadow:none}
-header p{color:#4B5563;font-size:14.5px;line-height:1.6}
-.stats{max-width:none;margin:14px 0 0;padding:12px 0}
-.stats div{padding:0 16px}
-.stats b{font-size:20px;color:#0F766E}
-.secttl{color:#6B7280;font-size:13px;font-weight:700;padding:16px 16px 4px;margin:0}
-.subject{align-items:center;gap:12px;padding:14px 16px}
-.subject:hover{transform:none}
-.subject .ic{width:44px;height:44px;border-radius:8px;box-shadow:none}
-.subject .nm{font-size:15.5px;color:#1A1D20}
-.subject .ds{font-size:13px;color:#6B7280}
-.subject .ct b{font-size:16px;color:#0F766E}
-.subject .ct span{color:#9CA3AF}
-.bar{background:#fff;color:#1A1D20;padding:14px 16px 10px;border-bottom:1px solid #EBEBEB;border-radius:0}
-.bar h2{font-size:17px;font-weight:700}
-.bar .sub{color:#6B7280}
-.back{background:#F7F7F8;border:1px solid #E2E4E8;border-radius:6px;color:#1A1D20;box-shadow:none}
-.search{width:calc(100% - 32px);margin:12px 16px 4px;padding:10px 12px;font-size:14px}
-.groupttl{padding:14px 16px 4px}
-.topic{align-items:flex-start;gap:12px;padding:13px 16px;margin:0}
-.topic:hover{transform:none}
-.topic .prev{display:none}
-.topic .no{flex:0 0 auto;width:auto;height:auto;min-width:24px;border-radius:0;background:transparent!important;color:#0F766E;font-size:13px;padding-top:1px}
-.topic .tt{font-size:14.5px;font-weight:600;color:#1A1D20}
-.topic .mt{font-size:12px;color:#6B7280}
-.topic .desc{display:none}
-.topic .go{color:#9CA3AF;font-size:16px}
-footer{border-top:1px solid #EBEBEB;margin-top:0;padding:20px 16px 6px;color:#9CA3AF}
-footer b{color:#6B7280}
+/* Top Navbar */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+.brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.brand small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.nav-sp { flex: 1; }
+.nav-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 18px 50px;
+}
+
+/* Hero Section */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 26px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+@media (min-width: 820px) {
+  .hero { grid-template-columns: 1.35fr 0.9fr; padding: 32px 34px; }
+}
+.hero h1 {
+  font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.hero p {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: var(--text-soft);
+  max-width: 560px;
+}
+.global-search-wrap {
+  position: relative;
+  margin-top: 16px;
+  max-width: 480px;
+}
+.global-search-wrap svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  padding: 12px 14px 12px 42px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.search-input:focus {
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(15,118,110,0.12);
+}
+
+.hero-stats {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+}
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+.stat-row b {
+  display: block;
+  font-size: 1.45rem;
+  color: var(--accent-dark);
+  line-height: 1.15;
+}
+.stat-row span {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.progress-box {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  margin-bottom: 6px;
+}
+.pbar {
+  height: 8px;
+  background: #DCE5E2;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.pbar > i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* Feature Hints Bar */
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+@media (min-width: 760px) { .features { grid-template-columns: repeat(4, 1fr); } }
+.feat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 12px 14px;
+  font-size: 0.84rem;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+.feat b { display: block; color: var(--text); font-size: 0.9rem; margin-bottom: 2px; }
+
+/* Section Headers */
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px 0 12px;
+}
+.sec-head h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Recently Viewed Strip */
+.recent-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.recent-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+}
+.recent-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+.recent-chip small { color: var(--muted); font-weight: 500; font-size: 0.74rem; }
+
+/* Subject Cards Grid */
+.subject-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 640px) { .subject-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .subject-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.subject-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.subject-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 24px rgba(15,32,28,0.08);
+}
+.subj-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.subj-ic {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.subj-ic svg { width: 25px; height: 25px; }
+.subj-name { font-size: 1.12rem; font-weight: 700; color: var(--text); }
+.subj-count { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.subj-desc { font-size: 0.88rem; color: var(--text-soft); flex: 1; margin-bottom: 12px; }
+.subj-prog {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.subj-prog .pbar { flex: 1; height: 6px; }
+
+/* Topic View Bar & Filters */
+.topic-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.back-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--soft);
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  flex: 0 0 auto;
+}
+.back-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+.topic-bar h2 { font-size: 1.2rem; font-weight: 700; line-height: 1.2; }
+.topic-bar .sub { font-size: 0.82rem; color: var(--muted); padding-left: 2px; line-height: 1.4; }
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent-dark); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.topic-search { flex: 1 1 220px; position: relative; }
+.topic-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.topic-search .search-input { padding: 9px 12px 9px 38px; font-size: 0.88rem; }
+
+.group-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 18px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.group-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* Topic Cards Grid */
+.topic-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 720px) { .topic-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.topic-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: var(--shadow);
+  transition: transform 0.14s, border-color 0.14s;
+  width: 100%;
+}
+.topic-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.topic-card.done { border-color: #BBF7D0; }
+.prev {
+  flex: 0 0 88px;
+  width: 88px;
+  height: 66px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #E8EEEC;
+  background: #F8FAFC;
+}
+.prev canvas { width: 100%; height: 100%; display: block; }
+.topic-info { flex: 1; min-width: 0; }
+.topic-tt {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.done-tag {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--green-bg);
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+.topic-mt { font-size: 0.76rem; color: var(--muted); margin-top: 2px; font-weight: 500; }
+.topic-desc {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  margin-top: 3px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.4;
+}
+.topic-go { color: var(--muted); font-size: 1.25rem; padding-right: 4px; }
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 16px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+}
+
+/* Simulation Fullscreen Viewer */
+#simView {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+.simbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(15,32,28,0.04);
+}
+.simbar-info { flex: 1; min-width: 0; }
+.simbar-info h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.simbar-info small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.simbar-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--soft);
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.simbar-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+.simbar-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+#simFrame { flex: 1; width: 100%; border: none; background: var(--bg); }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.84rem;
+  padding: 28px 12px 10px;
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+}
+footer b { color: var(--text-soft); }
+
+@media (max-width: 560px) {
+  .simbar-btn .lbl { display: none; }
+  .hero { padding: 20px 18px; }
+}
 </style>
 </head>
 <body>
-<div id="splash">
-  <canvas id="hero3d"></canvas>
-  <div class="stars-bg" id="starsBg"></div>
-  <div style="height:190px"></div>
-  <h1>সিমুলেশন ল্যাব</h1>
-  <p>খেলতে খেলতে শেখো — SSC ও HSC</p>
-  <div class="loadbar"><i></i></div>
-</div>
 
-<div class="wrap" id="homeView">
-  <div class="topbar">
-    <span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg></span>
-    <span class="brand">সিমুলেশন ল্যাব<small>Play With McQ</small></span>
-    <span class="sp"></span>
-    <span class="pill">SSC · HSC</span>
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="logo" id="logoHome" aria-label="হোম">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg>
+    </span>
+    <span class="brand" id="brandHome">সিমুলেশন ল্যাব<small>সহজ বাংলায় বিজ্ঞান পরীক্ষাগার</small></span>
+    <span class="nav-sp"></span>
+    <span class="nav-pill">SSC · HSC</span>
   </div>
-  <header>
-    <div class="eyebrow">ইন্টার‌্যাক্টিভ বিজ্ঞান শিক্ষা</div>
-    <h1>স্লাইডার বদলে<br>সূত্র বুঝে নাও সহজে</h1>
-    <p>প্রতিটি টপিকে বাস্তব জীবনের পরিস্থিতি — স্লাইডার বদলে নিজে দেখো সূত্রটা কীভাবে কাজ করে। নিচে স্ক্রল করলেই বোর্ড পরীক্ষার গুরুত্বপূর্ণ নোট।</p>
-    <div class="stats">
-      <div><b id="statTopics">—</b><span>সিমুলেশন টপিক</span></div>
-      <div><b id="stat3d">—</b><span>সাবজেক্ট</span></div>
-      <div><b id="statSubjects">SSC·HSC</b><span>লেভেল</span></div>
+</nav>
+
+<main class="wrap" id="homeView">
+  <section class="hero">
+    <div>
+      <h1>দেখে ও খেলে বিজ্ঞান শেখো<br>সহজ বাংলায়, হাতে-কলমে</h1>
+      <p>স্লাইডার বদলে সরাসরি দেখো সূত্র কীভাবে কাজ করে! প্রতিটি সিমুলেশনে এখন আছে লাইভ বাংলা ব্যাখ্যা, সম্পর্ক লেখচিত্র, লক্ষ্য চ্যালেঞ্জ এবং নিজেকে যাচাই করার কুইজ।</p>
+      <div class="global-search-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" class="search-input" id="globalSearch" placeholder="যেকোনো টপিক খোঁজো (যেমন: প্রাস, pH, বাইনারি, সালোকসংশ্লেষণ)…">
+      </div>
     </div>
-  </header>
-  <div class="secttl">সাবজেক্ট বেছে নাও</div>
-  <div id="subjectList"></div>
-  <footer><b>সিমুলেশন ল্যাব</b> · Play With McQ<br>SSC ও HSC শিক্ষার্থীদের জন্য তৈরি</footer>
-</div>
+    <div class="hero-stats">
+      <div class="stat-row">
+        <div><b id="statTopics">—</b><span>সিমুলেশন</span></div>
+        <div><b id="statSubj">—</b><span>সাবজেক্ট</span></div>
+        <div><b id="statDone">০</b><span>শেখা হয়েছে</span></div>
+      </div>
+      <div class="progress-box">
+        <div class="progress-head"><span>তোমার শেখার অগ্রগতি</span><span id="statPct">০%</span></div>
+        <div class="pbar"><i id="globalPbar"></i></div>
+      </div>
+    </div>
+  </section>
 
-<div class="wrap hidden" id="topicView">
-  <div class="bar">
-    <button class="back" id="backHome" aria-label="ফিরে যাও">←</button>
-    <div><h2 id="topicSubject"></h2><div class="sub" id="topicCount"></div></div>
+  <section id="globalResults" class="hidden"></section>
+
+  <section id="recentSection" class="hidden">
+    <div class="sec-head"><h2>🕒 সম্প্রতি দেখেছ</h2></div>
+    <div class="recent-row" id="recentRow"></div>
+  </section>
+
+  <section class="features">
+    <div class="feat"><b>✨ লাইভ বাংলা ব্যাখ্যা</b>স্লাইডার ঘোরালেই সহজ বাংলায় বলবে কী পরিবর্তন হলো ও কেন।</div>
+    <div class="feat"><b>📈 লাইভ সম্পর্ক গ্রাফ</b>সমীকরণটা সরলরৈখিক নাকি বক্ররেখা — চোখে দেখে বুঝে নাও।</div>
+    <div class="feat"><b>🎯 লক্ষ্য চ্যালেঞ্জ</b>রসায়ন, জীব, গণিত, ICT ও কৃষিতে খেলার ছলে ৫টি করে মিশন!</div>
+    <div class="feat"><b>⚡ দ্রুত মোবাইল লোড</b>হালকা ও ক্লিন — কম ইন্টারনেটেও মোবাইলে দ্রুত চলে।</div>
+  </section>
+
+  <div class="sec-head"><h2>সাবজেক্ট বেছে নাও</h2></div>
+  <div class="subject-grid" id="subjectList"></div>
+
+  <footer>
+    <b>সিমুলেশন ল্যাব</b> · Play With McQ<br>
+    বাঙালি SSC ও HSC শিক্ষার্থীদের সহজ ও আনন্দদায়ক বিজ্ঞান শিক্ষার জন্য তৈরি
+  </footer>
+</main>
+
+<main class="wrap hidden" id="topicView">
+  <div class="topic-bar">
+    <button class="back-btn" id="backHome" aria-label="হোমে ফিরে যাও">←</button>
+    <div>
+      <h2 id="topicSubject"></h2>
+      <div class="sub" id="topicCount"></div>
+    </div>
   </div>
-  <input class="search" id="search" type="search" placeholder="টপিক খোঁজো…">
+  <div class="filter-row">
+    <div class="chips" id="levelChips">
+      <button type="button" class="chip active" data-lv="all">সব</button>
+      <button type="button" class="chip" data-lv="SSC">SSC</button>
+      <button type="button" class="chip" data-lv="HSC">HSC</button>
+      <button type="button" class="chip" data-lv="todo">শেখা বাকি</button>
+    </div>
+    <div class="topic-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input class="search-input" id="search" type="search" placeholder="এই সাবজেক্টে টপিক খোঁজো…">
+    </div>
+  </div>
   <div id="topicList"></div>
-</div>
+</main>
 
 <div id="simView" class="hidden">
   <div class="simbar">
-    <button class="back" id="backTopics" aria-label="ফিরে যাও">←</button>
-    <h2 id="simTitle"></h2>
+    <button class="back-btn" id="backTopics" aria-label="তালিকায় ফিরে যাও">←</button>
+    <div class="simbar-info">
+      <h2 id="simTitle"></h2>
+      <small id="simSub"></small>
+    </div>
+    <button class="simbar-btn" id="simPrev" type="button">← <span class="lbl">আগের</span></button>
+    <button class="simbar-btn" id="simNext" type="button"><span class="lbl">পরের</span> →</button>
+    <a class="simbar-btn" id="simOpenTab" target="_blank" rel="noopener">↗ <span class="lbl">বড় পর্দা</span></a>
   </div>
   <iframe id="simFrame" title="সিমুলেশন"></iframe>
 </div>
 
+<script src="assets/sim-meta.js"></script>
 <script>
-var DATA=[{"key": "physics", "name": "পদার্থবিজ্ঞান", "icon": "⚛", "color": "#0E7C6B", "desc": "গতি, বল, আলো, তড়িৎ — বাস্তব জীবনের উদাহরণে", "topics": [{"title": "ভার্নিয়ার স্কেল", "level": "SSC ও HSC", "chapter": "ভৌত রাশি ও পরিমাপ", "file": "01_vernier_calipers.html", "desc": "বলবিদ্যা", "visual": "measure"}, {"title": "স্ক্রু গজ", "level": "SSC ও HSC", "chapter": "ভৌত রাশি ও পরিমাপ", "file": "02_screw_gauge.html", "desc": "বলবিদ্যা", "visual": "measure"}, {"title": "ভেক্টর লব্ধি (সামান্তরিক সূত্র)", "level": "HSC ১ম পত্র", "chapter": "ভেক্টর", "file": "03_vector_parallelogram.html", "desc": "বলবিদ্যা", "visual": "bars"}, {"title": "গতির সমীকরণ ও লেখচিত্র (v-t)", "level": "SSC ও HSC", "chapter": "গতি / গতিবিদ্যা", "file": "04_motion_graph.html", "desc": "বলবিদ্যা", "visual": "graph"}, {"title": "প্রাসের গতি", "level": "HSC ১ম পত্র", "chapter": "গতিবিদ্যা", "file": "05_projectile_motion.html", "desc": "বলবিদ্যা", "visual": "projectile"}, {"title": "নিউটনের ২য় সূত্র ও ঘর্ষণ", "level": "SSC ও HSC", "chapter": "বল / নিউটনীয় বলবিদ্যা", "file": "06_newton_friction.html", "desc": "বলবিদ্যা", "visual": "friction"}, {"title": "যান্ত্রিক শক্তির সংরক্ষণশীলতা", "level": "SSC ও HSC", "chapter": "কাজ, ক্ষমতা ও শক্তি", "file": "07_energy_conservation.html", "desc": "বলবিদ্যা", "visual": "bars"}, {"title": "প্যাসকেলের সূত্র ও হাইড্রোলিক প্রেস", "level": "SSC", "chapter": "পদার্থের অবস্থা ও চাপ", "file": "08_hydraulic_press.html", "desc": "পদার্থের ধর্ম", "visual": "hydraulic"}, {"title": "আর্কিমিডিসের সূত্র ও প্লবতা", "level": "SSC", "chapter": "পদার্থের অবস্থা ও চাপ", "file": "09_buoyancy_archimedes.html", "desc": "পদার্থের ধর্ম", "visual": "tank"}, {"title": "সরল দোলক", "level": "HSC ১ম পত্র", "chapter": "পর্যায়বৃত্ত গতি", "file": "10_simple_pendulum.html", "desc": "তরঙ্গ ও তাপ", "visual": "pendulum"}, {"title": "অনুপ্রস্থ তরঙ্গ (v = fλ)", "level": "SSC ও HSC", "chapter": "তরঙ্গ ও শব্দ", "file": "11_wave_motion.html", "desc": "তরঙ্গ ও তাপ", "visual": "wave"}, {"title": "বয়েলের সূত্র (P₁V₁ = P₂V₂)", "level": "HSC ১ম পত্র", "chapter": "আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব", "file": "12_boyles_law.html", "desc": "তরঙ্গ ও তাপ", "visual": "bars"}, {"title": "আলোর প্রতিসরণ ও স্নেলের সূত্র", "level": "SSC ও HSC", "chapter": "আলোর প্রতিসরণ", "file": "13_snells_law.html", "desc": "আলোকবিজ্ঞান", "visual": "bars"}, {"title": "উত্তল লেন্সে বিম্ব গঠন", "level": "SSC ও HSC", "chapter": "আলোর প্রতিসরণ", "file": "14_convex_lens.html", "desc": "আলোকবিজ্ঞান", "visual": "optics"}, {"title": "কুলম্বের সূত্র", "level": "SSC ও HSC", "chapter": "স্থির তড়িৎ", "file": "15_coulombs_law.html", "desc": "তড়িৎ ও আধুনিক", "visual": "charges"}, {"title": "ওহমের সূত্র ও তড়িৎ প্রবাহ", "level": "SSC ও HSC", "chapter": "চল তড়িৎ", "file": "16_ohms_law.html", "desc": "তড়িৎ ও আধুনিক", "visual": "circuit"}, {"title": "কার্নো ইঞ্জিনের কর্মদক্ষতা", "level": "HSC ২য় পত্র", "chapter": "তাপগতিবিদ্যা", "file": "17_carnot_engine.html", "desc": "তরঙ্গ ও তাপ", "visual": "bars"}, {"title": "তেজস্ক্রিয় ক্ষয় ও অর্ধায়ু", "level": "HSC ২য় পত্র", "chapter": "নিউক্লিয়ার পদার্থবিজ্ঞান", "file": "18_radioactive_decay.html", "desc": "তড়িৎ ও আধুনিক", "visual": "decay"}, {"title": "নদী ও নৌকার বেগ", "level": "HSC ১ম পত্র", "chapter": "ভেক্টর", "file": "19_river_boat.html", "desc": "বলবিদ্যা", "visual": "boat"}, {"title": "বৃষ্টি ও ছাতার আপেক্ষিক বেগ", "level": "HSC ১ম পত্র", "chapter": "ভেক্টর", "file": "20_rain_umbrella.html", "desc": "বলবিদ্যা", "visual": "bars"}, {"title": "ভরবেগের সংরক্ষণ ও সংঘর্ষ", "level": "SSC ও HSC", "chapter": "নিউটনীয় বলবিদ্যা", "file": "21_momentum_collision.html", "desc": "বলবিদ্যা", "visual": "collision"}, {"title": "রাস্তার ব্যাংকিং কোণ", "level": "HSC ১ম পত্র", "chapter": "নিউটনীয় বলবিদ্যা", "file": "22_road_banking.html", "desc": "বলবিদ্যা", "visual": "circular"}, {"title": "টর্ক ও লিভারের ভারসাম্য", "level": "HSC ১ম পত্র", "chapter": "নিউটনীয় বলবিদ্যা", "file": "23_torque_lever.html", "desc": "বলবিদ্যা", "visual": "bars"}, {"title": "হুকের সূত্র ও স্প্রিংয়ের দোলন", "level": "SSC ও HSC", "chapter": "পর্যায়বৃত্ত গতি / বল", "file": "24_hookes_law_spring.html", "desc": "পদার্থের ধর্ম", "visual": "spring"}, {"title": "মহাকর্ষ ও কৃত্রিম উপগ্রহ", "level": "HSC ১ম পত্র", "chapter": "মহাকর্ষ ও অভিকর্ষ", "file": "25_satellite_orbit.html", "desc": "বলবিদ্যা", "visual": "orbit"}, {"title": "উচ্চতা ও গভীরতায় g-এর পরিবর্তন", "level": "HSC ১ম পত্র", "chapter": "মহাকর্ষ ও অভিকর্ষ", "file": "26_gravity_variation.html", "desc": "বলবিদ্যা", "visual": "bars"}, {"title": "ইয়ংয়ের গুণাঙ্ক (পীড়ন ও বিকৃতি)", "level": "HSC ১ম পত্র", "chapter": "পদার্থের গাঠনিক ধর্ম", "file": "27_youngs_modulus.html", "desc": "পদার্থের ধর্ম", "visual": "bars"}, {"title": "প্রতিধ্বনি ও শব্দের বেগ", "level": "SSC", "chapter": "তরঙ্গ ও শব্দ", "file": "28_echo_sound.html", "desc": "তরঙ্গ ও তাপ", "visual": "doppler"}, {"title": "স্থির তরঙ্গ ও বীট (স্বরকম্প)", "level": "HSC ১ম পত্র", "chapter": "তরঙ্গ", "file": "29_standing_wave_beats.html", "desc": "তরঙ্গ ও তাপ", "visual": "wave"}, {"title": "তাপীয় প্রসারণ (দৈর্ঘ্য প্রসারণ)", "level": "SSC", "chapter": "বস্তুর ওপর তাপের প্রভাব", "file": "30_thermal_expansion.html", "desc": "তরঙ্গ ও তাপ", "visual": "bars"}, {"title": "চার্লসের সূত্র (V₁/T₁ = V₂/T₂)", "level": "HSC ১ম পত্র", "chapter": "আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব", "file": "31_charles_law.html", "desc": "তরঙ্গ ও তাপ", "visual": "bars"}, {"title": "সমোষ্ণ ও রুদ্ধতাপীয় প্রক্রিয়া", "level": "HSC ২য় পত্র", "chapter": "তাপগতিবিদ্যা", "file": "32_isothermal_adiabatic.html", "desc": "তরঙ্গ ও তাপ", "visual": "bars"}, {"title": "অবতল দর্পণে বিম্ব গঠন", "level": "SSC", "chapter": "আলোর প্রতিফলন", "file": "33_concave_mirror.html", "desc": "আলোকবিজ্ঞান", "visual": "optics"}, {"title": "পূর্ণ অভ্যন্তরীণ প্রতিফলন ও সংকট কোণ", "level": "SSC ও HSC", "chapter": "আলোর প্রতিসরণ", "file": "34_total_internal_reflection.html", "desc": "আলোকবিজ্ঞান", "visual": "bars"}, {"title": "প্রিজমে আলোর বিচ্যুতি", "level": "HSC ২য় পত্র", "chapter": "জ্যামিতিক আলোকবিজ্ঞান", "file": "35_prism_deviation.html", "desc": "আলোকবিজ্ঞান", "visual": "prism"}, {"title": "ইয়ংয়ের দ্বি-চিড় পরীক্ষা (ব্যতিচার)", "level": "HSC ২য় পত্র", "chapter": "ভৌত আলোকবিজ্ঞান", "file": "36_young_double_slit.html", "desc": "আলোকবিজ্ঞান", "visual": "fringe"}, {"title": "শ্রেণি ও সমান্তরাল বর্তনী", "level": "SSC ও HSC", "chapter": "চল তড়িৎ", "file": "37_series_parallel_circuit.html", "desc": "তড়িৎ ও আধুনিক", "visual": "circuit"}, {"title": "হুইটস্টোন ব্রিজ", "level": "HSC ২য় পত্র", "chapter": "চল তড়িৎ", "file": "38_wheatstone_bridge.html", "desc": "তড়িৎ ও আধুনিক", "visual": "bars"}, {"title": "সমান্তরাল পাত ধারক", "level": "HSC ২য় পত্র", "chapter": "স্থির তড়িৎ", "file": "39_capacitor.html", "desc": "তড়িৎ ও আধুনিক", "visual": "capacitor"}, {"title": "চৌম্বক ক্ষেত্রে তারের ওপর বল", "level": "HSC ২য় পত্র", "chapter": "তড়িৎ প্রবাহের চৌম্বক ক্রিয়া", "file": "40_magnetic_force.html", "desc": "তড়িৎ ও আধুনিক", "visual": "bars"}, {"title": "ট্রান্সফরমার (স্টেপ-আপ ও ডাউন)", "level": "SSC ও HSC", "chapter": "তড়িৎচুম্বকীয় আবেশ", "file": "41_transformer.html", "desc": "তড়িৎ ও আধুনিক", "visual": "transformer"}, {"title": "ফটোইলেকট্রিক ক্রিয়া", "level": "HSC ২য় পত্র", "chapter": "আধুনিক পদার্থবিজ্ঞান", "file": "42_photoelectric_effect.html", "desc": "তড়িৎ ও আধুনিক", "visual": "photo"}, {"title": "বোরের পরমাণু মডেল ও বর্ণালি", "level": "HSC ২য় পত্র", "chapter": "পরমাণুর মডেল", "file": "43_bohr_atom.html", "desc": "তড়িৎ ও আধুনিক", "visual": "spectrum"}, {"title": "ডায়োড ও একমুখীকরণ (রেক্টিফায়ার)", "level": "HSC ২য় পত্র", "chapter": "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স", "file": "44_diode_rectifier.html", "desc": "তড়িৎ ও আধুনিক", "visual": "diode"}, {"title": "লজিক গেট সিমুলেটর", "level": "HSC ২য় পত্র", "chapter": "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স", "file": "45_logic_gates.html", "desc": "তড়িৎ ও আধুনিক", "visual": "logic"}]}, {"key": "chemistry", "name": "রসায়ন", "icon": "🧪", "color": "#7C3AED", "desc": "pH, মোল, বিক্রিয়া — হাতে-কলমে রসায়ন", "topics": [{"title": "pH স্কেল ও অম্লতা", "level": "SSC", "chapter": "অধ্যায় ৯ · এসিড-ক্ষার সমতা", "file": "chem-01-ph-scale.html", "desc": "লেবুর শরবতে অম্ল মেশানো হচ্ছে। অম্লের পরিমাণ আর পানির আয়তন বদলে দ্রবণের pH লক্ষ্যে নাও।", "visual": "droplet"}, {"title": "মোল ও ভর", "level": "SSC", "chapter": "অধ্যায় ৬ · মোলের ধারণা ও রাসায়নিক গণনা", "file": "chem-02-mole-mass.html", "desc": "ল্যাবে পরীক্ষার জন্য নির্দিষ্ট মোলের যৌগ ওজন করতে হবে। মোলের সংখ্যা আর আণবিক ভর বদলে মোট ভরের লক্ষ্যে পৌঁছাও।", "visual": "bars"}, {"title": "ঘনমাত্রা (মোলারিটি)", "level": "HSC ১ম পত্র", "chapter": "অধ্যায় ৬ · পরিমাণগত রসায়ন", "file": "chem-03-molarity.html", "desc": "পরীক্ষাগারে নির্দিষ্ট ঘনমাত্রার দ্রবণ বানাতে হবে। দ্রাবের মোল আর দ্রবণের আয়তন বদলে মোলারিটির লক্ষ্যে পৌঁছাও।", "visual": "tank"}, {"title": "গ্যাসের আয়তন", "level": "SSC", "chapter": "অধ্যায় ২ · পদার্থের অবস্থা", "file": "chem-04-gas-volume.html", "desc": "বেলুনে গ্যাস ভরা হচ্ছে। গ্যাসের মোল আর তাপমাত্রা বদলে আয়তনের লক্ষ্যে পৌঁছাও (চাপ স্থির ১ atm)।", "visual": "gas"}, {"title": "তড়িৎ বিশ্লেষণ ও ধাতু প্রলেপ", "level": "HSC ২য় পত্র", "chapter": "অধ্যায় ৪ · তড়িৎ রসায়ন", "file": "chem-05-electrolysis.html", "desc": "তামার প্রলেপ দেওয়ার কারখানায় তড়িৎপ্রবাহ চলছে। তড়িৎপ্রবাহ আর সময় বদলে জমা তামার ভরের লক্ষ্যে পৌঁছাও।", "visual": "circuit"}, {"title": "রাসায়নিক সাম্য", "level": "HSC ১ম পত্র", "chapter": "অধ্যায় ৪ · রাসায়নিক পরিবর্তন", "file": "chem-06-chemical-equilibrium.html", "desc": "বদ্ধ পাত্রে বিক্রিয়া চলছে, সাম্যাবস্থায় উৎপাদ তৈরি হচ্ছে। প্রারম্ভিক বিক্রিয়ক আর সাম্যধ্রুবক বদলে উৎপাদের পরিমাণের লক্ষ্যে পৌঁছাও।", "visual": "cycle"}, {"title": "বিক্রিয়ার হার", "level": "HSC ১ম পত্র", "chapter": "অধ্যায় ৪ · রাসায়নিক পরিবর্তন", "file": "chem-07-reaction-rate.html", "desc": "রান্নাঘরে খাবার পচন আর ল্যাবে বিক্রিয়া — দুটোই তাপমাত্রায় বদলায়। ঘনমাত্রা আর তাপমাত্রা বদলে বিক্রিয়ার হারের লক্ষ্যে পৌঁছাও।", "visual": "heat"}, {"title": "দ্রাব্যতা ও দ্রবীভূত লবণ", "level": "SSC", "chapter": "অধ্যায় ২ · পদার্থের অবস্থা", "file": "chem-08-solubility.html", "desc": "পানিতে লবণ গুলিয়ে শরবত বানানো হচ্ছে। দ্রাব্যতা আর পানির পরিমাণ বদলে দ্রবীভূত লবণের ভরের লক্ষ্যে পৌঁছাও।", "visual": "tank"}, {"title": "জারণ-বিজারণ ও ইলেকট্রন স্থানান্তর", "level": "SSC", "chapter": "অধ্যায় ৭ · রাসায়নিক বিক্রিয়া", "file": "chem-09-redox-electrons.html", "desc": "ব্যাটারির ভেতরে ইলেকট্রন আদান-প্রদান হচ্ছে। পদার্থের মোল আর জারণ সংখ্যার পরিবর্তন বদলে স্থানান্তরিত ইলেকট্রনের লক্ষ্যে পৌঁছাও।", "visual": "charges"}, {"title": "পর্যায় ধর্ম: পারমাণবিক আকার", "level": "SSC", "chapter": "অধ্যায় ৪ · পর্যায় সারণি", "file": "chem-10-periodic-atomic-size.html", "desc": "পর্যায় সারণিতে মৌলের অবস্থান বদলালে পরমাণুর আকার বদলায়। পর্যায় নম্বর আর গ্রুপের অবস্থান বদলে পারমাণবিক ব্যাসার্ধের লক্ষ্যে পৌঁছাও।", "visual": "orbit"}, {"title": "তাপীয় বিক্রিয়া ও এনথালপি", "level": "HSC ১ম পত্র", "chapter": "অধ্যায় ৪ · রাসায়নিক পরিবর্তন", "file": "chem-11-enthalpy-heat.html", "desc": "জ্বালানি পুড়িয়ে তাপ পাওয়া হচ্ছে। জ্বালানির মোল আর মোলার দহন তাপ বদলে নির্গত তাপের লক্ষ্যে পৌঁছাও।", "visual": "heat"}, {"title": "টাইট্রেশন", "level": "HSC ১ম পত্র", "chapter": "অধ্যায় ৬ · পরিমাণগত রসায়ন", "file": "chem-12-titration.html", "desc": "ব্যুরেট থেকে ক্ষার ফোঁটা ফোঁটা পড়ছে, ২৫ মিলিলিটার অম্লকে প্রশমিত করতে হবে। অম্ল ও ক্ষারের ঘনমাত্রা বদলে প্রয়োজনীয় ক্ষারের আয়তনের লক্ষ্যে পৌঁছাও।", "visual": "droplet"}, {"title": "বাফার দ্রবণ", "level": "HSC ১ম পত্র", "chapter": "অধ্যায় ৪ · রাসায়নিক পরিবর্তন", "file": "chem-13-buffer-solution.html", "desc": "রক্তের pH প্রায় স্থির থাকে বাফারের কারণে। অম্লের pKa আর লবণ-অম্ল অনুপাত বদলে বাফারের pH-এর লক্ষ্যে পৌঁছাও।", "visual": "bars"}, {"title": "তেজস্ক্রিয়তা ও অর্ধায়ু", "level": "SSC", "chapter": "অধ্যায় ১২ · আমাদের জীবনে রসায়ন", "file": "chem-14-half-life-chemistry.html", "desc": "তেজস্ক্রিয় নমুনা সময়ের সঙ্গে ক্ষয় হচ্ছে। প্রারম্ভিক পরিমাণ আর অতিবাহিত অর্ধায়ুর সংখ্যা বদলে অবশিষ্ট পরিমাণের লক্ষ্যে পৌঁছাও।", "visual": "decay"}, {"title": "জৈব যৌগের দহন", "level": "SSC", "chapter": "অধ্যায় ১১ · খনিজ সম্পদ: জৈব যৌগ", "file": "chem-15-organic-combustion.html", "desc": "রান্নার গ্যাস পুড়ছে, কার্বন ডাই-অক্সাইড তৈরি হচ্ছে। জ্বালানির মোল আর অণুতে কার্বন পরমাণুর সংখ্যা বদলে CO₂-এর ভরের লক্ষ্যে পৌঁছাও।", "visual": "heat"}, {"title": "পানির খরতা", "level": "SSC", "chapter": "অধ্যায় ১২ · আমাদের জীবনে রসায়ন", "file": "chem-16-water-hardness.html", "desc": "টিউবওয়েলের পানিতে সাবান ফেনা হচ্ছে না। ক্যালসিয়াম ও ম্যাগনেসিয়াম আয়নের ঘনমাত্রা বদলে পানির খরতার লক্ষ্যে পৌঁছাও।", "visual": "droplet"}]}, {"key": "biology", "name": "জীববিজ্ঞান", "icon": "🧬", "color": "#16A34A", "desc": "কোষ, হৃৎপিণ্ড, সালোকসংশ্লেষণ — জীবনের বিজ্ঞান", "topics": [{"title": "সালোকসংশ্লেষণের হার", "level": "SSC", "chapter": "অধ্যায় ৪ · জীবনীশক্তি", "file": "bio-01-photosynthesis.html", "desc": "ছাদের টবের গাছটা রোদ কম পেয়ে ধীরে বাড়ছে। আলোর তীব্রতা আর CO₂-এর পরিমাণ বদলে সালোকসংশ্লেষণের হার লক্ষ্যে নাও।", "visual": "bars"}, {"title": "শ্বসন ও ATP উৎপাদন", "level": "SSC", "chapter": "অধ্যায় ৪ · জীবনীশক্তি", "file": "bio-02-respiration-atp.html", "desc": "দৌড়ের আগে শরীরের শক্তি দরকার। গ্লুকোজের পরিমাণ আর শ্বসনের দক্ষতা বদলে ATP উৎপাদন লক্ষ্যে নাও।", "visual": "bars"}, {"title": "হৃৎপিণ্ডের আউটপুট", "level": "HSC ২য় পত্র", "chapter": "অধ্যায় ৪ · মানব শারীরস্থান: রক্ত ও সঞ্চালন", "file": "bio-03-cardiac-output.html", "desc": "খেলার মাঠে দৌড়ালে হৃৎস্পন্দন বেড়ে যায়। হৃৎস্পন্দনের হার আর স্ট্রোক ভলিউম বদলে হৃৎপিণ্ডের আউটপুট লক্ষ্যে নাও।", "visual": "pump"}, {"title": "BMI ও স্বাস্থ্যকর ওজন", "level": "SSC", "chapter": "অধ্যায় ৭ · জীবের পরিবেশ", "file": "bio-04-bmi.html", "desc": "স্কুলের স্বাস্থ্য পরীক্ষায় ওজন আর উচ্চতা মাপা হলো। ওজন আর উচ্চতা বদলে BMI লক্ষ্যে নাও।", "visual": "measure"}, {"title": "এনজাইমের কার্যকারিতা", "level": "HSC ১ম পত্র", "chapter": "অধ্যায় ৩ · কোষ রসায়ন", "file": "bio-05-enzyme-activity.html", "desc": "পাচক এনজাইম ঠিকমতো কাজ করছে না। তাপমাত্রা আর pH বদলে এনজাইমের কার্যকারিতা সর্বোচ্চের কাছাকাছি নাও।", "visual": "heat"}, {"title": "ব্যাকটেরিয়ার বৃদ্ধি", "level": "SSC", "chapter": "অধ্যায় ২ · জীবকোষ ও টিস্যু", "file": "bio-06-bacteria-growth.html", "desc": "গরমে রাখা দুধে ব্যাকটেরিয়া দ্রুত বাড়ছে। শুরুর সংখ্যা আর সময় বদলে ব্যাকটেরিয়ার সংখ্যা লক্ষ্যে নাও।", "visual": "bars"}, {"title": "উদ্ভিদের প্রস্বেদন", "level": "HSC ১ম পত্র", "chapter": "অধ্যায় ১১ · জীবপ্রযুক্তি", "file": "bio-07-transpiration.html", "desc": "গরম দুপুরে গাছের পাতা থেকে পানি বেরিয়ে যাচ্ছে। তাপমাত্রা আর আর্দ্রতা বদলে প্রস্বেদনের হার লক্ষ্যে নাও।", "visual": "droplet"}, {"title": "অসমোসিস ও পানি চলাচল", "level": "SSC", "chapter": "অধ্যায় ৩ · কোষ বিভাজন", "file": "bio-08-osmosis.html", "desc": "লবণ পানিতে রাখা আলুর টুকরো শুকিয়ে যাচ্ছে। ঘনত্বের পার্থক্য আর ঝিল্লির ক্ষেত্রফল বদলে পানি চলাচলের হার লক্ষ্যে নাও।", "visual": "tank"}, {"title": "জনসংখ্যা বৃদ্ধি", "level": "SSC", "chapter": "অধ্যায় ১৩ · জীবের পরিবেশ", "file": "bio-09-population-growth.html", "desc": "একটি গ্রামের জনসংখ্যা প্রতি বছর বাড়ছে। শুরুর জনসংখ্যা আর বৃদ্ধির হার বদলে ১০ বছর পরের জনসংখ্যা লক্ষ্যে নাও।", "visual": "graph"}, {"title": "খাদ্যশৃঙ্খলে শক্তি স্থানান্তর", "level": "SSC", "chapter": "অধ্যায় ১৩ · জীবের পরিবেশ", "file": "bio-10-food-chain-energy.html", "desc": "ধানখেতের শক্তি পোকা, ব্যাঙ হয়ে সাপ পর্যন্ত যাচ্ছে। উৎপাদকের শক্তি আর খাদ্যস্তর বদলে পৌঁছানো শক্তি লক্ষ্যে নাও।", "visual": "bars"}, {"title": "কোষ বিভাজনে কোষের সংখ্যা", "level": "SSC", "chapter": "অধ্যায় ৩ · কোষ বিভাজন", "file": "bio-11-cell-division.html", "desc": "ক্ষত সারতে নতুন কোষ তৈরি হচ্ছে। শুরুর কোষ আর বিভাজনের সংখ্যা বদলে মোট কোষ লক্ষ্যে নাও।", "visual": "circular"}, {"title": "ফুসফুসের বায়ু ধারণক্ষমতা", "level": "HSC ২য় পত্র", "chapter": "অধ্যায় ৫ · মানব শারীরস্থান: শ্বসন ও শ্বাসক্রিয়া", "file": "bio-12-lung-capacity.html", "desc": "খেলোয়াড়ের ফুসফুসের ক্ষমতা মাপা হচ্ছে। উচ্চতা আর বয়স বদলে বায়ু ধারণক্ষমতা লক্ষ্যে নাও।", "visual": "tank"}, {"title": "কিডনির পরিস্রাবণ", "level": "HSC ২য় পত্র", "chapter": "অধ্যায় ৬ · মানব শারীরস্থান: বর্জ্য ও নিষ্কাশন", "file": "bio-13-kidney-filtration.html", "desc": "কিডনি রক্ত ছেঁকে বর্জ্য বের করছে। রক্তচাপ আর ঝিল্লির ভেদ্যতা বদলে পরিস্রাবণের হার লক্ষ্যে নাও।", "visual": "pump"}, {"title": "রক্তে গ্লুকোজ ও ইনসুলিন", "level": "HSC ২য় পত্র", "chapter": "অধ্যায় ৮ · মানব শারীরস্থান: সমন্বয় ও নিয়ন্ত্রণ", "file": "bio-14-blood-glucose.html", "desc": "ভাত খাওয়ার পর রক্তে গ্লুকোজ বেড়ে গেছে। শর্করার পরিমাণ আর ইনসুলিন সংবেদনশীলতা বদলে গ্লুকোজের মাত্রা লক্ষ্যে নাও।", "visual": "bars"}, {"title": "চোখের লেন্স ও ফোকাস", "level": "SSC", "chapter": "অধ্যায় ৮ · আলোর প্রতিসরণ", "file": "bio-15-eye-lens.html", "desc": "বই পড়তে চোখের লেন্স ফোকাস বদলাচ্ছে। বস্তুর দূরত্ব আর প্রতিবিম্বের দূরত্ব বদলে ফোকাস দূরত্ব লক্ষ্যে নাও।", "visual": "optics"}, {"title": "DNA অনুলিপি (PCR)", "level": "HSC ১ম পত্র", "chapter": "অধ্যায় ১০ · জীবপ্রযুক্তি", "file": "bio-16-dna-replication.html", "desc": "ল্যাবে অল্প DNA থেকে অনেক কপি বানানো হচ্ছে। শুরুর কপি আর চক্রের সংখ্যা বদলে মোট DNA কপি লক্ষ্যে নাও।", "visual": "spectrum"}]}, {"key": "math", "name": "সাধারণ গণিত", "icon": "📐", "color": "#2563EB", "desc": "লেখ, ত্রিকোণমিতি, সম্ভাবনা — খেলতে খেলতে গণিত", "topics": [{"title": "সরলরেখার ঢাল ও সমীকরণ", "level": "SSC", "chapter": "অধ্যায় ১১ · স্থানাঙ্ক জ্যামিতি", "file": "math-01-line-slope.html", "desc": "রিকশা ভাড়া ঠিক হয়েছে: উঠলেই ২০ টাকা, তারপর প্রতি কিলোমিটারে নির্দিষ্ট হারে বাড়ে। ঢাল আর দূরত্ব বদলে মোট ভাড়া লক্ষ্যে নাও।", "visual": "graph"}, {"title": "দ্বিঘাত ফাংশন ও সর্বোচ্চ ক্ষেত্রফল", "level": "SSC", "chapter": "অধ্যায় ৩ · বীজগাণিতিক রাশি", "file": "math-02-quadratic-area.html", "desc": "বেড়া দিয়ে আয়তাকার বাগান বানাতে হবে। দৈর্ঘ্য আর বেড়ার মোট দৈর্ঘ্য বদলে বাগানের ক্ষেত্রফল সবচেয়ে বড় করো।", "visual": "graph"}, {"title": "ত্রিকোণমিতিক অনুপাত ও উচ্চতা", "level": "SSC", "chapter": "অধ্যায় ৯ · ত্রিকোণমিতি", "file": "math-03-trig-height.html", "desc": "স্কুলের পতাকাস্তম্ভের উচ্চতা মাপতে হবে, গাছে ওঠা যাবে না। দূরত্ব আর উন্নতি কোণ বদলে উচ্চতা বের করো।", "visual": "graph"}, {"title": "সম্ভাবনা", "level": "SSC", "chapter": "অধ্যায় ১৭ · পরিসংখ্যান", "file": "math-04-probability.html", "desc": "ব্যাগে লাল আর মোট মার্বেল আছে। লাল মার্বেল আর মোট সংখ্যা বদলে লাল পাওয়ার সম্ভাবনা লক্ষ্যে নাও।", "visual": "bars"}, {"title": "গড়, মধ্যক ও প্রচুরক", "level": "SSC", "chapter": "অধ্যায় ১৭ · পরিসংখ্যান", "file": "math-05-mean.html", "desc": "চার বিষয়ের মধ্যে দুটিতে ৭০ ও ৮০ পেয়েছ। বাকি দুই বিষয়ের নম্বর বদলে গড় নম্বর লক্ষ্যে পৌঁছাও।", "visual": "bars"}, {"title": "ক্ষেত্রফল ও আয়তন (সিলিন্ডার)", "level": "SSC", "chapter": "অধ্যায় ১৬ · পরিমিতি", "file": "math-06-cylinder-volume.html", "desc": "বাসার পানির ট্যাংক বানাতে হবে। ব্যাসার্ধ আর উচ্চতা বদলে ট্যাংকে কত লিটার পানি ধরবে লক্ষ্যে নাও।", "visual": "tank"}, {"title": "বৃত্তের পরিধি ও ক্ষেত্রফল", "level": "SSC", "chapter": "অধ্যায় ৮ · বৃত্ত", "file": "math-07-circle-sector.html", "desc": "গোল চত্বরের এক অংশে ফুলের বাগান হবে। ব্যাসার্ধ আর কেন্দ্রস্থ কোণ বদলে বাগানের ক্ষেত্রফল লক্ষ্যে নাও।", "visual": "circular"}, {"title": "সূচক ও লগারিদম", "level": "SSC", "chapter": "অধ্যায় ৪ · সূচক ও লগারিদম", "file": "math-08-exponent-growth.html", "desc": "গ্রামের জনসংখ্যা প্রতি বছর নির্দিষ্ট হারে বাড়ছে। বর্তমান জনসংখ্যা আর বৃদ্ধির হার বদলে ১০ বছর পরের জনসংখ্যা লক্ষ্যে নাও।", "visual": "bars"}, {"title": "সমান্তর ধারা", "level": "SSC", "chapter": "অধ্যায় ১৩ · ধারা", "file": "math-09-arithmetic-series.html", "desc": "প্রতিদিন আগের দিনের চেয়ে ৩ পৃষ্ঠা বেশি পড়ার পরিকল্পনা। প্রথম দিনের পৃষ্ঠা আর দিনের সংখ্যা বদলে মোট পড়া লক্ষ্যে নাও।", "visual": "bars"}, {"title": "গুণোত্তর ধারা", "level": "HSC", "chapter": "অধ্যায় ৭ · ধারা", "file": "math-10-geometric-series.html", "desc": "একটি ভিডিও প্রতিদিন নির্দিষ্ট গুণ হারে শেয়ার হচ্ছে। প্রথম দিনের দর্শক আর বৃদ্ধির গুণক বদলে ৫ দিনের মোট দর্শক লক্ষ্যে নাও।", "visual": "bars"}, {"title": "সরল ও চক্রবৃদ্ধি মুনাফা", "level": "SSC", "chapter": "অধ্যায় ২ · সেট ও ফাংশন", "file": "math-11-compound-interest.html", "desc": "ব্যাংকে টাকা রাখলে ৩ বছরে কত হবে? মূলধন আর মুনাফার হার বদলে মোট টাকা লক্ষ্যে নাও।", "visual": "bars"}, {"title": "শতকরা ও লাভ-ক্ষতি", "level": "SSC", "chapter": "অধ্যায় ২ · সেট ও ফাংশন", "file": "math-12-profit-percent.html", "desc": "দোকানদার পণ্য কিনে লাভে বিক্রি করবেন। ক্রয়মূল্য আর লাভের হার বদলে বিক্রয়মূল্য লক্ষ্যে নাও।", "visual": "cart"}, {"title": "স্থানাঙ্ক ও দূরত্ব", "level": "SSC", "chapter": "অধ্যায় ১১ · স্থানাঙ্ক জ্যামিতি", "file": "math-13-coordinate-distance.html", "desc": "মানচিত্রে বাড়ি থেকে স্কুল পূর্বে ও উত্তরে কিছুটা দূরে। পূর্ব ও উত্তর দূরত্ব বদলে সোজা পথের দূরত্ব লক্ষ্যে নাও।", "visual": "graph"}, {"title": "ভেক্টর যোগ", "level": "HSC", "chapter": "অধ্যায় ২ · ভেক্টর", "file": "math-14-vector-addition.html", "desc": "নৌকা পূর্বে চলছে, স্রোত টানছে উত্তরে। নৌকার বেগ আর স্রোতের বেগ বদলে লব্ধি বেগ লক্ষ্যে নাও।", "visual": "boat"}, {"title": "বিন্যাস ও সমাবেশের ধারণা", "level": "HSC", "chapter": "অধ্যায় ৫ · বিন্যাস ও সমাবেশ", "file": "math-15-permutation-code.html", "desc": "মোবাইলের PIN কোড বানাতে হবে। প্রতি ঘরে পছন্দের সংখ্যা আর কোডের দৈর্ঘ্য বদলে মোট সম্ভাব্য কোড লক্ষ্যে নাও।", "visual": "logic"}, {"title": "পিথাগোরাসের উপপাদ্য", "level": "SSC", "chapter": "অধ্যায় ৬ · জ্যামিতি", "file": "math-16-pythagoras.html", "desc": "দেয়ালে মই ঠেকানো আছে। মইয়ের গোড়ার দূরত্ব আর ছোঁয়ার উচ্চতা বদলে মইয়ের দৈর্ঘ্য লক্ষ্যে নাও।", "visual": "graph"}]}, {"key": "ict", "name": "তথ্য ও যোগাযোগ প্রযুক্তি", "icon": "💻", "color": "#DB2777", "desc": "বাইনারি, লজিক গেট, নেটওয়ার্ক — ডিজিটাল দুনিয়া", "topics": [{"title": "বাইনারি থেকে দশমিক মান", "level": "HSC", "chapter": "অধ্যায় ৩ · সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস", "file": "ict-01-binary-value.html", "desc": "কম্পিউটারের ভেতরে সব সংখ্যা বাইনারিতে থাকে। উচ্চ নিবল আর নিম্ন নিবল বদলে দশমিক মানটি লক্ষ্যে নাও।", "visual": "bars"}, {"title": "বিট, বাইট ও কিলোবাইট", "level": "SSC", "chapter": "অধ্যায় ২ · কম্পিউটার ও কম্পিউটার ব্যবহারকারীর নিরাপত্তা", "file": "ict-02-bit-byte.html", "desc": "মোবাইলের স্টোরেজে ছবি রাখতে হবে। মেগাবাইট আর প্রতি মেগাবাইটে কিলোবাইট বদলে মোট কিলোবাইট লক্ষ্যে নাও।", "visual": "tank"}, {"title": "ডাউনলোডের সময়", "level": "SSC", "chapter": "অধ্যায় ৩ · আমার শিক্ষায় ইন্টারনেট", "file": "ict-03-download-time.html", "desc": "অনলাইন ক্লাসের ভিডিও ডাউনলোড করতে হবে। ফাইলের আকার আর ইন্টারনেটের গতি বদলে সময়টা লক্ষ্যে নাও।", "visual": "graph"}, {"title": "ব্যান্ডউইথ ভাগাভাগি", "level": "HSC", "chapter": "অধ্যায় ২ · কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং", "file": "ict-04-bandwidth-share.html", "desc": "স্কুলের ল্যাবে সবাই একই ইন্টারনেট ব্যবহার করছে। মোট ব্যান্ডউইথ আর ব্যবহারকারীর সংখ্যা বদলে প্রতি জনের গতি লক্ষ্যে নাও।", "visual": "wave"}, {"title": "লজিক গেটের আউটপুট", "level": "HSC", "chapter": "অধ্যায় ৩ · সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস", "file": "ict-05-logic-gate.html", "desc": "দুটি সুইচের যেকোনো একটি অন হলেই বাল্ব জ্বলবে — এটি OR গেট। ইনপুট A আর B বদলে আউটপুট লক্ষ্যে নাও।", "visual": "logic"}, {"title": "বুলিয়ান চলক ও সমাবেশ", "level": "HSC", "chapter": "অধ্যায় ৩ · সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস", "file": "ict-06-boolean-combinations.html", "desc": "বুলিয়ান ফাংশনের সত্যক সারণি বানাতে হবে। চলকের সংখ্যা আর বাদ দেওয়া সমাবেশ বদলে বাকি সমাবেশ লক্ষ্যে নাও।", "visual": "logic"}, {"title": "HTML রঙের RGB মান", "level": "SSC", "chapter": "অধ্যায় ৫ · মাল্টিমিডিয়া ও গ্রাফিক্স", "file": "ict-07-rgb-color.html", "desc": "ওয়েবপেজের ব্যাকগ্রাউন্ডে পছন্দের রঙ দিতে হবে। লাল (R) আর সবুজ (G) উপাদান বদলে রঙের কোডের মান লক্ষ্যে নাও।", "visual": "optics"}, {"title": "পিক্সেল ও রেজোলিউশন", "level": "SSC", "chapter": "অধ্যায় ৫ · মাল্টিমিডিয়া ও গ্রাফিক্স", "file": "ict-08-pixel-resolution.html", "desc": "ক্যামেরা কিনতে গিয়ে মেগাপিক্সেল দেখছ। ছবির প্রস্থ আর উচ্চতা বদলে মেগাপিক্সেল লক্ষ্যে নাও।", "visual": "bars"}, {"title": "ডেটাবেজে রেকর্ড সংখ্যা", "level": "SSC", "chapter": "অধ্যায় ৬ · ডেটাবেজের ব্যবহার", "file": "ict-09-database-records.html", "desc": "স্কুলের ছাত্র-ছাত্রীদের তথ্য ডেটাবেজে রাখা হবে। প্রতি শ্রেণিতে ছাত্রসংখ্যা আর শ্রেণির সংখ্যা বদলে মোট রেকর্ড লক্ষ্যে নাও।", "visual": "bars"}, {"title": "অ্যালগরিদমের ধাপ ও জটিলতা", "level": "HSC", "chapter": "অধ্যায় ৫ · প্রোগ্রামিং ভাষা", "file": "ict-10-algorithm-steps.html", "desc": "তালিকা থেকে নাম খুঁজতে হবে। উপাদানের সংখ্যা আর প্রতি উপাদানে ধাপ বদলে মোট ধাপ লক্ষ্যে নাও।", "visual": "graph"}, {"title": "সিজার সাইফার এনক্রিপশন", "level": "HSC", "chapter": "অধ্যায় ১ · তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত", "file": "ict-11-caesar-cipher.html", "desc": "গোপন বার্তা পাঠাতে অক্ষর সরিয়ে লিখতে হবে। অক্ষরের অবস্থান আর শিফট বদলে নতুন অক্ষরের অবস্থান লক্ষ্যে নাও।", "visual": "charges"}, {"title": "IP ঠিকানা ও হোস্ট সংখ্যা", "level": "HSC", "chapter": "অধ্যায় ২ · কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং", "file": "ict-12-ip-hosts.html", "desc": "স্কুলের নেটওয়ার্কে কতগুলো কম্পিউটার যুক্ত করা যাবে হিসাব করো। হোস্ট বিট আর সংরক্ষিত ঠিকানা বদলে ব্যবহারযোগ্য হোস্ট লক্ষ্যে নাও।", "visual": "orbit"}, {"title": "প্রসেসরের গতি ও কাজের সময়", "level": "SSC", "chapter": "অধ্যায় ২ · কম্পিউটার ও কম্পিউটার ব্যবহারকারীর নিরাপত্তা", "file": "ict-13-processor-time.html", "desc": "কম্পিউটারে একটি বড় হিসাব চলছে। নির্দেশনার সংখ্যা আর প্রসেসরের গতি বদলে সময়টা লক্ষ্যে নাও।", "visual": "clock"}, {"title": "মেমোরি অ্যাড্রেস ও অ্যারে", "level": "HSC", "chapter": "অধ্যায় ৫ · প্রোগ্রামিং ভাষা", "file": "ict-14-memory-address.html", "desc": "প্রোগ্রামে অ্যারের একটি উপাদান খুঁজতে হবে। ইনডেক্স আর প্রতি উপাদানের আকার বদলে মেমোরি অফসেট লক্ষ্যে নাও।", "visual": "measure"}, {"title": "স্প্রেডশিটে মোট নম্বর", "level": "SSC", "chapter": "অধ্যায় ৪ · আমার লেখালেখি ও হিসাব", "file": "ict-15-spreadsheet-total.html", "desc": "পরীক্ষার ফলাফল স্প্রেডশিটে হিসাব করা হচ্ছে। বিষয়ের সংখ্যা আর গড় নম্বর বদলে মোট নম্বর লক্ষ্যে নাও।", "visual": "bars"}, {"title": "প্রোগ্রাম লুপের আউটপুট", "level": "HSC", "chapter": "অধ্যায় ৫ · প্রোগ্রামিং ভাষা", "file": "ict-16-loop-sum.html", "desc": "লুপ চালিয়ে সংখ্যার যোগফল বের করতে হবে। লুপ কতবার চলবে আর প্রতি ধাপে কত যোগ হবে বদলে মোট যোগফল লক্ষ্যে নাও।", "visual": "graph"}]}, {"key": "agriculture", "name": "কৃষি শিক্ষা", "icon": "🌾", "color": "#B45309", "desc": "সার, সেচ, ফলন — মাঠের হিসাব হাতে-কলমে", "topics": [{"title": "সারের মাত্রা হিসাব", "level": "SSC", "chapter": "অধ্যায় ৩ · মাটি ও সার", "file": "agri-01-fertilizer-dose.html", "desc": "ধানখেতে ইউরিয়া সার দিতে হবে। জমির পরিমাণ আর শতাংশপ্রতি সুপারিশকৃত মাত্রা বদলে মোট সারের পরিমাণ মেলাও।", "visual": "bars"}, {"title": "সেচের পানির পরিমাণ", "level": "SSC", "chapter": "অধ্যায় ৪ · সেচ ও পানি ব্যবস্থাপনা", "file": "agri-02-irrigation-water.html", "desc": "শুকনো মৌসুমে বোরো ধানে সেচ দিতে হবে। জমির পরিমাণ আর পানির গভীরতা বদলে প্রয়োজনীয় পানির আয়তন মেলাও।", "visual": "tank"}, {"title": "বীজের হার হিসাব", "level": "SSC", "chapter": "অধ্যায় ২ · ফসল উৎপাদন", "file": "agri-03-seed-rate.html", "desc": "সরিষা বুনতে হবে। জমির পরিমাণ আর শতাংশপ্রতি বীজের হার বদলে মোট বীজের পরিমাণ মেলাও।", "visual": "bars"}, {"title": "ফলন হিসাব", "level": "SSC", "chapter": "অধ্যায় ২ · ফসল উৎপাদন", "file": "agri-04-yield-estimate.html", "desc": "ধান কাটার আগে ফলন অনুমান করতে হবে। জমির পরিমাণ আর বিঘাপ্রতি ফলন বদলে মোট ফলন মেলাও।", "visual": "graph"}, {"title": "মাটির pH ও চুন প্রয়োগ", "level": "HSC ১ম পত্র", "chapter": "অধ্যায় ২ · মাটি ও মাটির উর্বরতা", "file": "agri-05-soil-ph-lime.html", "desc": "মাটি পরীক্ষায় pH কম পাওয়া গেছে, জমি অম্লীয়। pH আর জমির পরিমাণ বদলে প্রয়োজনীয় চুনের পরিমাণ মেলাও।", "visual": "measure"}, {"title": "গবাদিপশুর দৈনিক খাদ্য", "level": "SSC", "chapter": "অধ্যায় ৫ · গবাদিপশু পালন", "file": "agri-06-cattle-feed.html", "desc": "গরুর জন্য প্রতিদিনের খাবার মাপতে হবে। গরুর ওজন আর ওজনের শতকরা খাদ্যের হার বদলে দৈনিক খাদ্য মেলাও।", "visual": "cart"}, {"title": "মুরগির খাদ্য হিসাব", "level": "SSC", "chapter": "অধ্যায় ৬ · হাঁস-মুরগি পালন", "file": "agri-07-poultry-feed.html", "desc": "ডিমপাড়া মুরগির খামারে প্রতিদিনের খাবার হিসাব করতে হবে। মুরগির সংখ্যা আর মাথাপিছু খাবার বদলে মোট খাদ্য মেলাও।", "visual": "bars"}, {"title": "পুকুরে মাছের মজুদ ঘনত্ব", "level": "SSC", "chapter": "অধ্যায় ৭ · মৎস্য চাষ", "file": "agri-08-fish-stocking.html", "desc": "পুকুরে পোনা ছাড়তে হবে। পুকুরের আয়তন আর শতাংশপ্রতি পোনার সংখ্যা বদলে মোট পোনা মেলাও।", "visual": "tank"}, {"title": "পুকুরের পানির অক্সিজেন", "level": "HSC ২য় পত্র", "chapter": "অধ্যায় ৫ · মৎস্য সম্পদ", "file": "agri-09-pond-oxygen.html", "desc": "গরমের দিনে পুকুরের মাছ ভেসে উঠছে। পানির তাপমাত্রা আর এয়ারেটর চালানোর সময় বদলে দ্রবীভূত অক্সিজেন মেলাও।", "visual": "tank"}, {"title": "ধান শুকানো ও আর্দ্রতা", "level": "SSC", "chapter": "অধ্যায় ৮ · ফসল সংরক্ষণ", "file": "agri-10-grain-moisture.html", "desc": "কাটা ধান গোলায় তোলার আগে রোদে শুকাতে হবে। শুরুর আর্দ্রতা আর শুকানোর দিন বদলে শেষ আর্দ্রতা মেলাও।", "visual": "heat"}, {"title": "কীটনাশক মিশ্রণের ঘনত্ব", "level": "HSC ১ম পত্র", "chapter": "অধ্যায় ৪ · ফসলের রোগ ও পোকা", "file": "agri-11-pesticide-mix.html", "desc": "স্প্রে মেশিনে কীটনাশক মেশাতে হবে। ওষুধের পরিমাণ আর পানির পরিমাণ বদলে মিশ্রণের ঘনত্ব মেলাও।", "visual": "droplet"}, {"title": "চারা রোপণের দূরত্ব ও সংখ্যা", "level": "SSC", "chapter": "অধ্যায় ২ · ফসল উৎপাদন", "file": "agri-12-seedling-spacing.html", "desc": "সবজির চারা লাগাতে হবে সারি ধরে। জমির ক্ষেত্রফল আর চারার দূরত্ব বদলে মোট চারার সংখ্যা মেলাও।", "visual": "graph"}, {"title": "দুধ উৎপাদন হিসাব", "level": "SSC", "chapter": "অধ্যায় ৫ · গবাদিপশু পালন", "file": "agri-13-milk-production.html", "desc": "খামারের প্রতিদিনের দুধের হিসাব রাখতে হবে। গাভীর সংখ্যা আর গাভীপ্রতি দুধ বদলে মোট দুধ মেলাও।", "visual": "bars"}, {"title": "কম্পোস্ট সার তৈরি", "level": "HSC ১ম পত্র", "chapter": "অধ্যায় ৩ · জৈব সার ও কম্পোস্ট", "file": "agri-14-compost.html", "desc": "গোবর আর খড় দিয়ে কম্পোস্ট বানানো হচ্ছে। কাঁচামালের পরিমাণ আর রূপান্তরের হার বদলে তৈরি সারের পরিমাণ মেলাও।", "visual": "bars"}, {"title": "বৃষ্টির পানি সংরক্ষণ", "level": "HSC ২য় পত্র", "chapter": "অধ্যায় ২ · পানি সম্পদ ব্যবস্থাপনা", "file": "agri-15-rainwater-harvest.html", "desc": "বাড়ির ছাদ থেকে বৃষ্টির পানি ট্যাংকে জমাতে হবে। ছাদের ক্ষেত্রফল আর বৃষ্টিপাত বদলে জমা পানির পরিমাণ মেলাও।", "visual": "tank"}, {"title": "ফসলের লাভ হিসাব", "level": "HSC ২য় পত্র", "chapter": "অধ্যায় ৬ · কৃষি অর্থনীতি", "file": "agri-16-crop-profit.html", "desc": "ফসল বিক্রির আগে লাভের হিসাব করতে হবে। ফলন আর মণপ্রতি দাম বদলে আনুমানিক লাভ মেলাও (খরচ ধরা হয়েছে আয়ের ৬০%)।", "visual": "bars"}]}];
-var BN=['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d];});}
-/* splash stars */
-(function(){var box=document.getElementById('starsBg');
- for(var i=0;i<26;i++){var s=document.createElement('i');s.textContent='★';
-  s.style.left=Math.random()*96+'%';s.style.top=Math.random()*94+'%';
-  s.style.fontSize=(9+Math.random()*13)+'px';s.style.animationDelay=(Math.random()*1.8)+'s';
-  box.appendChild(s);}
- setTimeout(function(){document.getElementById('splash').classList.add('hide');
-  if(window.gsap)gsap.from('.subject',{y:26,opacity:0,duration:.65,stagger:.09,ease:'power3.out',clearProps:'all'});},0);
- document.getElementById('splash').addEventListener('click',function(){this.classList.add('hide');});})();
+(function () {
+  var DATA = window.SIM_LAB_DATA || [];
+  var BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return BN[d]; }); }
 
+  var LS_DONE = 'simlab_done_v1';
+  var LS_RECENT = 'simlab_recent_v1';
+  function getDone() { try { return JSON.parse(localStorage.getItem(LS_DONE) || '{}'); } catch (_) { return {}; } }
+  function getRecent() { try { return JSON.parse(localStorage.getItem(LS_RECENT) || '[]'); } catch (_) { return []; } }
 
-/* Three.js rotating atom hero on splash */
-(function(){if(!window.THREE)return;
- var cv=document.getElementById('hero3d');
- var renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
- var scene=new THREE.Scene();
- var camera=new THREE.PerspectiveCamera(50,1,.1,100);camera.position.z=9;
- function resize(){var w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);
-  camera.aspect=w/h;camera.updateProjectionMatrix();}
- resize();addEventListener('resize',resize);
- var core=new THREE.Mesh(new THREE.SphereGeometry(.85,40,40),
-  new THREE.MeshStandardMaterial({color:0xf6b73c,roughness:.25,metalness:.35,emissive:0x7a4a00}));
- scene.add(core);
- var cols=[0x7fd1c0,0xffffff,0xf6b73c,0x8fc7dc,0xff9d9d,0xc4b5fd];
- var electrons=[];
- for(var i=0;i<3;i++){
-  var ring=new THREE.Mesh(new THREE.TorusGeometry(2.1+i*.55,.022,10,90),
-   new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.4}));
-  ring.rotation.x=Math.PI/2.6+i*.55;ring.rotation.y=i*.8;scene.add(ring);
-  for(var j=0;j<2;j++){var e=new THREE.Mesh(new THREE.SphereGeometry(.21,24,24),
-    new THREE.MeshStandardMaterial({color:cols[i*2+j],roughness:.2,metalness:.2,emissive:cols[i*2+j],emissiveIntensity:.35}));
-   scene.add(e);electrons.push({m:e,r:2.1+i*.55,rx:ring.rotation.x,ry:ring.rotation.y,ph:j*Math.PI,sp:1.15-i*.22});}}
- for(var k=0;k<130;k++){var st=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),
-   new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.75}));
-  st.position.set((Math.random()-.5)*17,(Math.random()-.5)*11,-2-Math.random()*4);scene.add(st);}
- scene.add(new THREE.AmbientLight(0xffffff,.85));
- var key=new THREE.PointLight(0xffe2a8,60);key.position.set(4,4,5);scene.add(key);
- var fill=new THREE.PointLight(0x7fd1c0,34);fill.position.set(-5,-3,4);scene.add(fill);
- var t0=performance.now();
- (function anim(now){requestAnimationFrame(anim);var t=(now-t0)/1000;
-  core.rotation.y=t*.7;core.position.y=Math.sin(t*1.6)*.14;
-  electrons.forEach(function(o){var a=t*o.sp+o.ph;
-   var x=Math.cos(a)*o.r,y=Math.sin(a)*o.r,z=0;
-   var y2=y*Math.cos(o.rx)-z*Math.sin(o.rx),z2=y*Math.sin(o.rx)+z*Math.cos(o.rx);
-   var x3=x*Math.cos(o.ry)+z2*Math.sin(o.ry),z3=-x*Math.sin(o.ry)+z2*Math.cos(o.ry);
-   o.m.position.set(x3,y2+core.position.y,z3);});
-  scene.rotation.y=Math.sin(t*.35)*.22;
-  renderer.render(scene,camera);})(t0);})();
+  var flat = [];
+  var fileMap = {};
+  DATA.forEach(function (s, si) {
+    s.topics.forEach(function (t, ti) {
+      var entry = { subject: s, si: si, topic: t, ti: ti, fi: flat.length };
+      flat.push(entry);
+      fileMap[t.file] = entry;
+    });
+  });
 
-var total=0;DATA.forEach(function(s){total+=s.topics.length;});
-document.getElementById('statTopics').textContent=bn(total);
-document.getElementById('stat3d').textContent=bn(DATA.length);
+  var ICONS = [
+    '<circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)"/>',
+    '<path d="M10 3h4M10.5 3v5.2L5.6 17a2.4 2.4 0 0 0 2.1 3.5h8.6A2.4 2.4 0 0 0 18.4 17L13.5 8.2V3"/><path d="M8 14h8"/>',
+    '<path d="M8 3c0 6 8 6 8 12M16 3c0 6-8 6-8 12M8 21c0-2.4 1.3-3.9 3-5M16 21c0-2.4-1.3-3.9-3-5M8.6 6.5h6.8M8.6 17.5h6.8"/>',
+    '<path d="M4 20 20 20 4 4Z"/><path d="M4 14h6v6"/>',
+    '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/>',
+    '<path d="M5 19C5 11 10 5.5 19 5c.5 9-5 14-13 14"/><path d="M5 19c2-5 6-9 10-11"/>'
+  ];
 
+  // Animated mini preview canvases
+  function drawPreview(cv, t) {
+    var c = cv.getContext('2d'), W = 152, H = 114, type = cv.getAttribute('data-visual');
+    c.fillStyle = '#F8FAFC'; c.fillRect(0, 0, W, H);
+    function ball(x, y, r, col) { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+    if (type === 'projectile' || type === 'fall') {
+      c.strokeStyle = '#94A3B8'; c.lineWidth = 2; c.beginPath(); c.moveTo(10, 92); c.lineTo(142, 92); c.stroke();
+      c.strokeStyle = '#0F766E'; c.setLineDash([4, 4]); c.beginPath();
+      for (var i = 0; i <= 24; i++) { var p = i / 24, x = 16 + p * 120, y = 92 - Math.sin(p * Math.PI) * 58; i ? c.lineTo(x, y) : c.moveTo(x, y); }
+      c.stroke(); c.setLineDash([]);
+      var q = (t * 0.4) % 1; ball(16 + q * 120, 92 - Math.sin(q * Math.PI) * 58, 9, '#D97706');
+    } else if (type === 'wave' || type === 'fringe' || type === 'diode') {
+      c.strokeStyle = '#0F766E'; c.lineWidth = 3; c.beginPath();
+      for (var x = 8; x <= 144; x += 4) { var y = 57 + Math.sin(x / 140 * Math.PI * 4 - t * 4) * 26; x === 8 ? c.moveTo(x, y) : c.lineTo(x, y); }
+      c.stroke();
+    } else if (type === 'pendulum') {
+      var ang = Math.sin(t * 2.4) * 0.48, px = 76 + Math.sin(ang) * 60, py = 18 + Math.cos(ang) * 60;
+      c.strokeStyle = '#64748B'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(76, 18); c.lineTo(px, py); c.stroke();
+      c.fillStyle = '#334155'; c.fillRect(42, 14, 68, 6);
+      ball(px, py, 13, '#0F766E');
+    } else if (type === 'tank' || type === 'droplet' || type === 'pump' || type === 'hydraulic') {
+      var lvl = 0.4 + 0.25 * Math.sin(t * 1.4);
+      c.fillStyle = 'rgba(14,165,233,0.45)'; c.fillRect(42, 98 - lvl * 74, 68, lvl * 74);
+      c.strokeStyle = '#475569'; c.lineWidth = 2.5; c.strokeRect(40, 22, 72, 76);
+    } else if (type === 'circuit' || type === 'logic' || type === 'transformer' || type === 'capacitor') {
+      c.strokeStyle = '#64748B'; c.lineWidth = 2.5; c.strokeRect(24, 24, 104, 66);
+      ball(76, 57, 16, Math.sin(t * 3) > 0 ? '#FACC15' : '#CBD5E1');
+      ball(24 + ((t * 50) % 104), 24, 5, '#0F766E');
+    } else if (type === 'orbit' || type === 'spectrum' || type === 'circular') {
+      c.strokeStyle = '#CBD5E1'; c.lineWidth = 2; c.beginPath(); c.ellipse(76, 57, 50, 24, 0, 0, 7); c.stroke();
+      ball(76, 57, 14, '#0F766E');
+      var a = t * 1.6; ball(76 + Math.cos(a) * 50, 57 + Math.sin(a) * 24, 7, '#D97706');
+    } else if (type === 'heat') {
+      var f = 1 + Math.sin(t * 9) * 0.1;
+      c.fillStyle = '#F97316'; c.beginPath(); c.moveTo(56, 94); c.quadraticCurveTo(76, 16 / f, 96, 94); c.fill();
+      c.fillStyle = '#FDE047'; c.beginPath(); c.moveTo(66, 94); c.quadraticCurveTo(76, 46 / f, 86, 94); c.fill();
+    } else if (type === 'graph') {
+      c.strokeStyle = '#64748B'; c.lineWidth = 2; c.beginPath(); c.moveTo(22, 94); c.lineTo(132, 94); c.moveTo(22, 94); c.lineTo(22, 18); c.stroke();
+      c.strokeStyle = '#2563EB'; c.lineWidth = 3; c.beginPath();
+      for (var i = 0; i <= 20; i++) { var u = i / 20; i ? c.lineTo(22 + u * 104, 90 - Math.pow(u, 1.4) * 66) : c.moveTo(22, 90); }
+      c.stroke();
+      var gq = (t * 0.35) % 1; ball(22 + gq * 104, 90 - Math.pow(gq, 1.4) * 66, 6, '#D97706');
+    } else if (type === 'optics' || type === 'prism') {
+      c.fillStyle = 'rgba(125,211,252,0.45)'; c.beginPath(); c.moveTo(76, 20); c.lineTo(44, 94); c.lineTo(108, 94); c.closePath(); c.fill();
+      c.strokeStyle = '#F59E0B'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(10, 56); c.lineTo(62, 62); c.stroke();
+      ['#DC2626', '#16A34A', '#2563EB'].forEach(function (col, i) { c.strokeStyle = col; c.beginPath(); c.moveTo(90, 62 + i * 4); c.lineTo(142, 40 + i * 20); c.stroke(); });
+    } else {
+      for (var i = 0; i < 4; i++) {
+        var h = 24 + i * 14 + Math.sin(t * 2 + i) * 7;
+        c.fillStyle = i % 2 ? '#D97706' : '#0F766E';
+        c.fillRect(28 + i * 26, 94 - h, 18, h);
+      }
+      c.strokeStyle = '#64748B'; c.lineWidth = 2; c.beginPath(); c.moveTo(18, 94); c.lineTo(138, 94); c.stroke();
+    }
+  }
 
-var subjectList=document.getElementById('subjectList');
-DATA.forEach(function(s,si){
- var b=document.createElement('button');b.className='subject';
- var ICONS=[
-  '<circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)"/>',
-  '<path d="M10 3h4M10.5 3v5.2L5.6 17a2.4 2.4 0 0 0 2.1 3.5h8.6A2.4 2.4 0 0 0 18.4 17L13.5 8.2V3"/><path d="M8 14h8"/>',
-  '<path d="M8 3c0 6 8 6 8 12M16 3c0 6-8 6-8 12M8 21c0-2.4 1.3-3.9 3-5M16 21c0-2.4-1.3-3.9-3-5M8.6 6.5h6.8M8.6 17.5h6.8"/>',
-  '<path d="M4 20 20 20 4 4Z"/><path d="M4 14h6v6"/>',
-  '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/>',
-  '<path d="M5 19C5 11 10 5.5 19 5c.5 9-5 14-13 14"/><path d="M5 19c2-5 6-9 10-11"/>'];
- b.innerHTML='<span class="ic" style="background:'+s.color+'1A;color:'+s.color+'">'+
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+ICONS[si%ICONS.length]+'</svg></span>'+
-  '<span><span class="nm">'+s.name+'</span><div class="ds">'+s.desc+'</div></span>'+
-  '<span class="ct"><b style="color:'+s.color+'">'+bn(s.topics.length)+'</b><span>টপিক</span></span>';
- b.addEventListener('click',function(){openSubject(si);});
- subjectList.appendChild(b);});
+  var previewRAF = null;
+  function startPreviews() {
+    if (previewRAF) cancelAnimationFrame(previewRAF);
+    var cvs = document.querySelectorAll('.prev canvas');
+    if (!cvs.length) return;
+    function frame(ts) {
+      if (document.getElementById('topicView').classList.contains('hidden') &&
+          document.getElementById('globalResults').classList.contains('hidden')) return;
+      cvs.forEach(function (cv) { drawPreview(cv, ts / 1000); });
+      previewRAF = requestAnimationFrame(frame);
+    }
+    previewRAF = requestAnimationFrame(frame);
+  }
 
+  function refreshStatsAndHome() {
+    var done = getDone();
+    var total = flat.length;
+    var doneCount = 0;
+    flat.forEach(function (e) { if (done[e.topic.file]) doneCount++; });
+    document.getElementById('statTopics').textContent = bn(total);
+    document.getElementById('statSubj').textContent = bn(DATA.length);
+    document.getElementById('statDone').textContent = bn(doneCount);
+    var pct = total ? Math.round((doneCount / total) * 100) : 0;
+    document.getElementById('statPct').textContent = bn(pct) + '%';
+    document.getElementById('globalPbar').style.width = pct + '%';
 
-/* realistic animated topic previews (mini canvas scenes) */
-function pBall(c,x,y,r,c1,c2){var g=c.createRadialGradient(x-r*.38,y-r*.42,2,x,y,r);
- g.addColorStop(0,'#fff');g.addColorStop(.3,c1);g.addColorStop(1,c2);
- c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();
- c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.ellipse(x-r*.38,y-r*.44,r*.2,r*.11,-.6,0,7);c.fill();}
-function pCar(c,x,y,w,t){var h=w*.34;
- c.fillStyle='rgba(30,45,55,.18)';c.beginPath();c.ellipse(x+w/2,y+h+7,w*.5,w*.07,0,0,7);c.fill();
- var g=c.createLinearGradient(x,y-h*.5,x,y+h);g.addColorStop(0,'#3FA08F');g.addColorStop(1,'#0B6657');
- c.fillStyle=g;c.beginPath();
- c.moveTo(x+3,y+h*.62);c.quadraticCurveTo(x+1,y+h*.28,x+w*.16,y+h*.22);
- c.lineTo(x+w*.3,y-h*.34);c.quadraticCurveTo(x+w*.36,y-h*.52,x+w*.5,y-h*.52);
- c.lineTo(x+w*.68,y-h*.52);c.quadraticCurveTo(x+w*.82,y-h*.5,x+w*.9,y+h*.1);
- c.quadraticCurveTo(x+w,y+h*.25,x+w*.98,y+h*.6);c.lineTo(x+w*.9,y+h*.78);
- c.lineTo(x+w*.1,y+h*.78);c.quadraticCurveTo(x+2,y+h*.78,x+3,y+h*.62);c.closePath();c.fill();
- var wg=c.createLinearGradient(x,y-h*.5,x+w*.7,y);wg.addColorStop(0,'#DFF3FA');wg.addColorStop(1,'#4E7E96');
- c.fillStyle=wg;c.beginPath();c.moveTo(x+w*.36,y+h*.06);c.lineTo(x+w*.44,y-h*.36);
- c.lineTo(x+w*.66,y-h*.36);c.quadraticCurveTo(x+w*.78,y-h*.32,x+w*.84,y+h*.06);c.closePath();c.fill();
- [x+w*.26,x+w*.74].forEach(function(wx){c.fillStyle='#232A30';c.beginPath();c.arc(wx,y+h*.8,w*.1,0,7);c.fill();
-  c.fillStyle='#C9D2D9';c.beginPath();c.arc(wx,y+h*.8,w*.045,0,7);c.fill();});}
-function pFlame(c,x,y,s,t){for(var i=0;i<3;i++){var f=1+Math.sin(t*11+i*2.1)*.09;
- var cols=[['rgba(220,70,20,.88)','#F97316'],['rgba(249,115,22,.92)','#FBBF24'],['rgba(251,191,36,.95)','#FFF3C4']][i];
- var w=s*(1-i*.27),h=s*2.1*(1-i*.24)*f;
- var g=c.createLinearGradient(x,y,x,y-h);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);
- c.fillStyle=g;c.beginPath();c.moveTo(x-w/2,y);
- c.bezierCurveTo(x-w/2,y-h*.42,x-w*.14,y-h*.55,x+Math.sin(t*9+i)*s*.08,y-h);
- c.bezierCurveTo(x+w*.2,y-h*.58,x+w/2,y-h*.4,x+w/2,y);
- c.quadraticCurveTo(x,y+s*.16,x-w/2,y);c.fill();}}
-function pBulb(c,x,y,r,t){var glow=.65+.35*Math.sin(t*3);
- var g=c.createRadialGradient(x,y,2,x,y,r*2.4);
- g.addColorStop(0,'rgba(255,214,110,'+(.25+glow*.5)+')');g.addColorStop(1,'rgba(255,214,110,0)');
- c.fillStyle=g;c.beginPath();c.arc(x,y,r*2.4,0,7);c.fill();
- var bg=c.createRadialGradient(x-r*.35,y-r*.4,2,x,y,r);
- bg.addColorStop(0,'#fff');bg.addColorStop(.6,'#FFF0C4');bg.addColorStop(1,'#F5B041');
- c.fillStyle=bg;c.beginPath();c.arc(x,y,r,0,7);c.fill();
- c.strokeStyle='#D97706';c.lineWidth=2;c.beginPath();
- c.moveTo(x-r*.34,y+r*.42);c.lineTo(x-r*.16,y-r*.05);c.lineTo(x,y+r*.3);
- c.lineTo(x+r*.16,y-r*.05);c.lineTo(x+r*.34,y+r*.42);c.stroke();
- c.fillStyle='#7C8891';c.fillRect(x-r*.3,y+r*.82,r*.6,r*.3);}
-function drawPreview(cv,t){var c=cv.getContext('2d'),W=152,H=116,type=cv.getAttribute('data-visual');
- var sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#EFF7FB');sky.addColorStop(1,'#FFF8EC');
- c.fillStyle=sky;c.fillRect(0,0,W,H);
- c.fillStyle='rgba(255,214,120,.55)';c.beginPath();c.arc(132,20,11,0,7);c.fill();
- function ground(){var g=c.createLinearGradient(0,92,0,H);g.addColorStop(0,'#B9D8B4');g.addColorStop(1,'#7FAE7C');
-  c.fillStyle=g;c.fillRect(0,92,W,H-92);}
- function road(){var g=c.createLinearGradient(0,88,0,H);g.addColorStop(0,'#6B767F');g.addColorStop(1,'#3E474F');
-  c.fillStyle=g;c.fillRect(0,88,W,H-88);c.fillStyle='#F7D774';
-  for(var x=4;x<W;x+=30)c.fillRect(x,100,16,3);}
- if(type==='projectile'||type==='fall'){ground();
-  c.strokeStyle='#0E7C6B';c.lineWidth=2.5;c.setLineDash([5,5]);c.beginPath();
-  for(var i=0;i<=30;i++){var p=i/30,x=14+p*118,y=92-Math.sin(p*Math.PI)*58;
-   i===0?c.moveTo(x,y):c.lineTo(x,y);}c.stroke();c.setLineDash([]);
-  var q=(t*.35)%1;pBall(c,14+q*118,92-Math.sin(q*Math.PI)*58,10,'#F6B73C','#C2410C');
-  c.strokeStyle='#0E7C6B';c.lineWidth=3;c.beginPath();c.moveTo(132,92);c.lineTo(132,58);c.stroke();
-  c.fillStyle='#0E7C6B';c.beginPath();c.moveTo(132,58);c.lineTo(148,64);c.lineTo(132,70);c.fill();}
- else if(type==='cart'||type==='friction'||type==='collision'||type==='doppler'){road();
-  pCar(c,14+((t*26)%52),66,86,t);}
- else if(type==='circuit'||type==='logic'||type==='generator'||type==='coil'||type==='transformer'||type==='capacitor'||type==='diode'){
-  pBulb(c,76,52,24,t);
-  c.strokeStyle='#9AA5AD';c.lineWidth=2.5;c.beginPath();
-  c.moveTo(20,92);c.lineTo(132,92);c.stroke();
-  for(var i=0;i<5;i++){var px=22+((t*46+i*26)%108);pBall(c,px,92,4,'#7FD1C0','#0B6657');}}
- else if(type==='heat'){pFlame(c,52,102,17,t);pFlame(c,78,106,22,t+1);pFlame(c,104,102,17,t+2);
-  c.fillStyle='#5B6770';c.fillRect(34,100,84,8);}
- else if(type==='boat'){var wg=c.createLinearGradient(0,72,0,H);
-  wg.addColorStop(0,'#7FC8DC');wg.addColorStop(1,'#1D6E8C');c.fillStyle=wg;c.fillRect(0,72,W,H-72);
-  c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=2;
-  for(var r=0;r<3;r++){c.beginPath();for(var x=0;x<=W;x+=6){var y=84+r*13+Math.sin(x/16+t*3+r)*2.5;
-   x===0?c.moveTo(x,y):c.lineTo(x,y);}c.stroke();}
-  var bx=52+((t*18)%44),bob=Math.sin(t*2.4)*2.5;
-  var hg=c.createLinearGradient(bx,66,bx,92);hg.addColorStop(0,'#C98A4B');hg.addColorStop(1,'#7C4A21');
-  c.fillStyle=hg;c.beginPath();c.moveTo(bx-30,72+bob);c.lineTo(bx+34,72+bob);
-  c.lineTo(bx+20,90+bob);c.lineTo(bx-17,90+bob);c.closePath();c.fill();
-  c.strokeStyle='#6B4A2A';c.lineWidth=3;c.beginPath();c.moveTo(bx,72+bob);c.lineTo(bx,30+bob);c.stroke();
-  var sg=c.createLinearGradient(bx,30,bx+28,72);sg.addColorStop(0,'#fff');sg.addColorStop(1,'#D8E4EA');
-  c.fillStyle=sg;c.beginPath();c.moveTo(bx,33+bob);c.lineTo(bx,70+bob);c.lineTo(bx+27,70+bob);c.closePath();c.fill();}
- else if(type==='pendulum'){c.fillStyle='#8A6D4B';c.fillRect(36,12,80,8);
-  var ang=Math.sin(t*2.4)*.5,x=76+Math.sin(ang)*62,y=16+Math.cos(ang)*62;
-  c.strokeStyle='#7C8891';c.lineWidth=2.5;c.beginPath();c.moveTo(76,16);c.lineTo(x,y);c.stroke();
-  pBall(c,x,y,14,'#7FD1C0','#0B6657');}
- else if(type==='wave'||type==='fringe'){c.strokeStyle='#0E7C6B';c.lineWidth=3.5;c.beginPath();
-  for(var x=6;x<=146;x+=3){var y=58+Math.sin(x/146*Math.PI*4-t*4)*26;
-   x===6?c.moveTo(x,y):c.lineTo(x,y);}c.stroke();
-  c.strokeStyle='rgba(14,124,107,.25)';c.lineWidth=2;c.beginPath();
-  for(var x2=6;x2<=146;x2+=3){var y2=58+Math.sin(x2/146*Math.PI*4-t*4+1.2)*26;
-   x2===6?c.moveTo(x2,y2):c.lineTo(x2,y2);}c.stroke();}
- else if(type==='tank'||type==='pump'||type==='droplet'||type==='hydraulic'){
-  c.strokeStyle='#7C8891';c.lineWidth=3;c.strokeRect(38,18,76,84);
-  var lvl=.45+.3*Math.sin(t*1.4),wg2=c.createLinearGradient(0,102-lvl*80,0,102);
-  wg2.addColorStop(0,'rgba(127,200,220,.92)');wg2.addColorStop(1,'rgba(29,110,140,.95)');
-  c.fillStyle=wg2;c.fillRect(40,102-lvl*80,72,lvl*80);
-  c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2;c.beginPath();
-  for(var x=40;x<=112;x+=5){var y=102-lvl*80+Math.sin(x/14+t*4)*2;
-   x===40?c.moveTo(x,y):c.lineTo(x,y);}c.stroke();
-  for(var i=0;i<5;i++)pBall(c,52+((i*17+t*14)%48),94-((i*23+t*26)%52),3.5,'#DFF3FA','#7FC8DC');}
- else if(type==='orbit'||type==='spectrum'||type==='clock'){pBall(c,76,58,21,'#7FD1C0','#0B6657');
-  for(var r=0;r<2;r++){c.strokeStyle='rgba(14,124,107,.35)';c.lineWidth=2;c.beginPath();
-   c.ellipse(76,58,44+r*24,20+r*12,0,0,7);c.stroke();
-   var a=t*(1.3-r*.4)+r*2;pBall(c,76+Math.cos(a)*(44+r*24),58+Math.sin(a)*(20+r*12),6,'#F6B73C','#C2410C');}}
- else if(type==='optics'||type==='prism'){c.fillStyle='rgba(160,220,235,.5)';
-  c.beginPath();c.moveTo(76,18);c.lineTo(42,96);c.lineTo(112,96);c.closePath();c.fill();
-  c.strokeStyle='#5B6770';c.lineWidth=2.5;c.stroke();
-  c.strokeStyle='#F59E0B';c.lineWidth=3.5;c.beginPath();c.moveTo(6,52);c.lineTo(58,62);c.stroke();
-  ['#DC2626','#F59E0B','#16A34A','#2563EB'].forEach(function(col,i){
-   c.strokeStyle=col;c.lineWidth=3;c.beginPath();c.moveTo(94,66+i*3);
-   c.lineTo(148,44+i*17+Math.sin(t*3+i)*2);c.stroke();});}
- else if(type==='spring'){c.strokeStyle='#9AA5AD';c.lineWidth=3;
-  c.beginPath();c.moveTo(14,30);c.lineTo(138,30);c.stroke();
-  var ext=52+Math.sin(t*2.6)*18;c.strokeStyle='#0E7C6B';c.lineWidth=3.5;c.beginPath();c.moveTo(24,30);
-  for(var i=1;i<=10;i++)c.lineTo(24+ext*i/10,30+(i%2?15:-3));
-  c.lineTo(30+ext,30);c.stroke();
-  var cg=c.createLinearGradient(30+ext,16,30+ext,66);cg.addColorStop(0,'#F2C879');cg.addColorStop(1,'#B97F2E');
-  c.fillStyle=cg;c.fillRect(30+ext,16,38,50);c.strokeStyle='rgba(120,72,20,.55)';c.strokeRect(30+ext,16,38,50);}
- else if(type==='circular'||type==='rotation'){c.strokeStyle='#DCE6EA';c.lineWidth=13;
-  c.beginPath();c.ellipse(76,58,56,34,0,0,7);c.stroke();
-  var a2=t*1.8;pBall(c,76+Math.cos(a2)*56,58+Math.sin(a2)*34,11,'#F6B73C','#C2410C');
-  pBall(c,76,58,6,'#B9C6CE','#5B6770');}
- else if(type==='gas'||type==='charges'||type==='decay'||type==='photo'){
-  c.strokeStyle='#7C8891';c.lineWidth=2.5;c.strokeRect(24,16,104,86);
-  for(var i=0;i<14;i++){var px=34+((i*37+t*(16+i%4*7))%84),py=28+((i*29+Math.sin(t*2+i)*12)%62);
-   pBall(c,px,py,5,i%4?'#7FD1C0':'#F6B73C',i%4?'#0B6657':'#C2410C');}}
- else if(type==='graph'||type==='bars'||type==='cycle'){
-  c.strokeStyle='#9AA5AD';c.lineWidth=2.5;c.beginPath();
-  c.moveTo(24,96);c.lineTo(24,18);c.moveTo(24,96);c.lineTo(140,96);c.stroke();
-  for(var i=0;i<4;i++){var bh=24+i*15+Math.sin(t*2.4+i)*6;
-   var bg2=c.createLinearGradient(0,96-bh,0,96);bg2.addColorStop(0,'#3FA08F');bg2.addColorStop(1,'#0B6657');
-   c.fillStyle=bg2;c.fillRect(36+i*27,96-bh,18,bh);}}
- else if(type==='measure'){c.fillStyle='#fff';c.strokeStyle='#5B6770';c.lineWidth=2.5;
-  c.fillRect(14,42,124,30);c.strokeRect(14,42,124,30);
-  c.strokeStyle='#9AA5AD';c.lineWidth=1.6;
-  for(var i=0;i<=12;i++){c.beginPath();c.moveTo(22+i*9.6,42);c.lineTo(22+i*9.6,i%3===0?60:52);c.stroke();}
-  pBall(c,52+((t*20)%52),88,11,'#F6D98A','#B97F2E');}
- else{ground();pBall(c,40+((t*30)%72),76-Math.abs(Math.sin(t*3))*22,13,'#F6B73C','#C2410C');}
-}
-var previewRAF=null;
-function startPreviews(){if(previewRAF)cancelAnimationFrame(previewRAF);
- var cvs=document.querySelectorAll('.prev canvas');
- function frame(ts){if(document.getElementById('topicView').classList.contains('hidden'))return;
-  cvs.forEach(function(cv){drawPreview(cv,ts/1000);});
-  previewRAF=requestAnimationFrame(frame);}
- previewRAF=requestAnimationFrame(frame);}
+    // Subjects grid
+    var box = document.getElementById('subjectList');
+    box.innerHTML = '';
+    DATA.forEach(function (s, si) {
+      var sd = 0;
+      s.topics.forEach(function (t) { if (done[t.file]) sd++; });
+      var spct = s.topics.length ? Math.round((sd / s.topics.length) * 100) : 0;
+      var btn = document.createElement('button');
+      btn.className = 'subject-card';
+      btn.innerHTML =
+        '<div class="subj-top">' +
+          '<span class="subj-ic" style="background:' + s.color + '1A;color:' + s.color + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[si % ICONS.length] + '</svg>' +
+          '</span>' +
+          '<div><div class="subj-name">' + s.name + '</div><div class="subj-count">' + bn(s.topics.length) + 'টি সিমুলেশন</div></div>' +
+        '</div>' +
+        '<div class="subj-desc">' + s.desc + '</div>' +
+        '<div class="subj-prog"><div class="pbar"><i style="width:' + spct + '%;background:' + s.color + '"></i></div><span>' + bn(sd) + '/' + bn(s.topics.length) + '</span></div>';
+      btn.onclick = function () { openSubject(si); };
+      box.appendChild(btn);
+    });
 
-var current=null;
-function openSubject(si){current=DATA[si];
- document.getElementById('homeView').classList.add('hidden');
- document.getElementById('topicView').classList.remove('hidden');
- document.getElementById('topicSubject').textContent=current.name;
- document.getElementById('topicCount').textContent=bn(current.topics.length)+'টি টপিক · যেকোনো একটিতে ট্যাপ করো';
- document.getElementById('search').value='';
- renderTopics('');window.scrollTo(0,0);}
-function renderTopics(q){var list=document.getElementById('topicList');list.innerHTML='';
- var shown=0,lastLevel='';
- current.topics.forEach(function(t,i){
-  if(q&&(t.title+t.chapter+t.level).indexOf(q)<0)return;
-  if(!q&&t.level!==lastLevel){lastLevel=t.level;
-   var gh=document.createElement('div');gh.className='groupttl';gh.textContent=t.level+' পর্যায়';
-   list.appendChild(gh);}
-  shown++;
-  var b=document.createElement('button');b.className='topic';
-  b.innerHTML='<span class="prev"><canvas width="152" height="116" data-visual="'+t.visual+'" style="filter:hue-rotate('+((i*37)%70-35)+'deg) saturate(1.05)"></canvas></span>'+
-   '<span><span class="tt">'+bn(i+1)+'. '+t.title+'</span><div class="mt">'+t.level+' · '+t.chapter+'</div>'+
-   '<div class="desc">'+(t.desc||'')+'</div></span>'+
-   '<span class="go">›</span>';
-  b.addEventListener('click',function(){openSim(t);});
-  list.appendChild(b);});
- if(!shown)list.innerHTML='<div class="empty">কোনো টপিক পাওয়া যায়নি</div>';
- startPreviews();
- if(window.gsap)gsap.from('#topicList .topic',{y:20,opacity:0,duration:.5,stagger:.035,ease:'power2.out',clearProps:'all'});}
-document.getElementById('search').addEventListener('input',function(){renderTopics(this.value.trim());});
-document.getElementById('backHome').addEventListener('click',function(){
- document.getElementById('topicView').classList.add('hidden');
- document.getElementById('homeView').classList.remove('hidden');window.scrollTo(0,0);});
-function openSim(t){
- document.getElementById('simTitle').textContent=current.name+' · সিমুলেশন ল্যাব';
- document.getElementById('simFrame').src='sims/'+t.file;
- document.getElementById('simView').classList.remove('hidden');}
-document.getElementById('backTopics').addEventListener('click',function(){
- document.getElementById('simView').classList.add('hidden');
- document.getElementById('simFrame').src='about:blank';});
+    // Recent strip
+    var recent = getRecent().map(function (f) { return fileMap[f]; }).filter(Boolean);
+    var rSec = document.getElementById('recentSection');
+    var rRow = document.getElementById('recentRow');
+    if (recent.length) {
+      rSec.classList.remove('hidden');
+      rRow.innerHTML = '';
+      recent.slice(0, 6).forEach(function (entry) {
+        var b = document.createElement('button');
+        b.className = 'recent-chip';
+        b.innerHTML = '<span>' + (done[entry.topic.file] ? '✓ ' : '') + entry.topic.title + '</span><small>' + entry.subject.name + '</small>';
+        b.onclick = function () { openSimEntry(entry); };
+        rRow.appendChild(b);
+      });
+    } else {
+      rSec.classList.add('hidden');
+    }
+  }
+
+  function makeTopicCard(entry, idxLabel) {
+    var done = getDone();
+    var isDone = !!done[entry.topic.file];
+    var b = document.createElement('button');
+    b.className = 'topic-card' + (isDone ? ' done' : '');
+    b.innerHTML =
+      '<span class="prev"><canvas width="152" height="114" data-visual="' + (entry.topic.visual || 'bars') + '"></canvas></span>' +
+      '<span class="topic-info">' +
+        '<span class="topic-tt">' + (idxLabel ? bn(idxLabel) + '. ' : '') + entry.topic.title + (isDone ? ' <span class="done-tag">✓ শেখা</span>' : '') + '</span>' +
+        '<div class="topic-mt">' + entry.subject.name + ' · ' + entry.topic.level + ' · ' + entry.topic.chapter + '</div>' +
+        (entry.topic.desc ? '<div class="topic-desc">' + entry.topic.desc + '</div>' : '') +
+      '</span>' +
+      '<span class="topic-go">›</span>';
+    b.onclick = function () { openSimEntry(entry); };
+    return b;
+  }
+
+  // Global search across all 125 topics
+  document.getElementById('globalSearch').addEventListener('input', function () {
+    var q = this.value.trim().toLowerCase();
+    var res = document.getElementById('globalResults');
+    if (!q) { res.classList.add('hidden'); res.innerHTML = ''; return; }
+    res.classList.remove('hidden');
+    var hits = flat.filter(function (e) {
+      var hay = (e.topic.title + ' ' + e.topic.chapter + ' ' + e.topic.level + ' ' + (e.topic.desc || '') + ' ' + e.subject.name).toLowerCase();
+      return hay.indexOf(q) > -1;
+    });
+    res.innerHTML = '<div class="sec-head"><h2>খোঁজের ফলাফল (' + bn(hits.length) + 'টি)</h2></div>';
+    if (!hits.length) {
+      res.innerHTML += '<div class="empty">কোনো সিমুলেশন পাওয়া যায়নি — অন্য শব্দ দিয়ে চেষ্টা করো।</div>';
+      return;
+    }
+    var grid = document.createElement('div');
+    grid.className = 'topic-grid';
+    hits.slice(0, 24).forEach(function (e) { grid.appendChild(makeTopicCard(e, 0)); });
+    res.appendChild(grid);
+    startPreviews();
+  });
+
+  // Subject Topic View
+  var curSi = -1, curLv = 'all', curEntry = null;
+  function openSubject(si) {
+    curSi = si; curLv = 'all';
+    var s = DATA[si];
+    document.getElementById('homeView').classList.add('hidden');
+    document.getElementById('topicView').classList.remove('hidden');
+    document.getElementById('topicSubject').textContent = s.name;
+    document.getElementById('topicCount').textContent = bn(s.topics.length) + 'টি ইন্টার‌্যাক্টিভ সিমুলেশন · যেকোনো একটিতে ক্লিক করো';
+    document.getElementById('search').value = '';
+    Array.prototype.forEach.call(document.getElementById('levelChips').children, function (c, i) {
+      c.classList.toggle('active', i === 0);
+    });
+    location.hash = s.key;
+    renderTopics();
+    window.scrollTo(0, 0);
+  }
+
+  function renderTopics() {
+    var list = document.getElementById('topicList');
+    list.innerHTML = '';
+    if (curSi < 0) return;
+    var s = DATA[curSi];
+    var q = document.getElementById('search').value.trim().toLowerCase();
+    var done = getDone();
+    var groups = {};
+    var shown = 0;
+
+    s.topics.forEach(function (t, i) {
+      if (curLv === 'SSC' && t.level.indexOf('SSC') < 0) return;
+      if (curLv === 'HSC' && t.level.indexOf('HSC') < 0) return;
+      if (curLv === 'todo' && done[t.file]) return;
+      if (q && (t.title + ' ' + t.chapter + ' ' + t.level + ' ' + (t.desc || '')).toLowerCase().indexOf(q) < 0) return;
+      shown++;
+      var g = q ? 'ফলাফল' : t.level;
+      if (!groups[g]) groups[g] = [];
+      groups[g].push({ entry: fileMap[t.file], num: i + 1 });
+    });
+
+    if (!shown) {
+      list.innerHTML = '<div class="empty">এই ফিল্টারে কোনো টপিক পাওয়া যায়নি।</div>';
+      return;
+    }
+
+    Object.keys(groups).forEach(function (gName) {
+      var gh = document.createElement('div');
+      gh.className = 'group-title';
+      gh.textContent = gName === 'ফলাফল' ? 'খোঁজের ফলাফল (' + bn(groups[gName].length) + 'টি)' : gName + ' পর্যায় (' + bn(groups[gName].length) + 'টি)';
+      list.appendChild(gh);
+      var grid = document.createElement('div');
+      grid.className = 'topic-grid';
+      groups[gName].forEach(function (item) {
+        grid.appendChild(makeTopicCard(item.entry, item.num));
+      });
+      list.appendChild(grid);
+    });
+    startPreviews();
+  }
+
+  document.getElementById('search').addEventListener('input', renderTopics);
+  document.getElementById('levelChips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    curLv = b.getAttribute('data-lv');
+    Array.prototype.forEach.call(this.children, function (c) { c.classList.toggle('active', c === b); });
+    renderTopics();
+  });
+
+  function goHome() {
+    document.getElementById('topicView').classList.add('hidden');
+    document.getElementById('homeView').classList.remove('hidden');
+    history.replaceState(null, '', window.location.pathname);
+    refreshStatsAndHome();
+    window.scrollTo(0, 0);
+  }
+  document.getElementById('backHome').onclick = goHome;
+  document.getElementById('logoHome').onclick = goHome;
+  document.getElementById('brandHome').onclick = goHome;
+
+  // Simulation Viewer Modal
+  function openSimEntry(entry) {
+    if (!entry) return;
+    curEntry = entry;
+    document.getElementById('simTitle').textContent = entry.topic.title;
+    document.getElementById('simSub').textContent = entry.subject.name + ' · ' + entry.topic.level + ' · ' + entry.topic.chapter;
+    document.getElementById('simFrame').src = 'sims/' + entry.topic.file;
+    document.getElementById('simOpenTab').href = 'sims/' + entry.topic.file;
+    document.getElementById('simPrev').disabled = entry.fi <= 0;
+    document.getElementById('simNext').disabled = entry.fi >= flat.length - 1;
+    document.getElementById('simView').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  document.getElementById('simPrev').onclick = function () {
+    if (curEntry && curEntry.fi > 0) openSimEntry(flat[curEntry.fi - 1]);
+  };
+  document.getElementById('simNext').onclick = function () {
+    if (curEntry && curEntry.fi < flat.length - 1) openSimEntry(flat[curEntry.fi + 1]);
+  };
+  document.getElementById('backTopics').onclick = function () {
+    document.getElementById('simView').classList.add('hidden');
+    document.getElementById('simFrame').src = 'about:blank';
+    document.body.style.overflow = '';
+    refreshStatsAndHome();
+    if (curSi >= 0) renderTopics();
+  };
+
+  // Communicate with enhanced sim iframes
+  window.addEventListener('message', function (e) {
+    var msg = e.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'simlab:progress') {
+      refreshStatsAndHome();
+      if (curSi >= 0) renderTopics();
+    } else if (msg.type === 'simlab:open' && msg.file && fileMap[msg.file]) {
+      openSimEntry(fileMap[msg.file]);
+    }
+  });
+
+  // Initial load + URL hash deep link support
+  refreshStatsAndHome();
+  var hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+  if (hash) {
+    if (hash.indexOf('sim=') === 0) {
+      var targetFile = hash.slice(4);
+      if (fileMap[targetFile]) openSimEntry(fileMap[targetFile]);
+    } else {
+      DATA.forEach(function (s, i) { if (s.key === hash) openSubject(i); });
+    }
+  }
+})();
 </script>
 </body>
 </html>
