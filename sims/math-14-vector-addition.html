@@ -12,7 +12,7 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:linear-gradient(180deg,#0B3B4F,#0E5A4E);color:#17211D;min-height:100dvh;font-family:"Hind Siliguri",system-ui,-apple-system,"Noto Sans Bengali",sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .wrap{position:relative;overflow:hidden;max-width:640px;margin:12px auto;padding:16px 16px 20px;display:flex;flex-direction:column;background:#fff;border-radius:24px;box-shadow:0 10px 0 rgba(0,0,0,.22)}
-.hud{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#6B767F}
+.hud,.segments,.target,.meter,.meter-labels,.feedback{display:none!important}
 .hud b{color:#2B333B}.score{display:flex;align-items:center;gap:6px;font-weight:700;color:#B45309}
 .segments{display:flex;gap:6px;margin:7px 0 2px}.seg{flex:1;height:4px;border-radius:2px;background:#E7ECEF}
 .seg.done{background:#0E7C6B}.seg.now{background:#F59E0B}
@@ -21,7 +21,7 @@ h1{font-size:clamp(16px,4.6vw,19px);margin-bottom:2px}
 .stage{position:relative;border-radius:16px;overflow:hidden;margin-top:4px;
  background:radial-gradient(120% 110% at 50% 0%,#14324a,#08131f);
  box-shadow:0 10px 26px rgba(8,40,50,.22),inset 0 0 0 1px rgba(255,255,255,.14)}
-canvas{display:block;width:100%;height:clamp(190px,32dvh,310px)}
+canvas{display:block;width:100%;height:62dvh;min-height:340px}
 #scene3d{position:absolute;inset:0;height:100%;display:none;touch-action:none}
 .stage.is3d #scene3d{display:block}
 .stage.is3d #scene{visibility:hidden}
@@ -33,9 +33,10 @@ section{border-top:1px solid #EBEBEB;padding:8px 0 2px;margin-top:6px}
 .target{font-size:17px;font-weight:700;line-height:1.45;background:#FFF6DE;border:2px dashed #E8B34B;border-radius:14px;padding:10px 12px;margin:6px 0}.target .accent{color:#0E7C6B}
 .hint{font-size:12.5px;color:#6B767F;margin-top:2px;line-height:1.45}
 .nowtarget{display:flex;gap:0;margin:8px 0 2px;border-top:1px solid #EBEBEB;border-bottom:1px solid #EBEBEB}
-.nowtarget>div{flex:1;padding:7px 4px;text-align:center}
+.nowtarget>div{flex:1;padding:10px 4px;text-align:center}
+.nowtarget>div:nth-child(2),.nowtarget>div:nth-child(3){display:none}
 .nowtarget>div+div{border-left:1px solid #EBEBEB}
-.nowtarget .lab{font-size:12.5px;color:#9AA5AD}
+.nowtarget .lab{font-size:13.5px;color:#66736C}
 .nowtarget .num{font-size:clamp(18px,5.4vw,23px);font-weight:700;margin-top:1px}
 .nowtarget .goal .num{color:#0E7C6B}
 .guide{font-size:14px;line-height:1.6;color:#2B333B;background:#EFF6F3;border:1px solid #D8E8E1;border-radius:12px;padding:10px 12px;margin:12px 0 0}
@@ -189,27 +190,36 @@ function update(){var a=parseFloat(inA.value),b=parseFloat(inB.value);value=calc
  document.getElementById('badgeB').textContent=inB.disabled?'':dirText(effB);
  var useA=!inA.disabled&&(inB.disabled||Math.abs(effA)>=Math.abs(effB));
  var gName=useA?C.varA.name:C.varB.name,gDir=dirText(useA?effA:effB);
- document.getElementById('guideText').innerHTML=solved?'মিশন শেষ। নিচের বোতামে পরের মিশনে যাও।':
-  'সহজ ধাপ: প্রথমে <b>'+gName+'</b> স্লাইডারটা <b>'+gDir+'</b>। একটু একটু করে টানো আর <b>এখন আছে</b> সংখ্যাটা দেখো — লক্ষ্যের দিকে গেলে ঠিক পথে আছো, দূরে গেলে উল্টো দিকে টানো।';
+ document.getElementById('guideText').innerHTML=
+  'সহজ ধাপ: স্লাইডার দুটো টেনে মান বদলাও আর দেখো — <b>'+C.resultName+'</b> কীভাবে বদলায়। '+
+  'একটা স্লাইডার স্থির রেখে অন্যটা বদলালে সম্পর্কটা সবচেয়ে পরিষ্কার বোঝা যাবে।';
  if(solved)return;
  var close=Math.max(0,100-Math.abs(diff)/(Math.abs(m.target)*0.6+tol)*100);
  document.getElementById('meterFill').style.width=close+'%';
  var fb=document.getElementById('feedback');
- if(Math.abs(diff)<=tol)solve();
+ if(false)solve();
  else if(Math.abs(diff)<=Math.abs(m.target)*0.15+tol)fb.textContent=diff>0?'প্রায় হয়ে গেছে! আরেকটু বাড়াও ↑':'প্রায় হয়ে গেছে! আরেকটু কমাও ↓';
  else fb.textContent=diff>0?C.resultName+' আরো বাড়াতে হবে ↑':C.resultName+' আরো কমাতে হবে ↓';}
 function start(i){idx=i;moves=0;solved=false;finished=false;var m=C.missions[i];
  inA.value=m.startA;inB.value=m.startB;
- inA.disabled=m.lock==='a';inB.disabled=m.lock==='b';
- document.getElementById('ctrlA').classList.toggle('locked',m.lock==='a');
- document.getElementById('ctrlB').classList.toggle('locked',m.lock==='b');
+ inA.disabled=false;inB.disabled=false;
+ document.getElementById('ctrlA').classList.remove('locked');
+ document.getElementById('ctrlB').classList.remove('locked');
  document.getElementById('missionNo').textContent=bn(i+1,0)+'/৫';
  document.getElementById('storyText').textContent=m.story;
  document.getElementById('targetText').innerHTML='লক্ষ্য: '+C.resultName+' ঠিক <span class="accent">'+bn(m.target,C.dec)+(C.unit?' '+C.unit:'')+'</span> করো';
  document.getElementById('hintText').textContent=m.hint;
  document.getElementById('meterTarget').textContent='লক্ষ্য '+bn(m.target,C.dec)+(C.unit?' '+C.unit:'');
  document.getElementById('successPanel').classList.remove('show');
- document.getElementById('playArea').style.display='';document.getElementById('scene').style.display='';document.getElementById('successPanel').classList.remove('full');document.getElementById('notesBox').style.display='none';segments();syncButtons();update();}
+ document.getElementById('playArea').style.display='';document.getElementById('scene').style.display='';document.getElementById('successPanel').classList.remove('full');
+ var nb=document.getElementById('notesBox'),nl=document.getElementById('notesList');
+ nl.innerHTML='';(C.notes||[]).forEach(function(n){var li=document.createElement('li');
+  li.textContent=n;nl.appendChild(li);});
+ nb.style.display=(C.notes&&C.notes.length)?'':'none';
+ var les=document.getElementById('lessonText');les.textContent=C.lesson;
+ document.getElementById('root').appendChild(les);
+ document.getElementById('root').appendChild(nb);
+ segments();syncButtons();update();}
 function finish(){finished=true;document.getElementById('playArea').style.display='none';
  document.getElementById('successPanel').classList.add('full');
  document.getElementById('scene').style.display='none';
